@@ -185,6 +185,7 @@ ht12d-ic-discrete,HT12D,HT12D RF Decoder IC,,electronics,Electronics & ICs,mixed
 hy1920-ic-discrete,HY1920,HY1920 MOSFET New N-channel Power Transistor,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,196,200,2
 hy3215-ic-discrete,HY3215,HY3215 MOSFET TO-220 (Refurb) / HY3215 TO-247,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220 / TO-247,235,560,2
 hy5012-ic-discrete,HY5012,HY5012 125V 300A N-Channel MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,Unspecified,500,500,1
+ic-general-transistors-ic-discrete,IC-GENERAL-TRANSISTORS,"All Types of ICs, Transistors & Equivalents (Walk-in IC Counter)",Har Qisam ki IC / Transistors / IC Alternatives,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Mixed (DIP/SMD),DIP / SMD / TO-220,,,1
 ina129-module-dev-board,INA129,INA129 Instrumentation Amplifier Module,,electronics,Electronics & ICs,current_sense,Module / Dev Board,Module / Board,Module,840,840,1
 ina219-module-dev-board,INA219,Ina219 Bi-direction Dc Current Power Supply Sensor Module (GY-219),,electronics,Electronics & ICs,current_sense,Module / Dev Board,Module / Board,Module,367,530,3
 ina333-module-dev-board,INA333,Precision Instrumentation Amp CJMCU-333 INA333,,electronics,Electronics & ICs,op_amp_inamp_ic,Module / Dev Board,Module / Board,Module,730,730,1

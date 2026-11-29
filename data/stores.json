@@ -2,7 +2,7 @@
   "dataset": "JiddatDex Karachi & Pakistan Parts Sellers",
   "version": "1.1",
   "surveyed_date": "2026-11-29",
-  "store_count": 36,
+  "store_count": 37,
   "stores": [
     {
       "store_id": "hussaini_enterprises",
@@ -288,6 +288,25 @@
       "address": "",
       "verified": false,
       "added_by": "Basil Saeed Bari - Jiddat3d"
+    },
+    {
+      "store_id": "rizwan_electronics_ic_corner",
+      "store_name": "Rizwan Electronics (IC Corner)",
+      "website_url": "",
+      "city": "Karachi",
+      "market_area": "Cooperative Market, Saddar",
+      "address": "Shop No. 179, Co-operative Market, Saddar, Karachi",
+      "store_type": "Physical / Walk-in",
+      "whatsapp": "+923112528040",
+      "contact_name": "M. Rizwan (Cell: 0300-2757240) / Muhammad Iqbal (Proprietor) / Tel: 021-35638940",
+      "maps_url": "https://www.google.com/maps/search/Co-operative+Market+Saddar+Karachi",
+      "specialty": "Deals in all kinds of ICs (and drop-in alternatives), transistors, and general electronics parts.",
+      "student_notes": "Carries almost every type of IC or an equivalent alternative. WhatsApp: 0311-2528040 · Cell: 0300-2757240 · Tel: 021-35638940.",
+      "verified": true,
+      "added_by": "Muhammad Khan - Habib University",
+      "total_listings": 1,
+      "in_stock_listings": 1,
+      "direct_product_url_count": 0
     },
     {
       "store_id": "skms_and_sons",

@@ -2,7 +2,7 @@
   "dataset": "JiddatDex Parts Index",
   "version": "1.1",
   "surveyed_date": "2026-11-29",
-  "part_count": 534,
+  "part_count": 535,
   "parts": [
     {
       "slug": "2dm542-module-dev-board",
@@ -6417,6 +6417,36 @@
           "product_url": "",
           "store_url": "https://smartsamaan.com",
           "notes": ""
+        }
+      ]
+    },
+    {
+      "slug": "ic-general-transistors-ic-discrete",
+      "part_number": "IC-GENERAL-TRANSISTORS",
+      "product_title": "All Types of ICs, Transistors & Equivalents (Walk-in IC Counter)",
+      "local_market_name": "Har Qisam ki IC / Transistors / IC Alternatives",
+      "category": "microcontroller_ic",
+      "category_label": "Electronics & ICs",
+      "group_slug": "electronics",
+      "group_label": "Electronics & ICs",
+      "item_type": "IC / Discrete",
+      "mounting_type": "Mixed (DIP/SMD)",
+      "package": "DIP / SMD / TO-220",
+      "specs_summary": "Wide walk-in stock of logic, analog, power ICs, transistors, and drop-in alternatives",
+      "min_price_pkr": null,
+      "max_price_pkr": null,
+      "offer_count": 1,
+      "offers": [
+        {
+          "id": "JDEX-0858",
+          "store_id": "rizwan_electronics_ic_corner",
+          "store_name": "Rizwan Electronics (IC Corner)",
+          "price_pkr": null,
+          "price_type": "POR",
+          "condition": "New",
+          "product_url": "",
+          "store_url": "",
+          "notes": "Shop No. 179, Co-operative Market, Saddar; stocks almost any IC or equivalent alternative"
         }
       ]
     },

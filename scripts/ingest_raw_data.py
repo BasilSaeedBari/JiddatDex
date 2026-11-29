@@ -369,6 +369,22 @@ NEW_STORES = [
         "student_notes": "Personally verified by Basil Saeed Bari - Jiddat3d. Contacts: Sarim 0346-2755709, Asim 0312-7986352.",
         "verified": True,
     },
+    {
+        "store_id": "rizwan_electronics_ic_corner",
+        "store_name": "Rizwan Electronics (IC Corner)",
+        "website_url": "",
+        "city": "Karachi",
+        "market_area": "Cooperative Market, Saddar",
+        "address": "Shop No. 179, Co-operative Market, Saddar, Karachi",
+        "store_type": "Physical / Walk-in",
+        "whatsapp": "+923112528040",
+        "contact_name": "M. Rizwan (Cell: 0300-2757240) / Muhammad Iqbal (Proprietor) / Tel: 021-35638940",
+        "maps_url": "https://www.google.com/maps/search/Co-operative+Market+Saddar+Karachi",
+        "specialty": "Deals in all kinds of ICs (and drop-in alternatives), transistors, and general electronics parts.",
+        "student_notes": "Carries almost every type of IC or an equivalent alternative. WhatsApp: 0311-2528040 · Cell: 0300-2757240 · Tel: 021-35638940.",
+        "verified": True,
+        "added_by": "Muhammad Khan - Habib University",
+    },
 ]
 
 # Normalized listings extracted from all sheets of MIN_Delta-Initial Costing.xlsx
@@ -446,6 +462,7 @@ RAW_LISTINGS = [
     ("PCB-FERRIC-CHLORIDE", "Ferric Chloride PCB Etchant Bottle", "Ferric Chloride / PCB Etching Solution", "workshop_tool", "PCB, Soldering & Tools", "Consumable", "Chemical", "Bottle", "Ferric chloride solution for etching copper clad PCBs", 300, "Fixed", "zakai_enterprises", "", "Purchased at Shop #172, Cooperative Market, Saddar"),
     ("SVC-LASER-ENGRAVING-CNC", "Laser Engraving & Laser Cutting Service", "Laser Engraving / Laser Cutting (Korangi)", "fabrication_service", "Fabrication Services", "Service", "Service", "Custom Job", "Precision laser engraving and cutting for acrylic, metal, wood, and enclosures", None, "POR", "laserengraverspvtltd", "https://lasersengraverspvtltd.pk/", "Verified shop; ask for Director Tanver Saleem (+92312551094)"),
     ("SVC-CNC-MACHINING", "CNC Machining & Fabrication Service", "CNC Shop / CNC Cutting (Korangi)", "fabrication_service", "Fabrication Services", "Service", "Service", "Custom Job", "Custom CNC machining and industrial fabrication in Korangi Sector 24", None, "POR", "laserengraverspvtltd", "https://lasersengraverspvtltd.pk/", "Verified shop; ask for Director Tanver Saleem (+92312551094)"),
+    ("IC-GENERAL-TRANSISTORS", "All Types of ICs, Transistors & Equivalents (Walk-in IC Counter)", "Har Qisam ki IC / Transistors / IC Alternatives", "microcontroller_ic", "Electronics & ICs", "IC / Discrete", "Mixed (DIP/SMD)", "DIP / SMD / TO-220", "Wide walk-in stock of logic, analog, power ICs, transistors, and drop-in alternatives", None, "POR", "rizwan_electronics_ic_corner", "", "Shop No. 179, Co-operative Market, Saddar; stocks almost any IC or equivalent alternative"),
 ]
 
 # Enrich existing electronics part numbers with Karachi local market ask-for names
@@ -571,7 +588,7 @@ def main():
             "store_url": st.get("website_url", ""),
             "url_type": "product" if product_url else "store_only",
             "notes": notes,
-            "added_by": "Basil Saeed Bari - Jiddat3d",
+            "added_by": st.get("added_by") or "Basil Saeed Bari - Jiddat3d",
             "surveyed_date": TODAY,
         })
         existing_keys.add(dedup_key)
