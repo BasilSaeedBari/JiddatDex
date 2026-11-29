@@ -1,0 +1,62 @@
+{{define "content"}}
+{{$d := .Content}}
+<section class="form-wrap">
+  <h1>Community Submissions Review</h1>
+
+  {{if $d.TokenUnset}}
+  <div class="alert alert-err">
+    <code>ADMIN_TOKEN</code> is not configured in the server environment. Set <code>ADMIN_TOKEN</code> to enable submission approval.
+  </div>
+  {{else if not $d.Authorized}}
+  <p class="subtitle">Enter the server <code>ADMIN_TOKEN</code> to review pending shop and part submissions.</p>
+  {{if $d.Error}}<div class="alert alert-err">{{$d.Error}}</div>{{end}}
+  <form method="post" action="/admin/login" class="stack-form">
+    <label class="field">
+      <span>Admin Token</span>
+      <input type="password" name="token" required autocomplete="current-password">
+    </label>
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">Unlock Queue</button>
+    </div>
+  </form>
+  {{else}}
+  <p class="subtitle">Approving a submission creates or updates the vendor, part, and listing directly in SQLite.</p>
+  {{if $d.Submissions}}
+  <div class="offer-list">
+    {{range $d.Submissions}}
+    <div class="offer-row">
+      <div class="offer-main">
+        <div class="offer-vendor-line">
+          <strong>{{.PartName}}</strong>
+          <span class="badge {{if eq .Status "approved"}}badge-physical{{else if eq .Status "rejected"}}badge-warn{{else}}badge-online{{end}}">{{.Status}}</span>
+          {{if .PricePKR}}<span class="mono tag">{{formatPKR .PricePKR}}</span>{{end}}
+        </div>
+        <p class="offer-location">{{.VendorName}} &middot; {{.MarketArea}}{{if .LocalMarketName}} &middot; Ask for: {{.LocalMarketName}}{{end}}</p>
+        {{if .StudentNotes}}<p class="student-note">{{.StudentNotes}}</p>{{end}}
+      </div>
+      {{if eq .Status "pending"}}
+      <div class="offer-actions">
+        <form method="post" action="/admin/moderate">
+          <input type="hidden" name="id" value="{{.ID}}">
+          <input type="hidden" name="action" value="approve">
+          <button type="submit" class="btn-primary">Approve</button>
+        </form>
+        <form method="post" action="/admin/moderate">
+          <input type="hidden" name="id" value="{{.ID}}">
+          <input type="hidden" name="action" value="reject">
+          <button type="submit" class="btn-secondary">Reject</button>
+        </form>
+      </div>
+      {{end}}
+    </div>
+    {{end}}
+  </div>
+  {{else}}
+  <div class="empty-state">
+    <h2>Queue is empty</h2>
+    <p>No community submissions yet.</p>
+  </div>
+  {{end}}
+  {{end}}
+</section>
+{{end}}

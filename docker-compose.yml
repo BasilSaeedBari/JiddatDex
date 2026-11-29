@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  jiddatdex:
+    image: ghcr.io/basilsaeedbari/jiddatdex:main
+    container_name: jiddatdex_web
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Karachi
+    volumes:
+      - jiddatdex_data:/app/data
+    networks:
+      - proxy-net
+    labels:
+      caddy: jiddatdex.basilsaeedbari.com, dex.basilsaeedbari.com
+      caddy.reverse_proxy: "{{upstreams 8090}}"
+
+networks:
+  proxy-net:
+    external: true
+
+volumes:
+  jiddatdex_data:
+    name: jiddatdex_data

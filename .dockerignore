@@ -1,0 +1,7 @@
+.git
+graphify-out
+Raw_Data_Dumb
+data/*.db
+data/*.db-wal
+data/*.db-shm
+.impeccable

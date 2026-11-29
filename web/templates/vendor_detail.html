@@ -1,0 +1,61 @@
+{{define "content"}}
+{{$d := .Content}}
+{{$v := $d.Vendor}}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/vendors">Markets &amp; Vendors</a>
+  <span aria-hidden="true">/</span>
+  <span>{{$v.Name}}</span>
+</nav>
+
+<article class="detail-header">
+  <div class="vendor-detail-head">
+    <div class="vendor-title-with-logo">
+      <img class="vendor-logo vendor-logo-lg" src="/vendors/{{$v.ID}}/logo" alt="" width="44" height="44" loading="lazy">
+      <div>
+        <h1>{{$v.Name}}</h1>
+        <div class="detail-meta-row">
+          {{if $v.Verified}}<span class="badge badge-verified">Verified</span>{{end}}
+          <span class="badge {{if $v.IsPhysical}}badge-physical{{else}}badge-online{{end}}">{{$v.StoreType}}</span>
+          <span class="tag">{{$v.City}}{{if and $v.MarketArea (ne $v.MarketArea "Online PK")}} &middot; {{$v.MarketArea}}{{end}}</span>
+          {{if $v.ContactName}}<span class="tag">Contact: {{$v.ContactName}}</span>{{end}}
+        </div>
+      </div>
+    </div>
+    <div class="offer-actions">
+      {{if $v.MapsURL}}<a href="{{$v.MapsURL}}" target="_blank" rel="noopener noreferrer" class="action-btn">Open in Maps</a>{{end}}
+      {{if $v.WhatsAppHref}}<a href="{{$v.WhatsAppHref}}" target="_blank" rel="noopener noreferrer" class="action-btn action-wa">WhatsApp {{$v.WhatsApp}}</a>{{end}}
+      {{if $v.WebsiteURL}}<a href="{{$v.WebsiteURL}}" target="_blank" rel="noopener noreferrer" class="action-btn action-primary">Website</a>{{end}}
+    </div>
+  </div>
+  {{if $v.Address}}<p class="specs-line"><strong>Address:</strong> {{$v.Address}}</p>{{end}}
+  {{if $v.Specialty}}<p class="specs-line">{{$v.Specialty}}</p>{{end}}
+  {{if $v.StudentNotes}}<p class="student-note">{{$v.StudentNotes}}</p>{{end}}
+  {{if $v.AddedBy}}<p class="provenance-line"><span>Added by: {{$v.AddedBy}}</span></p>{{end}}
+  {{if $v.MapsEmbedURL}}
+  <div class="map-frame-wrap map-frame-lg">
+    <iframe class="map-frame" src="{{$v.MapsEmbedURL}}" title="Google Maps location for {{$v.Name}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+  {{end}}
+</article>
+
+<section class="sellers-section">
+  <div class="section-head">
+    <h2>Indexed Parts ({{len $d.Parts}})</h2>
+  </div>
+  <div class="part-grid">
+    {{range $d.Parts}}
+    <a class="part-card" href="/parts/{{.Slug}}">
+      <div class="part-card-top">
+        <span class="part-icon">{{catIcon .GroupSlug}}</span>
+        <span class="badge {{if .HasPhysical}}badge-physical{{else}}badge-online{{end}}">{{.MarketBadge}}</span>
+      </div>
+      <h3 class="part-title">{{.Title}}</h3>
+      {{if .LocalMarketName}}<p class="part-alias">Ask for: {{.LocalMarketName}}</p>{{else}}<p class="part-alias mono">{{.PartNumber}}</p>{{end}}
+      <div class="part-card-foot">
+        <span class="price mono">{{priceRange .MinPricePKR .MaxPricePKR}}</span>
+      </div>
+    </a>
+    {{end}}
+  </div>
+</section>
+{{end}}

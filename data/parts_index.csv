@@ -1,0 +1,535 @@
+slug,part_number,product_title,local_market_name,group_slug,group_label,category,item_type,mounting_type,package,min_price_pkr,max_price_pkr,offer_count
+2dm542-module-dev-board,2DM542,2DM542 Stepper Motor Driver,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,7000,7000,1
+2n7000-ic-discrete,2N7000,BS170 n Channel e MOSFET / 2N7000,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-92,30,30,1
+2n7002-ic-discrete,2N7002,2N7002 60V 300mA N-Ch Trench MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,SMD,SOT-23,15,15,1
+2sk2611-ic-discrete,2SK2611,2SK2611 (K2611) Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-247,,,1
+338s00817-ic-discrete,338S00817,"338S00817 (Rs 400) / 338S00839 USB (Rs 650) / 338S00942 (Rs 1,400)",,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,BGA,400,400,1
+343s00437-ic-discrete,343S00437,343S00437 iPhone 12 Main PMIC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,BGA,350,350,1
+3br0665j-ic-discrete,3BR0665J,3BR0665J Offline SMPS Controller IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,DIP,150,150,1
+3m-pos,3M-POS,3M-POS Rod End Bearing,Rod End / Heim Joint Bearing,bearings_hardware,Bearings & Hardware,bearing_linear,Mechanical,Mechanical,M3 Rod End,350,350,1
+4n25-ic-discrete,4N25,4N25 Optocoupler Phototransistor,,electronics,Electronics & ICs,optocoupler_isolator,IC / Discrete,Through-Hole,DIP-6,30,30,1
+4n35-ic-discrete,4N35,4N35 Optocoupler,,electronics,Electronics & ICs,optocoupler_isolator,IC / Discrete,Through-Hole,DIP-6,30,30,1
+60n60fd1-ic-discrete,60N60FD1,60N60FD1 600V 60A N-Channel MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-247,,,1
+623zz,623ZZ,623ZZ Miniature Ball Bearing,623ZZ Bearing,bearings_hardware,Bearings & Hardware,bearing_linear,Mechanical,Mechanical,3x10x4mm,45,45,1
+6n136-ic-discrete,6N136,6N136 8 Pin Transistor Optocoupler / HCPL2630 Optocoupler,,electronics,Electronics & ICs,optocoupler_isolator,IC / Discrete,Through-Hole,DIP-8,78,80,2
+7402-ic-discrete,7402,7402 / 74LS02 Quad NOR,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,50,50,1
+74126-ic-discrete,74126,74126 Quad Bus Buffer / 74LS139 / 74LS148 / 74LS151N / 74LS153,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14/16,75,75,1
+74154-ic-discrete,74154,"74154, 74157, 74HC161, 74166, 7437, 74HC244, 74HC273",,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14/16/20,,,1
+7417-ic-discrete,7417,7417 Hex Buffer Open-Collector HV,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,50,50,1
+74266-ic-discrete,74266,74266 Quad XNOR / 74LS688 8-Bit Comparator,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14/20,140,140,1
+7474-ic-discrete,7474,7474 Dual D Flip-Flop / 74LS75 4-Bit Latch / 74LS76 Dual JK,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14/16,65,65,1
+74hc00-ic-discrete,74HC00,74HC00 / 74LS00 Quad NAND,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,50,50,1
+74hc04-ic-discrete,74HC04,7404 / 74LS04 / 74HC04 Hex Inverter,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,50,50,1
+74hc08-ic-discrete,74HC08,7408 / 74LS08 Quad AND (74HC08 OOS PKR 30),,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,50,50,1
+74hc138-ic-discrete,74HC138,74HC138 3-to-8 Line Decoder IC,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP,110,110,1
+74hc147-ic-discrete,74HC147,74HC147 Priority Encoder IC,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP,95,95,1
+74hc151-ic-discrete,74HC151,74HC151 8-Input Multiplexer IC,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP,140,140,1
+74hc163-ic-discrete,74HC163,74HC163 Counter / 74165 Shift Reg / 74LS189 64-bit RAM / 74HC194,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-16,145,145,1
+74hc164-ic-discrete,74HC164,74HC164 8-Bit Shift Register IC,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP,75,75,1
+74hc595-ic-discrete,74HC595,74HC595 Shift Register IC (DIP & 74HC595D SMD),,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Mixed (DIP/SMD),DIP / SOIC,35,68,2
+74hc595d-ic-discrete,74HC595D,74HC595D 8-Bit Shift Register (SOP-16),,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,SMD,SOP-16,40,40,1
+74hc74-ic-discrete,74HC74,74HC74 Dual D-Type Flip-Flop IC,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP,40,50,2
+74hc85-ic-discrete,74HC85,74HC85 4-Bit Magnitude Comparator,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-16,100,100,1
+74ls06-ic-discrete,74LS06,74LS06 Hex Inverter Buffer/Driver,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,35,35,1
+74ls10-ic-discrete,74LS10,74LS10 Triple 3-In NAND,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,55,55,1
+74ls14-ic-discrete,74LS14,74LS14 Schmitt Trigger Hex Inverter,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,50,50,1
+74ls20-ic-discrete,74LS20,74LS20 Dual 4-In NAND / 74LS21 Dual 4-In AND,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,60,60,1
+74ls32-ic-discrete,74LS32,74LS32 Quad 2-In OR,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,55,55,1
+74ls83-ic-discrete,74LS83,74LS83 4-Bit Full Adder / 74LS283,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-16,70,70,1
+74ls86-ic-discrete,74LS86,74LS86 / 7486 Quad XOR,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,50,50,1
+74ls90-ic-discrete,74LS90,74LS90 Decade Counter / 74LS109 Dual J-K,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14/16,85,85,1
+78l05-ic-discrete,78L05,78L05 SMD Voltage Regulator,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOT-89,15,15,1
+78m05-ic-discrete,78M05,78M05 5V SMD Regulator,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,TO-252,50,50,1
+a3967-easydriver-module-dev-board,A3967-EasyDriver,EasyDriver Stepper Motor Driver (A3967),,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,300,300,1
+a4988-module-dev-board,A4988,A4988 Stepper Motor Driver,A4988 / Stepper Driver (Red/Green Board),motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,230,304,3
+a4989sldtr-t-ic-discrete,A4989SLDTR-T,Dual Full-Bridge MOSFET Driver IC A4989SLDTR-T,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,SMD,TSSOP-38,410,410,1
+acs712-ic-discrete,ACS712,ACS712 30A Current Sensor IC,,electronics,Electronics & ICs,current_sense,IC / Discrete,SMD,SOIC-8,480,480,1
+acs712-module-dev-board,ACS712,ACS712 5A Current Sensor Module,,electronics,Electronics & ICs,current_sense,Module / Dev Board,Module / Board,Module,230,250,4
+acs758-module-dev-board,ACS758,HW-525 ACS758 50A Hall Current Sensor Module,,electronics,Electronics & ICs,current_sense,Module / Dev Board,Module / Board,Module,1200,1200,2
+ad5726yrsz-ic-discrete,AD5726YRSZ,Analog Devices AD5726YRSZ 12-Bit SPI DAC,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,SSOP-16,5650,5650,1
+ad5933yrsz-ic-discrete,AD5933YRSZ,Analog Devices AD5933YRSZ 12-Bit DDS / Impedance,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,SSOP-16,7350,7350,1
+ad620-ic-discrete,AD620,AD620 Instrumentation Amplifier IC,,electronics,Electronics & ICs,current_sense,IC / Discrete,Through-Hole,DIP-8,600,600,1
+ad620an-ic-discrete,AD620AN,AD620AN Instrumentation Amplifier IC,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP,450,450,1
+ad7327bruz-ic-discrete,AD7327BRUZ,Analog Devices AD7327BRUZ 8-Ch 13-Bit SAR ADC,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,TSSOP-20,2430,2430,1
+ad790aq-ic-discrete,AD790AQ,Analog Devices High Speed Comparator AD790AQ,,electronics,Electronics & ICs,comparator_ic,IC / Discrete,Through-Hole,CDIP-8,4150,4150,1
+ad8226-ic-discrete,AD8226,AD8226 Wide Supply Range Rail-to-Rail Output Instrumentation Amplifier,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,SMD,MSOP/SOIC-8,441,441,1
+ade7880acpz-ic-discrete,ADE7880ACPZ,Analog Devices ADE7880ACPZ Energy Metering AFE,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,LFCSP-40,5350,5350,1
+adg408br-ic-discrete,ADG408BR,Analog Devices ADG408BR 8-Ch Analog MUX,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,SOIC-16,85,85,1
+ads1115-module-dev-board,ADS1115,ADS1115 16-Bit I2C ADC Module,,electronics,Electronics & ICs,mixed_signal_ic,Module / Dev Board,Module / Board,Module,650,650,1
+ads1220-ic-discrete,ADS1220,TI ADS1220 24-Bit ADC,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,TSSOP-16,2320,2320,1
+ads8556ipm-ic-discrete,ADS8556IPM,TI ADS8556IPM 6-Ch 16-Bit ADC,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,LQFP-64,6500,6500,1
+ads8588hipm-ic-discrete,ADS8588HIPM,TI ADS8588HIPM 8-Ch 16-Bit Simultaneous ADC,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,LQFP-64,7850,7850,1
+ae9t-ic-discrete,AE9T,AE9T N-Channel Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,SMD,SOT-23,30,30,1
+alc5665-ic-discrete,ALC5665,ALC5665 Realtek Audio Codec IC,,electronics,Electronics & ICs,audio_rf_mobile_ic,IC / Discrete,SMD,BGA,350,350,1
+am25ls07pc-ic-discrete,AM25LS07PC,AM25LS07PC 6-Bit Schottky Register,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-16,440,440,1
+ams1117-ic-discrete,AMS1117,AMS1117 (1.2V/1.5V/2.5V/3.3V/ADJ Rs 20; 5V Rs 15; 1.8V Rs 28),,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOT-223,15,28,3
+ams1117-module-dev-board,AMS1117,AMS1117-3.3 3-Pin Regulator Module (also 5V/1.8V ICs POR),,electronics,Electronics & ICs,regulator_smps_pmic,Module / Dev Board,Module / Board,Module,68,68,1
+aotf12n50-ic-discrete,AOTF12N50,AOTF12N50 500V 12A N-Channel MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,TO-220F,60,60,1
+ap5056-ic-discrete,AP5056,Battery Charge Management IC AP5056,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOP-8,220,220,1
+apc2010-ic-discrete,APC2010,APC2010 IGBT/MOSFET Gate Driver IC,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,Unknown,Unspecified,450,450,1
+arduino-nano-uno-mega-module-dev-board,Arduino-Nano-Uno-Mega,Arduino Nano V3 / Arduino Uno R3 DIP / Arduino Mega 2560,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Through-Hole,DIP,650,650,1
+arduino-nano-v3-module-dev-board,Arduino-Nano-V3,Arduino Nano V3.0 ATmega328,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,650,660,3
+arduino-uno-r3-module-dev-board,Arduino-Uno-R3,"Arduino UNO R3 SMD (Rs 950) / DIP (Rs 1,390)",,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,950,950,1
+arduino-uno-r4-module-dev-board,Arduino-Uno-R4,Arduino Uno R4 Minima (RA4M1 Cortex-M4) / R4 WiFi Clone,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Dev Board,2000,2000,1
+at42qt2120-xu-ic-discrete,AT42QT2120-XU,AT42QT2120-XU 12-Ch Capacitive Touch,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,TSSOP,720,720,1
+at89c2051-ic-discrete,AT89C2051,AT89C2051 8-bit Microcontroller,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Unknown,Unspecified,350,350,1
+at89c52-ic-discrete,AT89C52,AT89C52 8-bit MCU,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP,180,500,2
+at89s52-ic-discrete,AT89S52,AT89C2051 / AT89C4051 / AT89C51 / AT89C52 / AT89S51 (AT89S52 Rs 260),,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Unknown,Unspecified,250,600,5
+at90can128-16au-ic-discrete,AT90CAN128-16AU,Atmel AT90CAN128-16AU 16MHz,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,SMD,TQFP-64,1810,1810,1
+atmega128-ic-discrete,ATMEGA128,ATmega128 AVR 64-Pin / ATmega8 AVR 28-Pin,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Unknown,Unspecified,350,350,1
+atmega16-ic-discrete,ATMEGA16,ATmega16 AVR 8-Bit MCU,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP,,,1
+atmega168-ic-discrete,ATMEGA168,ATMEGA168 DIP IC,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP,650,650,1
+atmega16a-ic-discrete,ATMEGA16A,ATmega16A AVR MCU,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP-40,1450,1450,1
+atmega32-ic-discrete,ATMEGA32,ATmega32 / ATmega32A AVR 8-Bit MCU,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP,,,1
+atmega328p-ic-discrete,ATMEGA328P,ATmega328P Microcontroller,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Unknown,Unspecified,480,1400,10
+atmega32a-pu-ic-discrete,ATMEGA32A-PU,ATmega32A-PU AVR MCU,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP-40,1800,1800,1
+atmega8-ic-discrete,ATMEGA8,ATMEGA8L / ATMEGA8 28-Pin MCU,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP,800,800,1
+atmega8l-8pu-ic-discrete,ATMEGA8L-8PU,ATmega8L-8PU / 8A AVR MCU,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP-28,690,690,1
+attiny13a-ic-discrete,ATTINY13A,ATTINY13A-SSU / 8-PDIP 20MHz,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Unknown,Unspecified,300,300,1
+attiny85-ic-discrete,ATTINY85,ATtiny45 / ATtiny2313 / ATtiny85 AVR DIP/SOIC,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP,275,650,5
+aw87329-ic-discrete,AW87329,AW87329 (Rs 220) / AW87319 (Rs 220) / AW87339 (Rs 280) Audio Amp IC,,electronics,Electronics & ICs,audio_rf_mobile_ic,IC / Discrete,SMD,BGA/CSP,220,220,1
+bcm43596xkubg-ic-discrete,BCM43596XKUBG,Broadcom WiFi ICs: BCM43596XKUBG (Rs 600) / BCM43455XKUBG (Rs 850),,electronics,Electronics & ICs,audio_rf_mobile_ic,IC / Discrete,SMD,BGA,600,600,1
+bq24157a-ic-discrete,BQ24157A,BQ24157A Charging IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,BGA/CSP,180,180,1
+bq24196-ic-discrete,BQ24196,BQ24196 (Rs 180) / BQ24192 (Rs 280) / BQ24190 (Rs 500),,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,QFN,180,180,1
+bq24259-ic-discrete,BQ24259,BQ24259 / BQ24261 Charger IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,QFN,350,350,1
+bq24296m-ic-discrete,BQ24296M,BQ24296M Charge Control IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,QFN,250,250,1
+bq25600d-ic-discrete,BQ25600D,BQ25600D Charger IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,WLCSP,480,480,1
+bq25790-ic-discrete,BQ25790,BQ25790 Charger IC (TI 1–4S I2C Buck-Boost),,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,QFN,550,550,1
+bq25892-ic-discrete,BQ25892,BQ25892 Charging IC (TI I2C Switch-Mode),,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,QFN,500,500,1
+bq25910-ic-discrete,BQ25910,BQ25910 3-Level Buck Charger IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,BGA/CSP,600,600,1
+bq25975-ic-discrete,BQ25975,BQ25975 (Rs 500) / BQ25980 (Rs 450) / BQ25968 (Rs 500),,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,BGA/CSP,450,450,1
+bracket-2020-3way,BRACKET-2020-3WAY,2020 3-Way Corner Cube Connector,3-Way Corner / 2020 Cube,extrusions_frame,Extrusions & Frame,extrusion_frame,Mechanical,Mechanical,20x20mm 3-way,350,350,1
+bracket-2020-l,BRACKET-2020-L,2020 Aluminium L-Corner Bracket,L-Bracket / 2020 Corner Fitting,extrusions_frame,Extrusions & Frame,extrusion_frame,Mechanical,Mechanical,20x20mm,35,35,1
+bs107-ic-discrete,BS107,BS107 Small-Signal MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-92,,,1
+bss138lt1g-ic-discrete,BSS138LT1G,BSS138LT1G (J1) 50V 200mA N-Ch MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,SMD,SOT-23,5,5,1
+bts7960-module-dev-board,BTS7960,IBT2 BTS7960B BTS7960 43A H-bridge Motor Driver Module,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,1588,1588,1
+bts7960b-module-dev-board,BTS7960B,Double BTS7960B DC 43A H-Bridge Motor Driver,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,1400,1600,3
+buck-12v-3a-hv-module-module-dev-board,Buck-12V-3A-HV-Module,12V 3A 16V–90V High-Voltage Step-Down Buck Module,,electronics,Electronics & ICs,regulator_smps_pmic,Module / Dev Board,Module / Board,Module,850,850,1
+c317-ic-discrete,C317,C317 Optocoupler IC,,electronics,Electronics & ICs,optocoupler_isolator,IC / Discrete,Through-Hole,DIP-4,,,1
+ca3130-ic-discrete,CA3130,CA3130 Operational Amplifier (BiMOS Single-Supply Rail-to-Rail Output),,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-8,206,220,2
+ca3130ez-ic-discrete,CA3130EZ,Intersil Operational Amplifier CA3130EZ,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-8,380,380,1
+cat24c64wi-gt3-ic-discrete,CAT24C64WI-GT3,CAT24C64WI-GT3 64Kbit I2C EEPROM,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,SOIC-8,130,130,1
+cc2530f256rhar-ic-discrete,CC2530F256RHAR,TI CC2530F256RHAR Zigbee SoC,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,SMD,QFN-40,1680,1680,1
+cc2540f256rhar-ic-discrete,CC2540F256RHAR,TI CC2540F256RHAR BLE 2.4GHz SoC,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,SMD,QFN-40,450,450,1
+cc2650f128rgzt-ic-discrete,CC2650F128RGZT,TI CC2650F128RGZT 32-Bit MCU,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,SMD,QFN-48,1550,1550,1
+cd4011-ic-discrete,CD4011,CD4011 / CD4013BE / CD4017 / CD4026BE / CD4028BE / CD4030 / CD4033 / CD4040BE / CD4047 / CD4060BE / CD4069 / CD4070BE / CD4075 / CD4093BMS,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14/16,35,35,1
+cd4026-ic-discrete,CD4026,CD4026 Johnson Decade Counter IC,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP,99,99,1
+cd4047bcn-ic-discrete,CD4047BCN,OnSemi CD4047BCN Monostable/Astable,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,PDIP-14,50,50,1
+cd4075be-ic-discrete,CD4075BE,TI CD4075BE Triple 3-Input OR,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,65,65,1
+cd4093-ic-discrete,CD4093,CD4093 / HCF4093BE Quad NAND Schmitt Trigger,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP,50,50,1
+cd4543be-ic-discrete,CD4543BE,CMOS BCD-to-7-Seg Driver CD4543BE,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-16,120,120,1
+cks32f103c8t6-module-dev-board,CKS32F103C8T6,CKS32F103C8T6 Arm Cortex-M3 Minimum System Development Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,350,588,2
+cny74-4h-ic-discrete,CNY74-4H,Vishay 4-Channel Optoisolator CNY74-4H,,electronics,Electronics & ICs,optocoupler_isolator,IC / Discrete,Through-Hole,DIP-16,650,650,1
+conn-dupont-254,CONN-DUPONT-254,Dupont 2.54mm Jumper Housing & Crimp Pin Kit,"Jumper Headers (Black, 2.54mm) / Relimate Black",wiring_power,Wiring & Power,wiring_connector,Mechanical,Through-Hole,2.54mm Pitch,,,1
+conn-jst-xh,CONN-JST-XH,JST-XH / Relimate 2.54mm Connector Kit (2/3/4-Pin),"Relimate Connector (White, 2.54mm)",wiring_power,Wiring & Power,wiring_connector,Mechanical,Through-Hole,2.54mm Pitch,,,1
+coupler-5x8,COUPLER-5X8,Flexible Shaft Coupler 5mm to 8mm (D19 L25),Flexible Coupler / Z-Motor Coupler,motors,Motors & Motion,motion_belt_pulley,Mechanical,Mechanical,5mm to 8mm bore,250,250,1
+cs47l93-ic-discrete,CS47L93,CS47L93 Cirrus Logic Audio DSP/Codec IC,,electronics,Electronics & ICs,audio_rf_mobile_ic,IC / Discrete,SMD,BGA,300,300,1
+cy7c1041g30-ic-discrete,CY7C1041G30,CY7C1041G30 4-Mbit CMOS SRAM,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,TSOP,1555,1555,1
+cy7c68013a-ic-discrete,CY7C68013A,Cypress CY7C68013A Low Power USB Interface,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,SSOP-56,2540,2540,1
+d13164-ic-discrete,D13164,D13164 Car Audio Regulator IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,ZIP-15,535,535,1
+dg408dy-ic-discrete,DG408DY,DG408DY 8-Ch CMOS Analog MUX,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,SOIC-16,165,165,1
+dm74ls47a-ic-discrete,DM74LS47A,74LS47 (DM74LS47A) / 74LS48 BCD-7Seg,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-16,90,90,1
+dm8542n-ic-discrete,DM8542N,DM8542N Tri-state Quad I/O Register,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP,290,290,1
+dp0980-ic-discrete,DP0980,DP0980 100V N-Channel Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,78,78,1
+drv603-ic-discrete,DRV603,DRV603 SMD Stereo Line Driver IC,,electronics,Electronics & ICs,audio_rf_mobile_ic,IC / Discrete,SMD,SMD,290,290,1
+drv8825-module-dev-board,DRV8825,DRV8825 Stepper Motor Driver With Aluminum Heat Sink,DRV8825 / Stepper Driver (Purple Board),motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,StepStick Module,451,560,5
+drv8825-mod-module-dev-board,DRV8825-MOD,DRV8825 Stepper Driver Module with Heatsink,DRV8825 / Stepper Driver (Purple Board),motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,StepStick Module,280,280,1
+ds1307-ic-discrete,DS1307,DS1307 Real-Time Clock IC,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,PDIP-8,70,70,1
+ds2431p-ic-discrete,DS2431P,Maxim DS2431P+T&R 1Kb 1-Wire EEPROM,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,TSOC-6,290,290,1
+dspic30f2010-ic-discrete,DSPIC30F2010,dsPIC30F2010 Microcontroller 28-Pin DIP/SOIC (Original Microchip: Rs 800),,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP,690,1150,10
+dspic30f3014-ic-discrete,DSPIC30F3014,Microchip dsPIC30F3014-30I/P Motor Control,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP-40,2950,2950,1
+dw01a-ic-discrete,DW01A,Lithium Battery Protection IC DW01A,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOT-23-6,20,35,2
+e-l6258ex-ic-discrete,E-L6258EX,STMicroElectronics Bipolar Motor Driver DMOS E-L6258EX,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Unknown,PowerSO-36,3350,3350,1
+el7242csz-ic-discrete,EL7242CSZ,Intersil Dual MOSFET Driver IC EL7242CSZ,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,SMD,SOIC-8,680,680,1
+em78p153spj-ic-discrete,EM78P153SPJ,ELAN EM78P153SPJ 8-Bit MCU,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP-14,180,180,1
+epm7064lc84-15-ic-discrete,EPM7064LC84-15,Altera CPLD EPM7064LC84-15,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,SMD,PLCC-84,4250,4250,1
+epm7064slc84-10-ic-discrete,EPM7064SLC84-10,Altera CPLD EPM7064SLC84-10,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,SMD,PLCC-84,2750,2750,1
+esp-wroom-32-module-dev-board,ESP-WROOM-32,ESP32 ESP-wroom-32 / ESP32-wroom-32U,,electronics,Electronics & ICs,microcontroller_ic,Module / Dev Board,SMD,Bare RF Module (SMD),892,900,2
+esp32-module-dev-board,ESP32,WROOM ESP32 WiFi Microcontroller Development Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,950,1150,9
+esp32-c3-module-dev-board,ESP32-C3,ESP32-C3 Super Mini Development Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,450,700,4
+esp32-c3-supermini-module-dev-board,ESP32-C3-SuperMini,HW-466AB ESP32 C3 Super Mini Development Board (ESP32-C3FH4),,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Dev Board,490,700,2
+esp32-c5-module-dev-board,ESP32-C5,ESP32-C5-DevKitC-1 Dual-Band Wi-Fi 6 Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,6000,6000,1
+esp32-cam-module-dev-board,ESP32-CAM,ESP32-CAM OV2640 Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,1530,1530,1
+esp32-p4-module-dev-board,ESP32-P4,"ESP32-P4-WIFI6-DEV-KIT (with ESP32-C6, 32MB PSRAM)",,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,7450,7450,1
+esp32-s2-mini-module-dev-board,ESP32-S2-Mini,Esp32 S2 Mini V1.0.0 / WEMOS LOLIN32 Lite / Wroom 32D Dev Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Dev Board,843,843,1
+esp32-s3-module-dev-board,ESP32-S3,Pre Soldered ESP32-S3-DevKitC-1-N8R2 / N16R8,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Dev Board,1323,2600,5
+esp32-s3-n16r8-module-dev-board,ESP32-S3-N16R8,ESP32 S3 N16R8 WiFi + Bluetooth Development Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,1500,1500,1
+esp32-wroom-32u-module-dev-board,ESP32-WROOM-32U,ESP32-WROOM-32U External Antenna Module (4/8/16MB),,electronics,Electronics & ICs,microcontroller_ic,Module / Dev Board,Module / Board,Module,950,950,1
+esp32-wroom-32ue-module-dev-board,ESP32-WROOM-32UE,ESP32 WROOM 32UE WiFi Module / MCU,,electronics,Electronics & ICs,microcontroller_ic,Module / Dev Board,Module / Board,Module,1100,1100,1
+esp32s-module-dev-board,ESP32S,38 Pin NodeMCU ESP32S ESP-WROOM-32 with CH9102X,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,1200,1210,2
+esp8266-module-dev-board,ESP8266,ESP8266 NodeMCU WiFi Dev Board / Wemos D1 Mini,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,400,1495,4
+eta6953-ic-discrete,ETA6953,ETA6953 Charging IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,QFN,300,300,1
+ext-2020-2m,EXT-2020-2M,2020 T-Slot Aluminium Extrusion (2 Meter),2020 T-Slot 2 Meter,extrusions_frame,Extrusions & Frame,extrusion_frame,Mechanical,Mechanical,20x20mm (2m),2200,2200,1
+ext-2020-tslot,EXT-2020-TSLOT,"2020 T-Slot Aluminium Extrusion (T6, per Foot)",2020 Aluminium Extrusion / T-Slot,extrusions_frame,Extrusions & Frame,extrusion_frame,Mechanical,Mechanical,20x20mm (per ft),280,280,1
+ext-2020-vslot,EXT-2020-VSLOT,2020 V-Slot / T-Slot Anodized Aluminium Extrusion (1 ft),2020 V-Slot Extrusion,extrusions_frame,Extrusions & Frame,extrusion_frame,Mechanical,Mechanical,20x20mm (per ft),290,290,1
+f15n05l-ic-discrete,F15N05L,F15N05L 15A 50V Logic Level N-Channel Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,78,78,1
+f28379d-module-dev-board,F28379D,TI C2000 Delfino LAUNCHXL-F28379D,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,24600,24600,1
+f623zz,F623ZZ,F623ZZ Flanged Miniature Bearing,F623ZZ Flange Bearing,bearings_hardware,Bearings & Hardware,bearing_linear,Mechanical,Mechanical,3x10x4mm Flanged,200,200,1
+f695-2rs,F695-2RS,F695 Flanged Ball Bearing,F695 Flange Bearing,bearings_hardware,Bearings & Hardware,bearing_linear,Mechanical,Mechanical,5x13x4mm Flanged,120,120,1
+fan-5015-12v,FAN-5015-12V,5015 12V Radial Blower Fan,Blower Fan 50mm / Turbine Fan (12V),printing_toolhead,3D Printing & Toolhead,cooling_fan,Electromechanical,Mechanical,"50x50x15mm, 12V",,,1
+fcm8201qyc-ic-discrete,FCM8201QYC,3-Phase DC Motor Controller Driver IC FCM8201QYC,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,SMD,QFN,835,835,1
+fe1-1-ic-discrete,FE1.1,FE1.1 4-Port USB 2.0 Hub Controller,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,QFP-48 / SSOP,120,120,1
+fna41560b2-module-dev-board,FNA41560B2,Fairchild Smart Power IGBT IC FNA41560B2 (600V/15A),,motors,Motors & Motion,motor_driver_ic,Module / Dev Board,Module / Board,Module,3250,3250,1
+fp5138-ic-discrete,FP5138,FP5138 Boost Controller IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOIC,30,30,1
+fs8205a-ic-discrete,FS8205A,Battery Protection Chip FS8205A (8205A),,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,TSSOP-8,25,25,1
+g3r20mt12n-ic-discrete,G3R20MT12N,Genesic SiC MOSFET N-Ch 105A 1.2kV G3R20MT12N,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,SMD,SOT-227,21600,21600,1
+gt2-belt-6mm,GT2-BELT-6MM,GT2 / 2MGT Steel-Core Timing Belt (6mm),Timing Belt (6mm) / GT2 Belt,motors,Motors & Motion,motion_belt_pulley,Mechanical,Mechanical,"2mm pitch, 6mm wide",143,143,1
+gt2-pulley-20t,GT2-PULLEY-20T,"GT2 20T Aluminum Timing Pulley (5mm Bore, 6mm Belt)",Belt Pulley (5mm bore) / GT2 Pulley,motors,Motors & Motion,motion_belt_pulley,Mechanical,Mechanical,"20T, 5mm bore",210,210,1
+hcpl-3120-ic-discrete,HCPL-3120,A3120 / HCPL3120 / HCPL-3120 Gate Driver Optocoupler,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,Through-Hole,DIP-8,150,550,2
+hcpl-7840-ic-discrete,HCPL-7840,Hcpl 7840 Hcpl-7840 Isolated Amplifier For Current Sensing,,electronics,Electronics & ICs,current_sense,IC / Discrete,Through-Hole,DIP-8/SO-8,333,333,2
+heated-bed-mk2b-module-dev-board,HEATED-BED-MK2B,"MK2B 3D Printer PCB Heated Bed (214x214mm, 12V/24V)",Heated Bed / Garam Bed (12V),printing_toolhead,3D Printing & Toolhead,filament_bed,Module / Dev Board,Module / Board,214x214mm PCB,1800,1950,2
+hlw8012-ic-discrete,HLW8012,HLW8012 High-Precision Energy Metering IC,,electronics,Electronics & ICs,current_sense,IC / Discrete,SMD,SOIC,98,98,1
+hlw8032-ic-discrete,HLW8032,HLW8032 High-Precision Energy Metering IC,,electronics,Electronics & ICs,current_sense,IC / Discrete,SMD,SOIC,150,150,1
+hotend-e3d-v6,HOTEND-E3D-V6,"E3D V6 / J-Head Hotend Assembly (12V, 0.4mm)",V6 Hotend / Garam Karne wala Part,printing_toolhead,3D Printing & Toolhead,hotend_extruder,Mechanical,Mechanical,"12V, 0.4mm Nozzle",1450,1699,2
+ht12d-ic-discrete,HT12D,HT12D RF Decoder IC,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,DIP-18,230,230,1
+hy1920-ic-discrete,HY1920,HY1920 MOSFET New N-channel Power Transistor,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,196,200,2
+hy3215-ic-discrete,HY3215,HY3215 MOSFET TO-220 (Refurb) / HY3215 TO-247,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220 / TO-247,235,560,2
+hy5012-ic-discrete,HY5012,HY5012 125V 300A N-Channel MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,Unspecified,500,500,1
+ina129-module-dev-board,INA129,INA129 Instrumentation Amplifier Module,,electronics,Electronics & ICs,current_sense,Module / Dev Board,Module / Board,Module,840,840,1
+ina219-module-dev-board,INA219,Ina219 Bi-direction Dc Current Power Supply Sensor Module (GY-219),,electronics,Electronics & ICs,current_sense,Module / Dev Board,Module / Board,Module,367,530,3
+ina333-module-dev-board,INA333,Precision Instrumentation Amp CJMCU-333 INA333,,electronics,Electronics & ICs,op_amp_inamp_ic,Module / Dev Board,Module / Board,Module,730,730,1
+ipp045n10n3g-ic-discrete,IPP045N10N3G,IPP045N10N3G 100V100A N-Channel Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,118,118,1
+ir2101-ic-discrete,IR2101,IR2101 High And Low Side Driver IC,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,Through-Hole,DIP-8,304,304,2
+ir2101pbf-ic-discrete,IR2101PBF,IR2101PBF High/Low Side MOSFET Driver,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,Through-Hole,DIP-8,290,290,1
+ir2103-ic-discrete,IR2103,IR2103 Half-Bridge Driver IC,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,Through-Hole,DIP-8,230,343,6
+ir2103s-ic-discrete,IR2103S,IR2103S SMD Half-Bridge MOSFET Driver IC SOIC-8,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,SMD,SOIC-8,270,275,2
+ir2104-ic-discrete,IR2104,DIP-8 Gate Drivers IC Chip IR2104,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,Through-Hole,DIP-8,353,360,3
+ir2104s-ic-discrete,IR2104S,IR2104 IC SMD IR2104S SOP8 Driver,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,SMD,SOP-8,310,310,2
+ir2110-ic-discrete,IR2110,IR2110 MOSFET & IGBT Driver IC (semiconductor-ics collection),,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,Through-Hole,DIP,270,480,4
+ir2136s-ic-discrete,IR2136S,IR2136S 3-Phase Bridge Driver SMD,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,SMD,SOIC,,,1
+ir2153-ic-discrete,IR2153,IR2153 IC Self-oscillating Half-bridge Driver,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,Through-Hole,DIP-8,225,225,2
+ir2184-ic-discrete,IR2184,IR2184 MOSFET Driver IC,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,Through-Hole,DIP,,,1
+ir2184s-ic-discrete,IR2184S,IR2184S Half-Bridge MOSFET Driver IC (SOP-8),,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,SMD,SOP-8,230,230,2
+irf1404-ic-discrete,IRF1404,Pullout MOSFET IRF1404,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,157,180,2
+irf1407-ic-discrete,IRF1407,IRF1407 75V 130A N-Channel TO-220 MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,180,180,2
+irf150-ic-discrete,IRF150,IRF150 N-Channel Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,180,180,1
+irf20n60-ic-discrete,IRF20N60,IRF 20N60 600V N-Channel Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,170,170,1
+irf3205-ic-discrete,IRF3205,IRF3205 N-Channel Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,130,150,5
+irf3205pbf-ic-discrete,IRF3205PBF,MOSFET IRF3205PBF TO-220 55V 110A,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,90,110,2
+irf3710-ic-discrete,IRF3710,IRF3710 N-Ch 100V 57A TO-220AB,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,Unspecified,80,157,4
+irf520-module-dev-board,IRF520,IRF520 MOSFET Driver Module,,electronics,Electronics & ICs,mosfet_module,Module / Dev Board,Module / Board,Module,100,100,1
+irf530-ic-discrete,IRF530,Irf 530 Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,98,98,1
+irf540n-ic-discrete,IRF540N,IRF540N N-Channel MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,50,180,5
+irf540n-module-dev-board,IRF540N,4-Channel MOSFET Switch Module IRF540 V4.0+,,electronics,Electronics & ICs,mosfet_module,Module / Dev Board,Module / Board,Module,1750,1750,1
+irf630-ic-discrete,IRF630,IRF630 N-Channel MOSFET 200V 9A (Set of 3pcs),,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,85,85,1
+irf640-ic-discrete,IRF640,IRF640 / IRF640NPbF N-Channel Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,TO-220AB,95,110,2
+irf640n-ic-discrete,IRF640N,IRF640N Power MOSFET / 13N60 TO-220F MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,Unspecified,110,165,2
+irf730-ic-discrete,IRF730,IRF730 Power MOSFET 400V 3.5A,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,45,45,1
+irf740-ic-discrete,IRF740,IRF740 N-Channel Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,90,110,2
+irf75n75-ic-discrete,IRF75N75,IRF75N75 N-Channel Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,130,130,1
+irf80nf70-ic-discrete,IRF80NF70,IRF80NF70 N-Channel Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,60,60,1
+irf840-ic-discrete,IRF840,IRF840 N-Channel 8A 500V Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,80,100,3
+irf9530n-ic-discrete,IRF9530N,IRF9530N P Channel MOSFET Original (Used),,electronics,Electronics & ICs,mosfet_p_channel,IC / Discrete,Through-Hole,TO-220,127,127,1
+irf9540-ic-discrete,IRF9540,SMD IRF9540 MOSFET - P-Channel Power MOSFET TO263-3,,electronics,Electronics & ICs,mosfet_p_channel,IC / Discrete,SMD,TO-263 (D2PAK),127,210,3
+irf9540nspbf-ic-discrete,IRF9540NSPBF,IRF9540NSPBF TO263-3 MOSFET -100V -23A,,electronics,Electronics & ICs,mosfet_p_channel,IC / Discrete,SMD,TO-263 (D2PAK),88,88,1
+irfb3307-ic-discrete,IRFB3307,IRFB3307 75V 120A N-Channel MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,Unspecified,200,200,1
+irfb4110-ic-discrete,IRFB4110,IRFB3307 / IRFB4110 / IRFB4115,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,206,240,2
+irfb4115-ic-discrete,IRFB4115,IRFB3607PBF 80A 75V / IRFB4115 Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,Unspecified,240,410,3
+irfp250-ic-discrete,IRFP250,IRFP250 200V 30A Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-247,320,320,1
+irfp250n-ic-discrete,IRFP250N,IRFP250N / IRFP260N / IRFP150A Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,Unspecified,360,360,1
+irfp450-ic-discrete,IRFP450,IRFP450 Power MOSFET N-Channel,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-247,200,300,2
+irfz44n-ic-discrete,IRFZ44N,IRFZ44N N-Channel Power MOSFET,IRFZ44N Power MOSFET,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,60,100,8
+irlz34n-ic-discrete,IRLZ34N,"IRLZ34N N-channel MOSFET – 55V, 30A, Logic Level",,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,88,90,2
+iso124u-ic-discrete,ISO124U,TI Isolation Amplifier ISO124U,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,SMD,SOIC-8,8700,8700,1
+jrc4558d-ic-discrete,JRC4558D,JRC4558D Dual Op Amp 4558D,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-8,157,157,2
+ka3100d-ic-discrete,KA3100D,KA3100D Stepping Motor Driver,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,DIP/SIP,78,78,1
+ka7552-ic-discrete,KA7552,KA7552 Dual Operational Amplifier IC,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-8,118,118,1
+l293d-ic-discrete,L293D,L293d Ic Dual H-bridge Motor Driver In Pakistan,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,DIP-16,58,190,7
+l298-module-dev-board,L298,L298 Dual H-Bridge Motor Driver Module,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,370,370,1
+l298-mini-module-dev-board,L298-Mini,DC Motor Driver Mini L298 / 1.5A Dual Channel Module,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,240,240,1
+l298n-ic-discrete,L298N,L298N Motor Driver Dual IC 2A 5V–46V,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,Multiwatt-15,340,460,2
+l298n-module-dev-board,L298N,Mini L298N Motor Driver,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,145,410,7
+l7805cv-ic-discrete,L7805CV,L7805CV 5V Linear Regulator,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,TO-220,25,25,1
+l7815cv-ic-discrete,L7815CV,L7815CV 15V Linear Regulator,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,TO-220,43,43,1
+l7818cv-ic-discrete,L7818CV,L7818CV 18V Linear Regulator,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,TO-220,30,30,1
+l78l12acz-ic-discrete,L78L12ACZ,ST L78L12ACZ 12V 100mA Regulator,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,TO-92,100,100,1
+l9110s-module-dev-board,L9110S,L9110S Dual Channel DC Motor Driver Board,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,220,220,1
+lcd-2004-sd-module-dev-board,LCD-2004-SD,2004 LCD Controller with SD Card Slot (RAMPS),20x4 LCD / 3D Printer Screen,electronics,Electronics & ICs,electronics_3d_printer,Module / Dev Board,Module / Board,20x4 Character LCD,1600,1700,2
+ld1117v33-ic-discrete,LD1117V33,LD1117V33 3.3V LDO Regulator,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,TO-220,100,100,1
+lf33-ic-discrete,LF33,LF33 3.3V LDO Regulator,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,TO-220,130,130,1
+lf353n-ic-discrete,LF353N,Dual J-FET Operational Amplifier LF353N,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-8,215,215,1
+lf356n-ic-discrete,LF356N,LF356N / LF356BN JFET Input Op-Amp,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP,,,1
+lm1086isx-3-ic-discrete,LM1086ISX-3,TI LM1086ISX-3.3/NOPB 1.5A LDO,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,TO-263-3,750,750,1
+lm1117t-ic-discrete,LM1117T,LM1117T Linear Voltage Regulator,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,TO-220,130,130,1
+lm12uu,LM12UU,LM12UU 12mm Linear Ball Bearing,LM12UU Linear Bearing,bearings_hardware,Bearings & Hardware,bearing_linear,Mechanical,Mechanical,12x21x30mm,280,280,1
+lm2596-ic-discrete,LM2596,LM2596 Step-Down Switching Regulator IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,DIP / TO-220,105,105,1
+lm2596-module-dev-board,LM2596,LM2596 DC-DC Buck Converter Module,,electronics,Electronics & ICs,regulator_smps_pmic,Module / Dev Board,Module / Board,Module,160,160,1
+lm2596hv-module-dev-board,LM2596HV,LM2596HV DC-DC Step Down Regulator,,electronics,Electronics & ICs,regulator_smps_pmic,Module / Dev Board,Module / Board,Module,750,750,1
+lm2901n-ic-discrete,LM2901N,LM2901N Quad Differential Comparator,,electronics,Electronics & ICs,comparator_ic,IC / Discrete,Through-Hole,DIP,,,1
+lm2902n-ic-discrete,LM2902N,LM2902N Operational Amplifier IC,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-14,118,120,3
+lm2903dr-ic-discrete,LM2903DR,LM2903DR Dual Comparator,,electronics,Electronics & ICs,comparator_ic,IC / Discrete,SMD,SOIC,25,25,1
+lm311-ic-discrete,LM311,LM311 (Single High-Speed Voltage Comparator),,electronics,Electronics & ICs,comparator_ic,IC / Discrete,Through-Hole,DIP-8,98,98,2
+lm317-ic-discrete,LM317,LM317 Adjustable Voltage Regulator,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,TO-220,35,45,2
+lm317s-ic-discrete,LM317S,LM317S Adjustable Voltage Regulator,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,TO-263,50,50,1
+lm317t-ic-discrete,LM317T,LM317T Adjustable Voltage Regulator,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,TO-220,190,190,1
+lm324-ic-discrete,LM324,LM324 Quad Op-Amp IC (DIP),,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP,25,39,5
+lm337-ic-discrete,LM337,LM337 Negative Voltage Regulator,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,TO-220,100,100,1
+lm337t-ic-discrete,LM337T,LM337T Negative Linear Regulator,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,TO-220,200,200,1
+lm339-ic-discrete,LM339,LM339 Quad Comparator SMD,,electronics,Electronics & ICs,comparator_ic,IC / Discrete,SMD,SOIC,35,59,5
+lm348-ic-discrete,LM348,LM348 Quad High-Gain Op-Amp IC (DIP),,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP,100,100,1
+lm3539-ic-discrete,LM3539,LM3539 (Rs 180) / LM36273 (Rs 450) LED Backlight Driver ICs,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,BGA,180,180,1
+lm358-ic-discrete,LM358,LM358 Dual Low Power Op-Amp IC (DIP),LM358 Op-Amp IC,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP,20,120,7
+lm358n-ic-discrete,LM358N,TI Dual Operational Amplifier LM358N,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-8,630,630,1
+lm358p-ic-discrete,LM358P,LM358P / LM358N Dual Op-Amp,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP,20,30,2
+lm35dz-ic-discrete,LM35DZ,LM35DZ Temperature Sensor IC,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,TO-92,80,80,1
+lm386-ic-discrete,LM386,LM386 Audio Power Amplifier IC,,electronics,Electronics & ICs,audio_rf_mobile_ic,IC / Discrete,Through-Hole,DIP,25,35,2
+lm3914-ic-discrete,LM3914,LM3914 Dot/Bar Display Driver,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,DIP-18,145,145,1
+lm393-ic-discrete,LM393,LM393 Dual Comparator IC,LM393 Comparator IC,electronics,Electronics & ICs,comparator_ic,IC / Discrete,Through-Hole,DIP-8,15,29,4
+lm393-module-dev-board,LM393,IR Flame Fire Sensor Module J35 LM393,LM393 Comparator IC,electronics,Electronics & ICs,sensor_module,Module / Dev Board,Module / Board,Module,160,950,4
+lm393dr-ic-discrete,LM393DR,LM393DR Dual Differential Comparator,,electronics,Electronics & ICs,comparator_ic,IC / Discrete,SMD,SOIC,20,20,1
+lm723cn-ic-discrete,LM723CN,LM723CN Adjustable Voltage Regulator IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,DIP-14,130,130,1
+lm741-ic-discrete,LM741,LM741 / UA741 Op-Amp IC (DIP),,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP,25,100,5
+lm7805-ic-discrete,LM7805,LM7805 / LM7809 / LM7812 / LM7815 / LM7905 Regulators,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,TO-220,20,28,2
+lm7809-ic-discrete,LM7809,LM7809 9V Linear Regulator,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,TO-220,28,28,1
+lm7812-ic-discrete,LM7812,LM7812 12V Linear Regulator,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,TO-220,30,30,1
+lm7824-ic-discrete,LM7824,LM7824 24V Linear Regulator,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,TO-220,35,35,1
+lm78l05-ic-discrete,LM78L05,TI 78L05 5V 100mA Linear Regulator,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,TO-92,15,15,1
+lm8uu,LM8UU,LM8UU 8mm Linear Ball Bearing,LM8UU Linear Bearing,bearings_hardware,Bearings & Hardware,bearing_linear,Mechanical,Mechanical,8x15x24mm,250,250,2
+lmd18200t-ic-discrete,LMD18200T,LMD18200T Motor / Ignition Controllers & Drivers 3A 55V H-Bridge,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,TO-220-11,800,800,1
+lmd18201-ic-discrete,LMD18201,"LMD18201 3-Amp, 55 Volt H-Bridge",,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,TO-220-11,3800,3800,1
+lmd18245-ic-discrete,LMD18245,"LMD18245 3A, 55V DMOS Full-Bridge Motor Driver",,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,TO-220-15,2500,2500,1
+lp3985im5-ic-discrete,LP3985IM5,LP3985IM5 Low Noise LDO,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOT-23-5,140,140,1
+lpc2368fet100518-ic-discrete,LPC2368FET100518,NXP ARM7 LPC2368FET100518,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Unknown,TFBGA-100,1990,1990,1
+ltc1051cn8-ic-discrete,LTC1051CN8,Analog Devices Zero Drift OpAmp LTC1051CN8#PBF,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-8,2920,2920,1
+ltc6431biuf-20-ic-discrete,LTC6431BIUF-20,Linear Tech OpAmp Gain Block LTC6431BIUF-20#PBF,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,SMD,QFN-24,450,450,1
+m04n08-ic-discrete,M04N08,M04N08 N-channel MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,78,78,1
+m3-hex-nut,M3-HEX-NUT,M3 SS 304 Hex Nut,M3 Nut / M3 Choti Maa,bearings_hardware,Bearings & Hardware,fastener_hardware,Mechanical,Mechanical,M3 SS304,4,4,1
+m3-nyloc-nut,M3-NYLOC-NUT,M3 SS 304 Nyloc Locknut,M3 Locknut / Nyloc Nut,bearings_hardware,Bearings & Hardware,fastener_hardware,Mechanical,Mechanical,M3 SS304,10,10,1
+m3-shcs-10mm,M3-SHCS-10MM,M3 x 10mm Socket Head Allen Bolt,M3 Allen Bolt / M3 Paich (10mm),bearings_hardware,Bearings & Hardware,fastener_hardware,Mechanical,Mechanical,M3 x 10mm,3,7,2
+m3-shcs-12mm,M3-SHCS-12MM,M3 x 12mm SS 304 Socket Head Allen Bolt,M3 Allen Bolt / M3 Paich (12mm),bearings_hardware,Bearings & Hardware,fastener_hardware,Mechanical,Mechanical,M3 x 12mm SS304,15,15,1
+m3-shcs-20mm,M3-SHCS-20MM,M3 x 20mm SS 304 Socket Head Allen Bolt,M3 Allen Bolt / M3 Paich (20mm),bearings_hardware,Bearings & Hardware,fastener_hardware,Mechanical,Mechanical,M3 x 20mm SS304,11,20,2
+m3-shcs-8mm,M3-SHCS-8MM,M3 x 8mm Socket Head Allen Bolt,M3 Allen Bolt / M3 Paich (8mm),bearings_hardware,Bearings & Hardware,fastener_hardware,Mechanical,Mechanical,M3 x 8mm,3,24,2
+m5-hex-nut,M5-HEX-NUT,M5 SS 304 Hex Nut,M5 Nut,bearings_hardware,Bearings & Hardware,fastener_hardware,Mechanical,Mechanical,M5 SS304,6,6,1
+m5-shcs-10mm,M5-SHCS-10MM,M5 x 10mm Socket Head Allen Bolt,M5 Allen Bolt / M5 Paich (10mm),bearings_hardware,Bearings & Hardware,fastener_hardware,Mechanical,Mechanical,M5 x 10mm,4,22,3
+m5-shcs-8mm,M5-SHCS-8MM,M5 x 8mm Socket Head Allen Bolt,M5 Allen Bolt / M5 Paich (8mm),bearings_hardware,Bearings & Hardware,fastener_hardware,Mechanical,Mechanical,M5 x 8mm,4,20,3
+m5-washer,M5-WASHER,M5 SS 304 Plain Flat Washer,M5 Washer / M5 Paakhar,bearings_hardware,Bearings & Hardware,fastener_hardware,Mechanical,Mechanical,M5 SS304,3,3,1
+max1444ehj-ic-discrete,MAX1444EHJ,MAX1444EHJ+ 10-Bit ADC,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,TQFP-32,2345,2345,1
+max20328b-ic-discrete,MAX20328B,MAX20328B USB-C Switch / Charging IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,BGA/CSP,450,450,1
+max232-ic-discrete,MAX232,MAX232 Dual EIA-232 Driver/Receiver,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,DIP-16,80,80,1
+max3232cse-ic-discrete,MAX3232CSE,MAX3232CSE+T RS232 Transceiver,,electronics,Electronics & ICs,interface_ic,IC / Discrete,SMD,SOIC-16,110,110,1
+max485-ic-discrete,MAX485,MAX485 RS-485 Transceiver IC,,electronics,Electronics & ICs,interface_ic,IC / Discrete,Mixed (DIP/SMD),DIP / SOIC,65,90,2
+max485csa-ic-discrete,MAX485CSA,MAX485CSA SMD RS-485 Transceiver IC,,electronics,Electronics & ICs,interface_ic,IC / Discrete,SMD,SOIC,,,1
+max7219cng-ic-discrete,MAX7219CNG,MAX7219CNG 8-Digit LED Display Driver,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,DIP-24,230,230,1
+max7219cwg-ic-discrete,MAX7219CWG,MAX7219CWG 8-Digit LED Display Driver,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,SOIC-24,120,120,1
+max77693-ic-discrete,MAX77693,Maxim PMICs: MAX77693 (Rs 450) / MAX77843 (Rs 350) / MAX77838 (Rs 350) / MAX77932B (Rs 350),,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,BGA,350,350,1
+max98937-ic-discrete,MAX98937,MAX98937 Smart Class-D Audio Amplifier IC,,electronics,Electronics & ICs,audio_rf_mobile_ic,IC / Discrete,SMD,BGA,350,350,1
+mc14051bcp-ic-discrete,MC14051BCP,Motorola MC14051BCP 8-Ch Analog MUX,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,PDIP-16,80,80,1
+mc1458p-ic-discrete,MC1458P,MC1458P Dual 1MHz Op-Amp,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP,,,1
+mc33886-ic-discrete,MC33886,DC Motor Driver IC MC33886 (5A H-Bridge),,motors,Motors & Motion,motor_driver_ic,IC / Discrete,SMD,HSOP-20,360,360,1
+mc34063a-ic-discrete,MC34063A,MC34063A Buck Boost Inverting Regulator,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-8,78,88,2
+mcp2551-ic-discrete,MCP2551,Microchip MCP2551-I/SN CAN Transceiver,,electronics,Electronics & ICs,interface_ic,IC / Discrete,SMD,SOIC-8,270,295,2
+mcp3008-ic-discrete,MCP3008,Microchip MCP3008-I/P 8-Ch 10-bit ADC,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,DIP-16,860,860,1
+mcp3208-ic-discrete,MCP3208,MCP3208 8-Ch 12-Bit SPI ADC IC,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,DIP,,,1
+mdt10f684-ic-discrete,MDT10F684,MDT10F684 8-bit Microcontroller DIP-14,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP-14,160,160,2
+mk8-extruder,MK8-EXTRUDER,MK8 Aluminum Extruder Feed Kit,MK8 Extruder Assembly,printing_toolhead,3D Printing & Toolhead,hotend_extruder,Mechanical,Mechanical,1.75mm Filament,680,680,1
+mmc33160mt-ic-discrete,MMC33160MT,MEMSIC MMC33160MT 3-Axis Hall Magnetic Sensor,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Unknown,LGA-10,1250,1250,1
+mmc34160pj-ic-discrete,MMC34160PJ,MEMSIC MMC34160PJ 3-Axis Magnetic Sensor I2C,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,BGA-12,1650,1650,1
+moc3021-ic-discrete,MOC3021,MOC3021 Optotriac Driver,,electronics,Electronics & ICs,optocoupler_isolator,IC / Discrete,Through-Hole,DIP-6,40,40,1
+mosfet-15a-400w-module-module-dev-board,MOSFET-15A-400W-Module,15A 400W MOSFET Trigger Switch Drive Module,,electronics,Electronics & ICs,mosfet_module,Module / Dev Board,Module / Board,Module,155,155,1
+mp1584-module-dev-board,MP1584,MP1584 Mini 1A Buck Converter Module,,electronics,Electronics & ICs,regulator_smps_pmic,Module / Dev Board,Module / Board,Module,145,145,1
+mp1584en-module-dev-board,MP1584EN,MP1584EN 3A Ultra-Small Buck Module,,electronics,Electronics & ICs,regulator_smps_pmic,Module / Dev Board,Module / Board,Module,140,150,2
+mp2307-module-dev-board,MP2307,Mini 360 DC-DC Step-Down Buck Converter (MP2307),,electronics,Electronics & ICs,regulator_smps_pmic,Module / Dev Board,Module / Board,Module,120,120,1
+msgeq7-ic-discrete,MSGEQ7,MSGEQ7 Graphic Equalizer Display Filter,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,DIP-8,1970,1970,1
+mt3608-ic-discrete,MT3608,MT3608 (B628) Step-Up Boost IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOT-23-6,35,35,1
+mt6359vnp-ic-discrete,MT6359VNP,MediaTek PMICs: MT6359VNP (Rs 500) / MT6360MP (Rs 400) / MT6315 series (Rs 350–450) / MT6357V (Rs 300),,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,BGA,300,300,1
+mx1508-module-dev-board,MX1508,MX1508 Mini Dual Channel 1.5A DC Motor Driver,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,120,180,5
+nanoesp32-c6-module-dev-board,NANOESP32-C6,NANOESP32-C6 Development Board (RISC-V 160MHz),,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Dev Board,1784,1784,1
+ncep15t14-ic-discrete,NCEP15T14,Original NCEP15T14 / Used NCEP15T14 / New Original NCE15T14,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,147,160,4
+ne5532p-ic-discrete,NE5532P,NE5532P Dual Low-Noise 10MHz Op-Amp (Saddar Street Benchmark),,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-8,45,45,1
+ne555-ic-discrete,NE555,NE555 / LM555 Timer IC,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,DIP-8,14,17,2
+nema17,NEMA17,NEMA 17 Stepper Motor (1.8° 1.5–1.7A),NEMA 17 / Stepper Motor,motors,Motors & Motion,stepper_motor,Electromechanical,Mechanical,42x42mm (5mm shaft),1000,1000,2
+nema23-module-dev-board,NEMA23,2DM860H 2-Phase NEMA23/34 Stepper Driver,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,12500,12500,1
+njm2606-ic-discrete,NJM2606,NJM2606 Low Voltage Dc Motor Controller,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,DIP,78,250,3
+njm4558d-ic-discrete,NJM4558D,NJM4558D / JRC4558D Dual Op-Amp,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,SMD,SOIC,25,25,1
+nsi6801-ic-discrete,NSI6801,"NSi6801 Isolated Gate Driver IC (5A peak, up to 32V, UVLO)",,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,Through-Hole,DIP-8 / Wide-Body Opto-pinout,118,120,2
+nucleo-64-module-dev-board,NUCLEO-64,STM32 Nucleo-64 Development Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,5250,5250,1
+nucleo-f103rb-module-dev-board,NUCLEO-F103RB,STM32 Nucleo-64 F103RB Development Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,5500,6050,2
+nucleo-f401re-module-dev-board,NUCLEO-F401RE,STMicroelectronics NUCLEO-F401RE STM32 Nucleo-64 Dev Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,6050,6700,3
+nucleo-f756zg-module-dev-board,NUCLEO-F756ZG,STM32 NUCLEO-F756 Nucleo-144 Development Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,16500,16500,1
+nucleo-f767zi-module-dev-board,NUCLEO-F767ZI,NUCLEO-F767ZI Nucleo-144,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,15500,15500,1
+nucleo-h743zi2-module-dev-board,NUCLEO-H743ZI2,NUCLEO-H743ZI2 Nucleo-144,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,18500,18500,1
+nucleo-h745zi-q-module-dev-board,NUCLEO-H745ZI-Q,NUCLEO-H745ZI-Q Nucleo-144,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,10750,10750,1
+nucleo-h753zi-module-dev-board,NUCLEO-H753ZI,NUCLEO-H753ZI Nucleo-144,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,23800,23800,1
+nucleo-h755zi-q-module-dev-board,NUCLEO-H755ZI-Q,NUCLEO-H755ZI-Q Nucleo-144,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,24900,24900,1
+nucleo-l152re-module-dev-board,NUCLEO-L152RE,NUCLEO-L152RE Nucleo-64,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,7150,7150,1
+op07-ic-discrete,OP07,OP07 Operational Amplifier (Low-Offset 75µV Precision),,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-8,98,98,1
+opa2340pa-ic-discrete,OPA2340PA,TI Single-Supply Rail-to-Rail Op Amp OPA2340PA,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-8,2390,2390,1
+opa333aidckr-ic-discrete,OPA333AIDCKR,TI Precision Zero Drift CMOS OpAmp OPA333AIDCKR,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Unknown,SC70-5,430,430,1
+opt101p-ic-discrete,OPT101P,TI Light-to-Voltage Transimpedance Amp OPT101P,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-8,2150,2150,1
+p05n08g-ic-discrete,P05N08G,P05N08G 80V 120A N-Channel Enhanced Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,127,130,2
+pc4-m6,PC4-M6,PC4-M6 Pneumatic Push-Fit Fitting (4mm PTFE),PTFE Connector M6 / Push-fit Fitting,bearings_hardware,Bearings & Hardware,pneumatic_fitting,Mechanical,Mechanical,"M6 thread, 4mm OD",100,100,1
+pc817-ic-discrete,PC817,PC817 DIP-4 Optocoupler,,electronics,Electronics & ICs,optocoupler_isolator,IC / Discrete,Through-Hole,DIP,10,20,3
+pc817-module-dev-board,PC817,2-Ch Optocoupler Isolation Module PC817,,electronics,Electronics & ICs,optocoupler_isolator,Module / Dev Board,Module / Board,Module,350,750,4
+pcb-copper-clad-4x12,PCB-COPPER-CLAD-4X12,"Copper Clad PCB Board (4"" × 12"")",Copper Clad / PCB Sheet (4x12 inch),pcb_tools,"PCB, Soldering & Tools",workshop_tool,Consumable,Through-Hole,"4"" × 12"" Sheet",500,500,1
+pcb-ferric-chloride,PCB-FERRIC-CHLORIDE,Ferric Chloride PCB Etchant Bottle,Ferric Chloride / PCB Etching Solution,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Consumable,Chemical,Bottle,300,300,1
+pd85015-e-ic-discrete,PD85015-E,N-Channel RF Mosfet Power Transistor PD85015-E,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,SMD,SMD,2495,2495,1
+pic16c711-ic-discrete,PIC16C711,PIC16C711 8-Bit CMOS Microcontroller,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Unknown,Unspecified,250,250,1
+pic16f1459-i-ic-discrete,PIC16F1459-I,Microchip PIC16F1459-I/SO 8-bit 48MHz,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,SMD,SOIC-20,950,950,1
+pic16f628a-ic-discrete,PIC16F628A,Microchip PIC16F628A,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP-18,450,450,1
+pic16f676-ic-discrete,PIC16F676,PIC16F676 SMD14 8-bit MCU,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,SMD,SOIC,250,800,4
+pic16f72-ic-discrete,PIC16F72,PIC16F72 Microchip Microcontroller,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Unknown,Unspecified,585,585,1
+pic16f727-i-ic-discrete,PIC16F727-I,Microchip PIC16F727-I/PT 20MHz 14KB,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,SMD,TQFP-44,480,480,1
+pic16f819-ic-discrete,PIC16F819,PIC16F819 Microcontroller,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Unknown,Unspecified,688,688,1
+pic16f84a-ic-discrete,PIC16F84A,PIC16F84A Microcontroller,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Unknown,Unspecified,900,900,1
+pic16f877a-ic-discrete,PIC16F877A,PIC16F876 Microcontroller / PIC16F870 / PIC16F883 / PIC16F887 / PIC16F877A,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP-28 / DIP-40,330,1650,5
+pic16f886-ic-discrete,PIC16F886,PIC16F886 ISO SOIC28 Microcontroller,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,SMD,SOIC-28,451,1200,3
+pic16f887-ic-discrete,PIC16F887,PIC16F72 / PIC16F73 / PIC16F88 / PIC16F883 / PIC16F628 / PIC16F887 / PIC16F877,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Unknown,Unspecified,350,950,3
+pic18f2550-ic-discrete,PIC18F2550,PIC18F2550 USB MCU,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP,650,650,1
+pic18f4431-ic-discrete,PIC18F4431,PIC18F4431-I/P 40MHz Motor-Control MCU,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP,575,719,2
+pic18f452-ic-discrete,PIC18F452,Microchip PIC18F452-I/P,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP-40,950,2950,5
+pic18f4520-ic-discrete,PIC18F4520,PIC18F4520 / PIC18F458 / PIC18F46K22 / PIC18F452 / PIC18F4550,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Unknown,Unspecified,1500,2750,2
+pic18f4550-ic-discrete,PIC18F4550,PIC18F4550 USB MCU,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP,1600,3263,3
+pic18f46k22-ic-discrete,PIC18F46K22,Microchip PIC18F46K22-I/P 64MHz 64KB,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP-40,1750,2830,3
+pic18lf2585-i-ic-discrete,PIC18LF2585-I,Microchip PIC18LF2585-I/SP 48KB,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP-28,1650,1650,1
+pic32-hmz144-module-dev-board,PIC32-HMZ144,Olimex PIC32-HMZ144 Development Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,7250,7250,1
+pic32mx170f256b-50i-ic-discrete,PIC32MX170F256B-50I,Microchip PIC32MX170F256B-50I/SP 50MHz 256KB,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP-28,2350,2350,1
+pic32mx795f512l-80i-ic-discrete,PIC32MX795F512L-80I,Microchip PIC32MX795F512L-80I/PT 512KB,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,SMD,TQFP,6250,6250,1
+pla-plus-1kg,PLA-PLUS-1KG,"XPLORER PLA+ 3D Printing Filament (1.75mm, 1kg)",PLA+ Filament 1kg,printing_toolhead,3D Printing & Toolhead,filament_bed,Consumable,Mechanical,"1.75mm, 1kg Spool",6000,6000,1
+pm8350bhs-001-ic-discrete,PM8350BHS-001,Qualcomm PMICs: PM8350BHS-001 (Rs 250) / PM8350C-004 (Rs 350) / PM8250-003 (Rs 650) / PM7325-000 (Rs 600),,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,BGA,250,250,1
+pmi8998-ic-discrete,PMI8998,Qualcomm PMI Chargers/PMICs: PMI8998 (Rs 250) / PMI8996 (Rs 400) / PMI8952 (Rs 200) / PMI632-501 (Rs 450),,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,BGA,200,200,1
+psb8510-6-ic-discrete,PSB8510-6,PSB 8510-6 DTMF Encoder IC,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,DIP,130,130,1
+pt2272-m4-ic-discrete,PT2272-M4,PT2272-M4 Remote Control Decoder IC,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,DIP-18,110,110,1
+pw080n10mfs-ic-discrete,PW080N10MFS,PW080N10MFS 100V N-channel power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,TO-220MF-3L,98,98,1
+ramps-1-6-module-dev-board,RAMPS-1.6,RAMPS 1.6 3D Printer Controller Shield,RAMPS Board / 3D Printer Shield,electronics,Electronics & ICs,electronics_3d_printer,Module / Dev Board,Module / Board,Arduino Mega Shield,1200,1200,1
+raspberry-pi-pico-w-module-dev-board,Raspberry-Pi-Pico-W,Raspberry Pi Pico W,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Dev Board,2646,3500,3
+rod-12mm-ss,ROD-12MM-SS,12mm Stainless Steel Smooth Round Rod (3000mm),12mm SS Smooth Rod / Shaft,bearings_hardware,Bearings & Hardware,bearing_linear,Mechanical,Mechanical,12mm Dia,4000,4000,1
+rod-8mm-ss,ROD-8MM-SS,8mm Stainless Steel Smooth Round Rod (3000mm),8mm SS Smooth Rod / Shaft,bearings_hardware,Bearings & Hardware,bearing_linear,Mechanical,Mechanical,8mm Dia,3000,3000,1
+rp2040-module-dev-board,RP2040,Raspberry Pi Pico RP2040,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,1210,3500,6
+rp2350-module-dev-board,RP2350,Raspberry Pi Pico 2 RP2350 Development Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,2100,4200,4
+rt8059gj5-ic-discrete,RT8059GJ5,RT8059GJ5 1.5MHz Step-Down Buck IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOT-23-5,30,30,1
+rt9193-ic-discrete,RT9193,RT9193-33 3.3V LDO Regulator IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOT-23-5,55,55,1
+sc0918-module-dev-board,SC0918,Raspberry Pi Pico W (SC0918),,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,2650,2650,1
+sg3525-ic-discrete,SG3525,UC3845B (DIP Rs. 49 / SOP-8 Rs. 59) & SG3525 (SMD Rs. 88 / DIP Rs. 98),,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Mixed (DIP/SMD),DIP / SOP-8,49,60,3
+sgm41510-ic-discrete,SGM41510,SGM41510 Charging IC 5A I2C Fast Charger,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,QFN (TQFN-24),300,300,1
+sgm41513-ic-discrete,SGM41513,SGM41513 (Rs 550) / SGM41512 (Rs 250) / SGM41511 (Rs 300),,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,QFN,250,250,1
+si2300-ic-discrete,SI2300,SI2300 2300 30V 3.6A N-Channel SMD MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,SMD,SOT-23,39,500,3
+si2301ds-ic-discrete,SI2301DS,SI2301DS (A1SHB) P-Channel Logic MOSFET,,electronics,Electronics & ICs,mosfet_p_channel,IC / Discrete,SMD,SOT-23,20,20,1
+si2302ds-ic-discrete,SI2302DS,SI2302DS (A2SHB) N-Channel Logic MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,SMD,SOT-23,20,20,1
+sja1000t-ic-discrete,SJA1000T,SJA1000T/N1 Stand-Alone CAN Controller,,electronics,Electronics & ICs,interface_ic,IC / Discrete,Unknown,SO-28,1500,1500,1
+sk3050-ic-discrete,SK3050,N-Channel Power MOSFET IC SK3050,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,SMD,TO-252-3,220,220,1
+sm5705-ic-discrete,SM5705,Silicon Mitus Chargers: SM5705 (Rs 400) / SM5703 (Rs 350) / SM5720 (Rs 300) / SM5451 (Rs 350),,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,BGA,200,200,1
+sm7150-ic-discrete,SM7150,"Mobile SoCs/CPUs: SM7150 (Rs 3,600) / SM8150 (Rs 5,200–6,600) / MT8735V (Rs 2,400)",,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,BGA,2400,2400,1
+sma1301-ic-discrete,SMA1301,SMA1301 Audio Amplifier IC,,electronics,Electronics & ICs,audio_rf_mobile_ic,IC / Discrete,SMD,BGA,300,300,1
+smb1395-ic-discrete,SMB1395,"Qualcomm SMB Chargers: SMB1395 (Rs 1,200) / SMB1351-022 (Rs 800) / SMB1390 (Rs 450)",,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,BGA,300,300,1
+smps-12v-30a-module-dev-board,SMPS-12V-30A,12V 30A–33A (360W–400W) Switching Power Supply,SMPS / Jali wali Supply / 12V 30A Bijli ka Box,wiring_power,Wiring & Power,power_supply,Module / Dev Board,Module / Board,"12V DC, 30–33A",3000,3000,1
+sn7405n-ic-discrete,SN7405N,SN7405N Hex Inverter Open-Collector,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,35,35,1
+sn7407n-ic-discrete,SN7407N,SN7407N Hex Buffer/Driver HV Open-Coll,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,90,90,1
+sn74f11n-ic-discrete,SN74F11N,SN74F11N Triple 3-In AND,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,85,85,1
+sn74hc595-ic-discrete,SN74HC595,TI SN74HC595 8-Bit Shift Register,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-16,30,30,1
+sn74hc595n-ic-discrete,SN74HC595N,SN74HC595N 8-Bit Shift Register,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP,30,30,1
+sn74hct245pwr-ic-discrete,SN74HCT245PWR,TI SN74HCT245PWR Octal Bus Transceiver,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,SMD,TSSOP-20,145,145,1
+sn74ls00n-ic-discrete,SN74LS00N,TI SN74LS00N Quad NAND,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,50,50,1
+sn74ls02n-ic-discrete,SN74LS02N,TI SN74LS02N Quad NOR,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,50,50,1
+sn74ls04n-ic-discrete,SN74LS04N,TI SN74LS04N Hex Inverter,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,48,48,1
+sn74ls08n-ic-discrete,SN74LS08N,TI SN74LS08N Quad AND,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,48,48,1
+sn74ls10n-ic-discrete,SN74LS10N,TI SN74LS10N Triple 3-Input NAND,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,75,75,1
+sn74ls123n-ic-discrete,SN74LS123N,TI SN74LS123N Dual Monostable Multivibrator,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,PDIP-16,50,50,1
+sn74ls266-ic-discrete,SN74LS266,Logic Gate IC SN74LS266 / SN74LS266N Quad XNOR,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,95,95,1
+sn74ls32n-ic-discrete,SN74LS32N,TI SN74LS32N Quad OR,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,75,75,1
+sn74ls74an-ic-discrete,SN74LS74AN,TI SN74LS74AN Dual D Flip-Flop,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,85,85,1
+sn74ls76n-ic-discrete,SN74LS76N,TI SN74LS76N Dual JK Flip-Flop,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-16,180,180,1
+sn74ls83n-ic-discrete,SN74LS83N,TI SN74LS83N 4-Bit Binary Full Adder,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-16,85,85,1
+sn74ls86n-ic-discrete,SN74LS86N,TI SN74LS86N Quad XOR,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-14,60,60,1
+sn74lvc2g132dctr-ic-discrete,SN74LVC2G132DCTR,TI SN74LVC2G132DCTR Dual Schmitt NAND,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Unknown,SM8,210,210,1
+sn754410-ic-discrete,SN754410,"SN754410 Quadruple Half-H Drivers IN PAKISTAN (1A/ch, 4.5–36V)",,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,DIP-16,147,147,1
+solder-6040,SOLDER-6040,60/40 Rosin-Core Solder Wire (0.8mm) & Flux,Solder / Tanka (0.8mm) & Flux Paste,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Consumable,Mechanical,0.8mm 60/40,,,1
+sp232een-ic-discrete,SP232EEN,SP232EEN RS232 Line Driver/Receiver,,electronics,Electronics & ICs,interface_ic,IC / Discrete,Unknown,NSOIC-16,75,75,1
+spa20n60c3-ic-discrete,SPA20N60C3,N-Channel MOSFET SPA20N60C3 (600V/20.7A),,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,TO-220FP,150,150,1
+spp24n60c3-ic-discrete,SPP24N60C3,SPP24N60C3 (24N60C3) Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,160,160,1
+spx3819m5-l-3-3-ic-discrete,SPX3819M5-L-3-3,SPX3819M5-L-3-3/TR 500mA Low Noise LDO,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOT-23-5,105,105,1
+st-link-v2-tool-programmer,ST-Link-V2,ST-Link V2 Mini STM8/STM32 Programmer,,pcb_tools,"PCB, Soldering & Tools",programmer_tool,Tool / Programmer,Module / Board,Module,1050,1280,2
+sti3472-ic-discrete,STI3472,STI3472 2A Sync Step-Down Converter IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOT-23-6,40,40,1
+sti3508-ic-discrete,STI3508,STI3508 28V 2A Step-Up Boost IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOT-23-6,40,40,1
+stk4231ii-ic-discrete,STK4231II,STK4231II 2-Ch AF Power Amplifier (100W),,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,SIP,1930,1930,1
+stk672-050-module-dev-board,STK672-050,STK672-050 3A Unipolar Stepper Motor Driver,,motors,Motors & Motion,motor_driver_ic,Module / Dev Board,Module / Board,Module,1000,1000,1
+stm3210c-eval-module-dev-board,STM3210C-EVAL,STM3210C-EVAL (STM32F107VCT),,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,55700,55700,1
+stm32f030c8t6-ic-discrete,STM32F030C8T6,STM32F030C8T6 ARM Cortex-M0 48-Pin 64KB Flash LQFP IC,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Unknown,Unspecified,220,220,1
+stm32f030f4p6-module-dev-board,STM32F030F4P6,STM32F030F4P6 Mini System Core Development Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,1000,1000,1
+stm32f030k6t6-ic-discrete,STM32F030K6T6,STM32F030K6T6 ARM Cortex-M0 32-Pin 32KB Flash LQFP IC,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Unknown,Unspecified,140,140,1
+stm32f030r8t6-module-dev-board,STM32F030R8T6,STM32 F0 Value Line Discovery Board STM32F030R8T6,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,8500,8500,1
+stm32f072rb-module-dev-board,STM32F072RB,32F072BDISCOVERY (STM32F072RB),,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,2280,2280,1
+stm32f103c8t6-module-dev-board,STM32F103C8T6,STM32F103C8T6 / STM32F103 ARM Cortex-M3 Minimum System Development Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,620,2550,9
+stm32f103rb-module-dev-board,STM32F103RB,STM32 Nucleo-64 STM32F103RB / STM32F303C Discovery Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,7500,7500,1
+stm32f103rct6-module-dev-board,STM32F103RCT6,DMSTM-L Embedded Dev Board STM32F103RCT6,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,7800,7800,1
+stm32f103vct6-module-dev-board,STM32F103VCT6,STM32F103VCT6 ARM Development Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,10625,10625,1
+stm32f3-module-dev-board,STM32F3,STM Discovery Kit STM32F3 STM32F303VC,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,7400,7500,2
+stm32f303vc-module-dev-board,STM32F303VC,STM Discovery Kit STM32F303VC With Programming Cable,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,7560,7560,1
+stm32f3discovery-module-dev-board,STM32F3DISCOVERY,STM32F3DISCOVERY STM32F303VCT6 Discovery Kit,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Discovery Board,7400,7400,1
+stm32f401ccu6-module-dev-board,STM32F401CCU6,STM32F401CCU6 Black Pill Development Board V3.0,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,700,4250,6
+stm32f407-module-dev-board,STM32F407,STM32F4 STM32F407 Discovery Kit ARM Cortex-M4,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,9750,14999,4
+stm32f407vet6-module-dev-board,STM32F407VET6,STM32F407VET6 STM32 System Core Development Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,4500,4500,1
+stm32f407vgt6-ic-discrete,STM32F407VGT6,STM32F407VGT6 IC (LQFP-100) / STM32H750VBT6 IC (LQFP-100),,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Unknown,Unspecified,,,1
+stm32f411ceu6-module-dev-board,STM32F411CEU6,STM32F411CEU6 Black Pill Development Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,1100,1250,3
+stm32f411e-disco-module-dev-board,STM32F411E-DISCO,STM32F411E-DISCO Discovery Kit,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,7800,7800,1
+stm32f429-module-dev-board,STM32F429,STM32F429 Discovery Kit / STM32F407G-DISC1 Discovery Kit,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,9375,17000,3
+stm32f429i-disc1-module-dev-board,STM32F429I-DISC1,STM32F429I-DISC1 Discovery Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,15500,15500,1
+stm32f4discovery-module-dev-board,STM32F4DISCOVERY,STM32F4DISCOVERY Cortex-M4,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,8250,8250,1
+stm32f746igt6-ic-discrete,STM32F746IGT6,ST STM32F746IGT6 Cortex-M7 216MHz 1MB,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,SMD,LQFP-176,3800,3800,1
+stm32f746ng-module-dev-board,STM32F746NG,32F746GDISCOVERY (STM32F746NG),,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,27200,27200,1
+stm32h747i-disco-module-dev-board,STM32H747I-DISCO,STM32H747I-DISCO Discovery Kit,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,49800,49800,1
+stm32l-module-dev-board,STM32L,STM32L Evaluation Development Board Discovery Kit,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,3400,3400,1
+stm32l100c-module-dev-board,STM32L100C,32L100CDISCOVERY (STM32L100C),,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,5350,5350,1
+stm32vldiscovery-module-dev-board,STM32VLDISCOVERY,STM32VLDISCOVERY (STM32F100RB),,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,4350,4350,1
+stm8s003f3p6-module-dev-board,STM8S003F3P6,STM8S003F3P6 STM8 Minimum Development Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,310,350,4
+stm8s103f3-ic-discrete,STM8S103F3,STM8S103F3 8-Bit Microcontroller SOP-20,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Unknown,Unspecified,200,200,1
+stm8s103f3p6-module-dev-board,STM8S103F3P6,STM8S103F3P6 Mini Dev Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,530,530,1
+stm8s207k6t6-ic-discrete,STM8S207K6T6,STM8S207K6T6 8-Bit Microcontroller LQFP-32,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,SMD,LQFP-32,,,1
+stp75nf75-ic-discrete,STP75NF75,STP75NF75 75NF75 Power MOSFET / 75N75 Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,137,140,2
+stp75nf75-module-dev-board,STP75NF75,STP75NF75 Power MOSFET / 15A 400W Dual MOSFET Trigger Switch Module,,electronics,Electronics & ICs,mosfet_module,Module / Dev Board,Module / Board,Module,140,140,1
+sup40010el-ic-discrete,SUP40010EL,Vishay MosFET N-Channel 40V 120A SUP40010EL-GE3,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,TO-220AB,550,550,1
+svc-cnc-machining-service,SVC-CNC-MACHINING,CNC Machining & Fabrication Service,CNC Shop / CNC Cutting (Korangi),fabrication,Fabrication Services,fabrication_service,Service,Service,Custom Job,,,1
+svc-laser-engraving-cnc-service,SVC-LASER-ENGRAVING-CNC,Laser Engraving & Laser Cutting Service,Laser Engraving / Laser Cutting (Korangi),fabrication,Fabrication Services,fabrication_service,Service,Service,Custom Job,,,1
+svg104r5nt-ic-discrete,SVG104R5NT,SVG104R5NT 100V 120A N-Channel Low Voltage Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220-3L,108,108,1
+sy8008c-ic-discrete,SY8008C,SY8008C 1.5MHz 1.2A Sync Step-Down Buck IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOT-23-5,55,55,1
+t8-leadscrew-300,T8-LEADSCREW-300,T8 Lead Screw 300mm with Square Brass Nut,T8 Lead Screw / Z-axis Screw (8mm),motors,Motors & Motion,motion_belt_pulley,Mechanical,Mechanical,"8mm dia, 300mm",580,580,1
+tb6560-module-dev-board,TB6560,TB6560 3A CNC Stepper Motor Driver Board,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,1400,1666,2
+tb6560ahq-ic-discrete,TB6560AHQ,TB6560AHQ (Toshiba Sinusoidal Microstep Stepper IC),,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,HZIP25 Through-Hole,588,588,1
+tb6600-module-dev-board,TB6600,TB6600 Stepper Motor Driver,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,1450,2470,3
+tb6612-module-dev-board,TB6612,TB6612 / DRV8833 Dual Motor Driver Module 1A,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,550,550,1
+tb6612fng-module-dev-board,TB6612FNG,TB6612FNG Dual DC Motor Driver Module,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,500,500,1
+tc4427a-ic-discrete,TC4427A,TC4427A Dual High-Speed MOSFET Driver IC (1.5A Dual Non-Inverting),,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,Through-Hole,DIP-8,353,353,1
+td6817-ic-discrete,TD6817,TD6817 1.5MHz 2A Sync Step-Down Buck IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOT-23-5,35,35,1
+tda2003-ic-discrete,TDA2003,TDA2003 Audio Power Amplifier IC,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Unknown,Pentawatt-5,65,65,1
+tda7297-ic-discrete,TDA7297,TDA7297 Dual Bridge Audio Amp (15+15W),,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,Multiwatt-15,170,170,1
+tdr-3-1223sm-module-dev-board,TDR-3-1223SM,Traco Power Isolated DC-DC TDR 3-1223SM,,electronics,Electronics & ICs,regulator_smps_pmic,Module / Dev Board,SMD,SMD Module,7450,7450,1
+teensy-4-0-module-dev-board,Teensy-4.0,Teensy 4.0 ARM Cortex-M7 600MHz,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,12600,12600,1
+teensy-4-1-module-dev-board,Teensy-4.1,Teensy 4.1 ARM Cortex-M7 600MHz,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,14900,14900,1
+tfa9890a-ic-discrete,TFA9890A,TFA9890A / TFA9891 NXP Class-D Audio Amp IC,,electronics,Electronics & ICs,audio_rf_mobile_ic,IC / Discrete,SMD,BGA/CSP,350,350,1
+tk15a50d-ic-discrete,TK15A50D,TK15A50D (K15A50D) 500V 15A N-Ch MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,700,700,1
+tk40a10n1-ic-discrete,TK40A10N1,TK40A10N1 N-Channel Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,TO-220SIS,127,127,1
+tk65a10n1-ic-discrete,TK65A10N1,Toshiba TK65A10N1 100V 65A N-Channel Power MOSFET (USED),,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,TO-220SIS,88,88,1
+tl072-ic-discrete,TL072,TL072 Dual Low-noise JFET-input General-purpose Operational Amplifier (TL072CP),,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-8,108,108,1
+tl072cp-ic-discrete,TL072CP,TL072CP Dual Low-Noise JFET Op-Amp,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP,50,50,1
+tl074-ic-discrete,TL074,TL074 Quad JFET Op-Amp IC,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP,,,1
+tl081cp-ic-discrete,TL081CP,TL081CP IC JFET Input Operational Amplifier,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-8,45,45,1
+tl084-ic-discrete,TL084,TL084 Quad Operational Amplifier IC (TL084CN),,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-14,108,108,2
+tl084cn-ic-discrete,TL084CN,TL084CN Quad JFET Op-Amp (Saddar Street Benchmark),,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-14,35,35,1
+tl431-ic-discrete,TL431,TL431 Precision Shunt Reference,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Mixed (DIP/SMD),SMD / TO-92,10,10,1
+tl494-ic-discrete,TL494,TL494 PWM Controller IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,DIP,80,80,1
+tl494cn-ic-discrete,TL494CN,TL494CN PWM Controller IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Through-Hole,DIP-16,65,65,2
+tlp250-ic-discrete,TLP250,TLP250 Gate Driver Optocoupler IC,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,Unknown,Unspecified,180,280,5
+tlp350-ic-discrete,TLP350,APC2020 IGBT/MOSFET Gate Driver IC / TLP350 Gate Drive Optocoupler IC,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,Unknown,Unspecified,200,280,3
+tlp350h-ic-discrete,TLP350H,TLP350H Industrial Opto Gate Driver,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,Through-Hole,DIP-8,220,220,1
+tm4c123gxl-module-dev-board,TM4C123GXL,TM4C123GXL TM4C123G LaunchPad Evaluation Kit,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,7000,7000,1
+tmc2208-module-dev-board,TMC2208,Dual Stepper Motor Driver TMC2208 V1.2 for 3D Printer,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,950,950,1
+tmr2103p-ic-discrete,TMR2103P,MultiDimension TMR2103P TMR Magnetic Field Sensor,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,SOP-8,1350,1350,1
+tnut-m3-2020,TNUT-M3-2020,M3 T-Slot Nut for 2020 Extrusion,M3 T-Nut / 2020 Slot Nut,extrusions_frame,Extrusions & Frame,extrusion_frame,Mechanical,Mechanical,M3 (2020),20,20,1
+tnut-m5-2020,TNUT-M5-2020,M5 T-Slot Nut for 2020 Extrusion,M5 T-Nut / 2020 Tee Nut,extrusions_frame,Extrusions & Frame,extrusion_frame,Mechanical,Mechanical,M5 (2020),20,20,1
+tool-hacksaw-tool-programmer,TOOL-HACKSAW,Metal Frame Hacksaw,Aari / Hacksaw,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Tool / Programmer,Mechanical,Hand Tool,500,500,1
+tp4056-ic-discrete,TP4056,TP4056 4.2V 1A Li-Ion Charger IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOIC,20,20,1
+tps3820-33dbvr-ic-discrete,TPS3820-33DBVR,Supply Monitoring IC TPS3820-33DBVR,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOT-23-5,365,365,1
+uc3843-ic-discrete,UC3843,UC3845B (Rs 32) / UC3843 (Rs 28) / UC3842BN (Rs 28),,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Mixed (DIP/SMD),DIP / SOIC,28,28,1
+uc3845b-ic-discrete,UC3845B,UC3845B Current Mode PWM Controller (DIP & SOP-8),,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,Mixed (DIP/SMD),DIP / SOIC,65,65,1
+uln2003-ic-discrete,ULN2003,ULN2003 Stepper Motor Driver IC,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,DIP-16,25,30,2
+uln2803-ic-discrete,ULN2803,ULN2803 Darlington Array IC,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,DIP-18,50,50,1
+uln2803a-ic-discrete,ULN2803A,ULN2803A SMD High-Voltage Darlington Array,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,SMD,SOIC,45,45,1
+vnh3asp30-module-dev-board,VNH3ASP30,VNH3ASP30 Dual Monster DC Motor Driver Shield,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,1450,1450,1
+wcd9385-ic-discrete,WCD9385,Qualcomm Audio Codecs: WCD9385 (Rs 350) / WCD9380 (Rs 450) / WCD9341 (Rs 300) / WCD9330 (Rs 300),,electronics,Electronics & ICs,audio_rf_mobile_ic,IC / Discrete,SMD,BGA,300,300,1
+wire-14awg-silicone,WIRE-14AWG-SILICONE,14 AWG Silicone Copper Power Wire (Red/Black),14 Number Silicon Taar (Laal / Kaala),wiring_power,Wiring & Power,wiring_connector,Consumable,Mechanical,14 AWG (15A+),,,1
+xc3s500e-ic-discrete,XC3S500E,Xilinx Spartan-3E FPGA XC3S500E,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,SMD,QFP,11700,11700,1
+xc6206p332mr-ic-discrete,XC6206P332MR,XC6206P332MR (662K) 3.3V 0.5A LDO,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOT-23,10,10,1
+xl4015-module-dev-board,XL4015,5A XL4015 DC-DC Buck Converter,,electronics,Electronics & ICs,regulator_smps_pmic,Module / Dev Board,Module / Board,Module,230,280,3
+xl4016-module-dev-board,XL4016,XL4016 300W 9A Step-Down Buck Converter,,electronics,Electronics & ICs,regulator_smps_pmic,Module / Dev Board,Module / Board,Module,950,950,1
+xl4016e1-module-dev-board,XL4016E1,XL4016E1 8A DC-DC Buck Regulator Module,,electronics,Electronics & ICs,regulator_smps_pmic,Module / Dev Board,Module / Board,Module,530,530,1
+xr2206cp-ic-discrete,XR2206CP,XR2206CP Function Generator IC,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,DIP,,,1
+yjd50n06a-ic-discrete,YJD50N06A,YJD50N06A N-Channel Power MOSFET 60V 50A,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,SMD,TO-252 (DPAK),69,69,1

@@ -1,0 +1,108 @@
+{{define "content"}}
+{{$p := .Content}}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">Catalog</a>
+  <span aria-hidden="true">/</span>
+  <a href="/?category={{$p.GroupSlug}}">{{$p.GroupLabel}}</a>
+  <span aria-hidden="true">/</span>
+  <span>{{$p.PartNumber}}</span>
+</nav>
+
+<article class="detail-header">
+  <div class="detail-title-row">
+    <span class="detail-icon">{{catIcon $p.GroupSlug}}</span>
+    <div>
+      <h1>{{$p.Title}}</h1>
+      <div class="detail-meta-row">
+        <span class="mono tag">{{$p.PartNumber}}</span>
+        {{if $p.MountingType}}<span class="tag">{{$p.MountingType}}</span>{{end}}
+        {{if $p.Package}}<span class="tag">{{$p.Package}}</span>{{end}}
+        {{if $p.MinPricePKR}}<span class="mono tag tag-price">{{priceRange $p.MinPricePKR $p.MaxPricePKR}}</span>{{end}}
+      </div>
+    </div>
+  </div>
+
+  {{if $p.LocalMarketName}}
+  <div class="local-term-box">
+    <span class="local-term-label">Karachi Market Name / Ask For</span>
+    <strong>{{$p.LocalMarketName}}</strong>
+  </div>
+  {{end}}
+
+  {{if $p.SpecsSummary}}
+  <p class="specs-line">{{$p.SpecsSummary}}</p>
+  {{end}}
+</article>
+
+<section class="sellers-section" aria-label="Sellers carrying this part">
+  <div class="section-head">
+    <h2>Where to Buy ({{$p.OfferCount}})</h2>
+    <a href="/submit" class="text-link">Know another shop? Submit it</a>
+  </div>
+
+  <p class="price-disclaimer" role="note">
+    <strong>Reference pricing:</strong> Prices in Karachi markets and online stores fluctuate frequently. Check each listing&rsquo;s reference date and confirm current rates with the shop before visiting.
+  </p>
+
+  <div class="offer-list">
+    {{range $p.Offers}}
+    <div class="offer-row">
+      <div class="offer-main">
+        <div class="offer-vendor-line">
+          <img class="vendor-logo" src="/vendors/{{.VendorID}}/logo" alt="" width="28" height="28" loading="lazy">
+          <a href="/vendors/{{.VendorID}}" class="vendor-link">{{.VendorName}}</a>
+          {{if .Verified}}<span class="badge badge-verified">Verified</span>{{end}}
+          <span class="badge {{if .IsPhysical}}badge-physical{{else}}badge-online{{end}}">
+            {{if .IsPhysical}}{{.MarketArea}}{{else}}Online PK{{end}}
+          </span>
+          {{if not .InStock}}<span class="badge badge-warn">Out of stock</span>{{end}}
+          {{if and .Condition (ne .Condition "New")}}<span class="badge badge-warn">{{.Condition}}</span>{{end}}
+        </div>
+
+        <p class="offer-location">
+          {{if .Address}}{{.Address}}{{else}}{{.City}}{{if and .MarketArea (ne .MarketArea "Online PK")}} &middot; {{.MarketArea}}{{end}}{{end}}
+          {{if .ContactName}} &middot; Contact: {{.ContactName}}{{end}}
+        </p>
+
+        {{if or .Notes .StudentNotes}}
+        <p class="student-note">
+          {{if .Notes}}{{.Notes}}{{end}}{{if and .Notes .StudentNotes}} &middot; {{end}}{{if .StudentNotes}}{{.StudentNotes}}{{end}}
+        </p>
+        {{end}}
+
+        <p class="provenance-line">
+          {{if .SurveyedDate}}<span>Price ref: <time class="mono" datetime="{{.SurveyedDate}}">{{.SurveyedDate}}</time></span>{{end}}
+          {{if .AddedBy}}<span>Added by: {{.AddedBy}}</span>{{end}}
+        </p>
+
+        {{if .MapsEmbedURL}}
+        <details class="map-drawer">
+          <summary>Show location on map</summary>
+          <div class="map-frame-wrap">
+            <iframe class="map-frame" src="{{.MapsEmbedURL}}" title="Map location for {{.VendorName}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </details>
+        {{end}}
+      </div>
+
+      <div class="offer-aside">
+        <div class="offer-price mono">{{formatPKR .PricePKR}}</div>
+        <div class="offer-actions">
+          {{if .MapsURL}}
+          <a href="{{.MapsURL}}" target="_blank" rel="noopener noreferrer" class="action-btn">Maps</a>
+          {{end}}
+          {{if .WhatsAppHref}}
+          <a href="{{.WhatsAppHref}}" target="_blank" rel="noopener noreferrer" class="action-btn action-wa">WhatsApp</a>
+          {{end}}
+          {{if .ProductURL}}
+          <a href="{{.ProductURL}}" target="_blank" rel="noopener noreferrer" class="action-btn action-primary">Product</a>
+          {{else if .WebsiteURL}}
+          <a href="{{.WebsiteURL}}" target="_blank" rel="noopener noreferrer" class="action-btn">Website</a>
+          {{end}}
+        </div>
+      </div>
+    </div>
+    {{end}}
+  </div>
+</section>
+{{end}}

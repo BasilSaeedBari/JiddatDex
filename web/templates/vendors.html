@@ -1,0 +1,45 @@
+{{define "content"}}
+{{$d := .Content}}
+<section class="page-head">
+  <div>
+    <h1>Karachi Markets &amp; Pakistani Vendors</h1>
+    <p class="subtitle">Physical walk-in markets in Karachi (Saddar, Regal, Hashoo, Gul Plaza, Shershah, Jail Road, Denso Hall) and nationwide online electronics stores.</p>
+  </div>
+  <div class="market-toggle" role="group" aria-label="Filter vendors">
+    <a href="/vendors" class="seg-btn {{if eq $d.MarketType ""}}is-active{{end}}">All ({{len $d.Vendors}})</a>
+    <a href="/vendors?market=physical" class="seg-btn {{if eq $d.MarketType "physical"}}is-active{{end}}">Physical Karachi</a>
+    <a href="/vendors?market=online" class="seg-btn {{if eq $d.MarketType "online"}}is-active{{end}}">Online PK</a>
+  </div>
+</section>
+
+<div class="vendor-grid">
+  {{range $d.Vendors}}
+  <article class="vendor-card">
+    <div class="vendor-card-head">
+      <div class="vendor-title-with-logo">
+        <img class="vendor-logo" src="/vendors/{{.ID}}/logo" alt="" width="34" height="34" loading="lazy">
+        <h2><a href="/vendors/{{.ID}}">{{.Name}}</a></h2>
+      </div>
+      <div class="badge-row">
+        {{if .Verified}}<span class="badge badge-verified">Verified</span>{{end}}
+        <span class="badge {{if .IsPhysical}}badge-physical{{else}}badge-online{{end}}">
+          {{if .IsPhysical}}{{.MarketArea}}{{else}}Online PK{{end}}
+        </span>
+      </div>
+    </div>
+    {{if .Address}}<p class="offer-location">{{.Address}}</p>{{end}}
+    {{if .Specialty}}<p class="vendor-spec">{{.Specialty}}</p>{{end}}
+    {{if .StudentNotes}}<p class="student-note">{{.StudentNotes}}</p>{{end}}
+    {{if .AddedBy}}<p class="provenance-line"><span>Added by: {{.AddedBy}}</span></p>{{end}}
+    <div class="vendor-card-foot">
+      <span class="sellers-meta mono">{{.PartCount}} {{if eq .PartCount 1}}part{{else}}parts{{end}}</span>
+      <div class="offer-actions">
+        {{if .MapsURL}}<a href="{{.MapsURL}}" target="_blank" rel="noopener noreferrer" class="action-btn">Maps</a>{{end}}
+        {{if .WhatsAppHref}}<a href="{{.WhatsAppHref}}" target="_blank" rel="noopener noreferrer" class="action-btn action-wa">WhatsApp</a>{{end}}
+        {{if .WebsiteURL}}<a href="{{.WebsiteURL}}" target="_blank" rel="noopener noreferrer" class="action-btn">Website</a>{{end}}
+      </div>
+    </div>
+  </article>
+  {{end}}
+</div>
+{{end}}

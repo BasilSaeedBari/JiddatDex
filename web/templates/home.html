@@ -1,0 +1,60 @@
+{{define "content"}}
+{{$d := .Content}}
+<section class="search-panel" aria-label="Search parts and Karachi markets">
+  <div class="search-head">
+    <h1>Karachi Parts &amp; Vendor Lookup</h1>
+    <p class="subtitle">Search {{$d.PartsTotal}} parts across {{$d.PhysicalTotal}} physical Karachi shops and {{$d.VendorsTotal}} total Pakistani sellers.</p>
+  </div>
+
+  <form id="filter-form" class="search-controls" method="get" action="/" role="search">
+    <div class="search-input-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+      </svg>
+      <input
+        type="search"
+        id="q-input"
+        name="q"
+        value="{{$d.Query}}"
+        placeholder="Search part number, Karachi term (e.g. LM8UU, Relimate, Jali wali supply, Saddar, Regal)..."
+        autocomplete="off"
+        aria-label="Search parts, local market names, categories, or vendors">
+      <input type="hidden" id="cat-input" name="category" value="{{$d.GroupSlug}}">
+      <input type="hidden" id="market-input" name="market" value="{{$d.MarketType}}">
+      <button type="submit" class="btn-primary search-submit">Search</button>
+    </div>
+
+    <div class="market-toggle" role="group" aria-label="Filter by seller type">
+      <button type="button" class="seg-btn {{if eq $d.MarketType ""}}is-active{{end}}" data-market="">All Sellers</button>
+      <button type="button" class="seg-btn {{if eq $d.MarketType "physical"}}is-active{{end}}" data-market="physical">Physical Karachi</button>
+      <button type="button" class="seg-btn {{if eq $d.MarketType "online"}}is-active{{end}}" data-market="online">Online PK</button>
+    </div>
+  </form>
+
+  <div class="cat-strip" role="navigation" aria-label="Categories">
+    <a href="/{{if $d.MarketType}}?market={{$d.MarketType}}{{end}}"
+       class="cat-tile {{if eq $d.GroupSlug ""}}is-active{{end}}"
+       data-category="">
+      <svg class="cat-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+      </svg>
+      <span class="cat-name">All Parts</span>
+      <span class="cat-count">{{$d.PartsTotal}}</span>
+    </a>
+    {{range $d.Categories}}
+    <a href="/?category={{.Slug}}{{if $d.MarketType}}&amp;market={{$d.MarketType}}{{end}}"
+       class="cat-tile {{if eq $d.GroupSlug .Slug}}is-active{{end}}"
+       data-category="{{.Slug}}">
+      {{catIcon .Slug}}
+      <span class="cat-name">{{.Label}}</span>
+      <span class="cat-count">{{.Count}}</span>
+    </a>
+    {{end}}
+  </div>
+</section>
+
+<section id="results-region" aria-live="polite">
+  {{template "part_cards" $d}}
+</section>
+{{end}}

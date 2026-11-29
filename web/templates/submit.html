@@ -1,0 +1,95 @@
+{{define "content"}}
+{{$d := .Content}}
+<section class="form-wrap">
+  <h1>Submit a Karachi Shop or Part</h1>
+  <p class="subtitle">Help fellow Karachi students avoid wasted trips to Saddar or Plaza. Submissions enter a quick review queue before going live.</p>
+
+  {{if $d.Success}}
+  <div class="alert alert-ok" role="status">
+    Submission received and queued for review. Thank you for contributing to JiddatDex.
+  </div>
+  {{end}}
+  {{if $d.Error}}
+  <div class="alert alert-err" role="alert">{{$d.Error}}</div>
+  {{end}}
+
+  <form method="post" action="/submit" class="stack-form">
+    <div class="form-row-2">
+      <label class="field">
+        <span>Part Name / Code <em>*</em></span>
+        <input type="text" name="part_name" required placeholder="e.g. LM8UU Linear Bearing or IRFZ44N">
+      </label>
+      <label class="field">
+        <span>Local Karachi Market Name</span>
+        <input type="text" name="local_market_name" placeholder="e.g. Jali wali supply, Relimate, M3 Paich">
+      </label>
+    </div>
+
+    <div class="form-row-2">
+      <label class="field">
+        <span>Category</span>
+        <select name="group_slug">
+          {{range $d.Categories}}
+          <option value="{{.Slug}}">{{.Label}}</option>
+          {{end}}
+        </select>
+      </label>
+      <label class="field">
+        <span>Estimated Price (PKR)</span>
+        <input type="number" name="price_pkr" min="0" step="1" placeholder="e.g. 250 (leave blank if POR)">
+      </label>
+    </div>
+
+    <div class="form-row-2">
+      <label class="field">
+        <span>Shop / Vendor Name <em>*</em></span>
+        <input type="text" name="vendor_name" required placeholder="e.g. M.A Bearing Center">
+      </label>
+      <label class="field">
+        <span>Market Area</span>
+        <input type="text" name="market_area" placeholder="e.g. Regal, Hashoo / Coop Market, Gul Plaza, Shershah">
+      </label>
+    </div>
+
+    <div class="form-row-2">
+      <label class="field">
+        <span>Seller Type</span>
+        <select name="market_type">
+          <option value="physical">Physical Karachi Market / Walk-in</option>
+          <option value="online">Online PK Store</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>WhatsApp / Phone</span>
+        <input type="text" name="whatsapp" placeholder="+92 3xx xxxxxxx">
+      </label>
+    </div>
+
+    <div class="form-row-2">
+      <label class="field">
+        <span>Google Maps Link</span>
+        <input type="url" name="maps_url" placeholder="https://maps.app.goo.gl/...">
+      </label>
+      <label class="field">
+        <span>Website / Product URL</span>
+        <input type="url" name="website_url" placeholder="https://...">
+      </label>
+    </div>
+
+    <label class="field">
+      <span>Student Notes</span>
+      <textarea name="student_notes" rows="3" placeholder="e.g. Sells in small qty, cash only, ask for Munawar bhai, open Mon-Sat"></textarea>
+    </label>
+
+    <label class="field">
+      <span>Your Name / Org (for attribution)</span>
+      <input type="text" name="added_by" placeholder="e.g. Ali Khan - NEDUET Robotics">
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">Submit for Review</button>
+      <a href="/" class="btn-secondary">Cancel</a>
+    </div>
+  </form>
+</section>
+{{end}}

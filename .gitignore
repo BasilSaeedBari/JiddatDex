@@ -1,0 +1,15 @@
+# SQLite runtime database & WAL files
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# Compiled Go binary
+jiddatdex
+jiddatdex.exe
+
+# Generated Graphify cache/outputs & Impeccable local config
+graphify-out/
+.impeccable/config.local.json
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/

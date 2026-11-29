@@ -1,0 +1,43 @@
+{{define "part_cards"}}
+<div class="results-bar">
+  <span class="results-count">
+    Showing <strong>{{len .Parts}}</strong>{{if gt .TotalMatches (len .Parts)}} of <strong>{{.TotalMatches}}</strong>{{end}} {{if eq (len .Parts) 1}}part{{else}}parts{{end}}
+    {{if .Query}} matching &ldquo;{{.Query}}&rdquo;{{end}}
+  </span>
+  {{if or .Query .GroupSlug .MarketType}}
+  <a href="/" class="clear-link" id="clear-filters">Reset filters</a>
+  {{end}}
+</div>
+
+{{if .Parts}}
+<div class="part-grid">
+  {{range .Parts}}
+  <a class="part-card" href="/parts/{{.Slug}}">
+    <div class="part-card-top">
+      <span class="part-icon">{{catIcon .GroupSlug}}</span>
+      <span class="badge {{if .HasPhysical}}badge-physical{{else}}badge-online{{end}}">{{.MarketBadge}}</span>
+    </div>
+    <h2 class="part-title">{{.Title}}</h2>
+    {{if .LocalMarketName}}
+    <p class="part-alias">Ask for: {{.LocalMarketName}}</p>
+    {{else}}
+    <p class="part-alias mono">{{.PartNumber}}</p>
+    {{end}}
+    <div class="part-card-foot">
+      <span class="price mono">{{priceRange .MinPricePKR .MaxPricePKR}}</span>
+      <span class="sellers-meta">{{.OfferCount}} {{if eq .OfferCount 1}}seller{{else}}sellers{{end}}</span>
+    </div>
+  </a>
+  {{end}}
+</div>
+{{else}}
+<div class="empty-state">
+  <h2>No matching parts found</h2>
+  <p>Try a shorter part code (like <code>LM8UU</code> or <code>STM32</code>), a Karachi market area (<code>Saddar</code>, <code>Regal</code>, <code>Gul Plaza</code>), or clear your active filters.</p>
+  <div class="empty-actions">
+    <a href="/" class="btn-secondary">Show all parts</a>
+    <a href="/submit" class="btn-primary">Submit a missing shop or part</a>
+  </div>
+</div>
+{{end}}
+{{end}}
