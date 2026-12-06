@@ -4,6 +4,10 @@
 
 Live deployment: `https://jiddatdex.basilsaeedbari.com` · `https://dex.basilsaeedbari.com`
 
+| Overview | Why Karachi Needed This | Roadmap & Ideation |
+| :---: | :---: | :---: |
+| ![JiddatDex Overview](assets/jiddatdex_cover.jpg) | ![Why Karachi Needed This](assets/jiddatdex_karachi_markets.jpg) | ![Roadmap and Ideation](assets/jiddatdex_roadmap_ideation.jpg) |
+
 ---
 
 ## Why JiddatDex Exists
