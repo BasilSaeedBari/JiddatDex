@@ -667,6 +667,9 @@ func (s *Server) handleLLMsFullTxt(w http.ResponseWriter, r *http.Request) {
 		if v.StudentNotes != "" {
 			fmt.Fprintf(&b, " | Note: %s", v.StudentNotes)
 		}
+		if v.ReviewText != "" {
+			fmt.Fprintf(&b, " | Review: %s", v.ReviewText)
+		}
 		b.WriteString("\n")
 	}
 

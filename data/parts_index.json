@@ -1,8 +1,8 @@
 {
   "dataset": "JiddatDex Parts Index",
   "version": "1.1",
-  "surveyed_date": "2026-11-29",
-  "part_count": 535,
+  "surveyed_date": "2026-12-06",
+  "part_count": 543,
   "parts": [
     {
       "slug": "2dm542-module-dev-board",
@@ -8381,6 +8381,36 @@
       ]
     },
     {
+      "slug": "jakemy-jm-8196-tool-programmer",
+      "part_number": "JAKEMY-JM-8196",
+      "product_title": "Jakemy JM-8196 Cordless Electric Precision Screwdriver Kit",
+      "local_market_name": "Electric Screwdriver Set / Jakemy JM-8196",
+      "category": "workshop_tool",
+      "category_label": "PCB, Soldering & Tools",
+      "group_slug": "pcb_tools",
+      "group_label": "PCB, Soldering & Tools",
+      "item_type": "Tool / Programmer",
+      "mounting_type": "Mechanical",
+      "package": "4-Gear Electric Kit",
+      "specs_summary": "4-gear adjustable torque cordless precision screwdriver with magnetic bit set",
+      "min_price_pkr": 7900,
+      "max_price_pkr": 7900,
+      "offer_count": 1,
+      "offers": [
+        {
+          "id": "JDEX-0859",
+          "store_id": "asian_tools_center",
+          "store_name": "Asian Tools Center",
+          "price_pkr": 7900,
+          "price_type": "Fixed",
+          "condition": "New",
+          "product_url": "https://www.asiantoolscenter.com/",
+          "store_url": "https://www.asiantoolscenter.com/",
+          "notes": "Fixed-price wholesale Rs 7,900 vs Rs 9,800-10,200 regular market price (Invoice #159844, 2026-12-05)"
+        }
+      ]
+    },
+    {
       "slug": "jrc4558d-ic-discrete",
       "part_number": "JRC4558D",
       "product_title": "JRC4558D Dual Op Amp 4558D",
@@ -14344,6 +14374,36 @@
       ]
     },
     {
+      "slug": "rg45-wire-stripper-tool-programmer",
+      "part_number": "RG45-WIRE-STRIPPER",
+      "product_title": "RG-45 Clipper & Wire Stripper (Yellow)",
+      "local_market_name": "Wire Stripper / Clipper",
+      "category": "workshop_tool",
+      "category_label": "PCB, Soldering & Tools",
+      "group_slug": "pcb_tools",
+      "group_label": "PCB, Soldering & Tools",
+      "item_type": "Tool / Programmer",
+      "mounting_type": "Mechanical",
+      "package": "Hand Tool",
+      "specs_summary": "Compact yellow wire stripper and cutter for hookup/network cables",
+      "min_price_pkr": 70,
+      "max_price_pkr": 70,
+      "offer_count": 1,
+      "offers": [
+        {
+          "id": "JDEX-0862",
+          "store_id": "asian_tools_center",
+          "store_name": "Asian Tools Center",
+          "price_pkr": 70,
+          "price_type": "Fixed",
+          "condition": "New",
+          "product_url": "https://www.asiantoolscenter.com/",
+          "store_url": "https://www.asiantoolscenter.com/",
+          "notes": "Wholesale price Rs 70 (2026-12-05)"
+        }
+      ]
+    },
+    {
       "slug": "rod-12mm-ss",
       "part_number": "ROD-12MM-SS",
       "product_title": "12mm Stainless Steel Smooth Round Rod (3000mm)",
@@ -14750,6 +14810,66 @@
           "product_url": "https://www.kbgsmstore.com/products/sgm41513-charging-ic",
           "store_url": "https://www.kbgsmstore.com",
           "notes": "Multi-variant listing (price shown is starting from)"
+        }
+      ]
+    },
+    {
+      "slug": "shek-sk-341b-tweezer-tool-programmer",
+      "part_number": "SHEK-SK-341B-TWEEZER",
+      "product_title": "SHE-K SK-341B / TS-9803 Stainless Steel Electron Tweezer Set (3-in-1)",
+      "local_market_name": "SMD Tweezers / Chinti Set (Yellow Pack)",
+      "category": "workshop_tool",
+      "category_label": "PCB, Soldering & Tools",
+      "group_slug": "pcb_tools",
+      "group_label": "PCB, Soldering & Tools",
+      "item_type": "Tool / Programmer",
+      "mounting_type": "Mechanical",
+      "package": "3-in-1 Stainless",
+      "specs_summary": "Stainless steel precision electronics tweezers (straight + curved)",
+      "min_price_pkr": 170,
+      "max_price_pkr": 170,
+      "offer_count": 1,
+      "offers": [
+        {
+          "id": "JDEX-0861",
+          "store_id": "asian_tools_center",
+          "store_name": "Asian Tools Center",
+          "price_pkr": 170,
+          "price_type": "Fixed",
+          "condition": "New",
+          "product_url": "https://www.asiantoolscenter.com/",
+          "store_url": "https://www.asiantoolscenter.com/",
+          "notes": "Wholesale price Rs 170 (2026-12-05)"
+        }
+      ]
+    },
+    {
+      "slug": "shek-sk67-spanner-tool-programmer",
+      "part_number": "SHEK-SK67-SPANNER",
+      "product_title": "SHE-K SK 6/7 Ring-to-Ring Spanner",
+      "local_market_name": "6/7 Ring Spanner / Pana",
+      "category": "workshop_tool",
+      "category_label": "PCB, Soldering & Tools",
+      "group_slug": "pcb_tools",
+      "group_label": "PCB, Soldering & Tools",
+      "item_type": "Tool / Programmer",
+      "mounting_type": "Mechanical",
+      "package": "6mm / 7mm Ring",
+      "specs_summary": "Small metric ring spanner for M3/M4 nuts and 3D printer nozzles",
+      "min_price_pkr": 140,
+      "max_price_pkr": 140,
+      "offer_count": 1,
+      "offers": [
+        {
+          "id": "JDEX-0863",
+          "store_id": "asian_tools_center",
+          "store_name": "Asian Tools Center",
+          "price_pkr": 140,
+          "price_type": "Fixed",
+          "condition": "New",
+          "product_url": "https://www.asiantoolscenter.com/",
+          "store_url": "https://www.asiantoolscenter.com/",
+          "notes": "Wholesale price Rs 140 (2026-12-05)"
         }
       ]
     },
@@ -15702,6 +15822,36 @@
           "product_url": "",
           "store_url": "",
           "notes": "Readily available across Regal Market electronics stalls"
+        }
+      ]
+    },
+    {
+      "slug": "solder-irons-stations-tool-programmer",
+      "part_number": "SOLDER-IRONS-STATIONS",
+      "product_title": "Soldering Irons, Temperature-Controlled Stations & Multimeters",
+      "local_market_name": "Kaawiya / Soldering Iron / Soldering Station / Multimeter",
+      "category": "workshop_tool",
+      "category_label": "PCB, Soldering & Tools",
+      "group_slug": "pcb_tools",
+      "group_label": "PCB, Soldering & Tools",
+      "item_type": "Tool / Programmer",
+      "mounting_type": "Mechanical",
+      "package": "Various Models",
+      "specs_summary": "Full wholesale range of standard & temp-controlled soldering irons, rework stations, and digital multimeters",
+      "min_price_pkr": null,
+      "max_price_pkr": null,
+      "offer_count": 1,
+      "offers": [
+        {
+          "id": "JDEX-0866",
+          "store_id": "asian_tools_center",
+          "store_name": "Asian Tools Center",
+          "price_pkr": null,
+          "price_type": "POR",
+          "condition": "New",
+          "product_url": "https://www.asiantoolscenter.com/",
+          "store_url": "https://www.asiantoolscenter.com/",
+          "notes": "Fixed-price wholesaler in Saddar Co-op Market Basement; check asiantoolscenter.com for live models"
         }
       ]
     },
@@ -18824,6 +18974,66 @@
       ]
     },
     {
+      "slug": "um-cable-tie-6in",
+      "part_number": "UM-CABLE-TIE-6IN",
+      "product_title": "UM Cable Tie 6\" (3.6mm) Pack",
+      "local_market_name": "Cable Tie / Zip Tie 6 inch",
+      "category": "fastener_hardware",
+      "category_label": "Bearings & Hardware",
+      "group_slug": "bearings_hardware",
+      "group_label": "Bearings & Hardware",
+      "item_type": "Consumable",
+      "mounting_type": "Mechanical",
+      "package": "6 inch x 3.6mm",
+      "specs_summary": "Nylon cable ties for wiring harness management",
+      "min_price_pkr": 90,
+      "max_price_pkr": 90,
+      "offer_count": 1,
+      "offers": [
+        {
+          "id": "JDEX-0864",
+          "store_id": "asian_tools_center",
+          "store_name": "Asian Tools Center",
+          "price_pkr": 90,
+          "price_type": "Fixed",
+          "condition": "New",
+          "product_url": "https://www.asiantoolscenter.com/",
+          "store_url": "https://www.asiantoolscenter.com/",
+          "notes": "Wholesale price Rs 90 (2026-12-05)"
+        }
+      ]
+    },
+    {
+      "slug": "um-cable-tie-8in",
+      "part_number": "UM-CABLE-TIE-8IN",
+      "product_title": "UM Cable Tie 8\" (3.6mm) Pack",
+      "local_market_name": "Cable Tie / Zip Tie 8 inch",
+      "category": "fastener_hardware",
+      "category_label": "Bearings & Hardware",
+      "group_slug": "bearings_hardware",
+      "group_label": "Bearings & Hardware",
+      "item_type": "Consumable",
+      "mounting_type": "Mechanical",
+      "package": "8 inch x 3.6mm",
+      "specs_summary": "Longer nylon cable ties for frames and power bundles",
+      "min_price_pkr": 130,
+      "max_price_pkr": 130,
+      "offer_count": 1,
+      "offers": [
+        {
+          "id": "JDEX-0865",
+          "store_id": "asian_tools_center",
+          "store_name": "Asian Tools Center",
+          "price_pkr": 130,
+          "price_type": "Fixed",
+          "condition": "New",
+          "product_url": "https://www.asiantoolscenter.com/",
+          "store_url": "https://www.asiantoolscenter.com/",
+          "notes": "Wholesale price Rs 130 (2026-12-05)"
+        }
+      ]
+    },
+    {
       "slug": "vnh3asp30-module-dev-board",
       "part_number": "VNH3ASP30",
       "product_title": "VNH3ASP30 Dual Monster DC Motor Driver Shield",
@@ -19142,6 +19352,36 @@
           "product_url": "",
           "store_url": "https://hallroadlahore.pk",
           "notes": ""
+        }
+      ]
+    },
+    {
+      "slug": "yth-vc92-caliper-tool-programmer",
+      "part_number": "YTH-VC92-CALIPER",
+      "product_title": "YTH VC92 Metal Vernier Caliper",
+      "local_market_name": "Metal Vernier Caliper / Vernier Gauge",
+      "category": "workshop_tool",
+      "category_label": "PCB, Soldering & Tools",
+      "group_slug": "pcb_tools",
+      "group_label": "PCB, Soldering & Tools",
+      "item_type": "Tool / Programmer",
+      "mounting_type": "Mechanical",
+      "package": "Metal Vernier",
+      "specs_summary": "Durable metal vernier caliper for 3D printing & mechanical measurements",
+      "min_price_pkr": 3600,
+      "max_price_pkr": 3600,
+      "offer_count": 1,
+      "offers": [
+        {
+          "id": "JDEX-0860",
+          "store_id": "asian_tools_center",
+          "store_name": "Asian Tools Center",
+          "price_pkr": 3600,
+          "price_type": "Fixed",
+          "condition": "New",
+          "product_url": "https://www.asiantoolscenter.com/",
+          "store_url": "https://www.asiantoolscenter.com/",
+          "notes": "Purchased at fixed wholesale rate (2026-12-05)"
         }
       ]
     }

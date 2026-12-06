@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 RAW_DIR = ROOT / "Raw_Data_Dumb"
-TODAY = "2026-11-29"
+TODAY = "2026-12-06"
 
 # Map fine-grained electronics categories + new mechanical/3D-printing categories
 # into JiddatDex's 8 top-level UI categories.
@@ -385,6 +385,24 @@ NEW_STORES = [
         "verified": True,
         "added_by": "Muhammad Khan - Habib University",
     },
+    {
+        "store_id": "asian_tools_center",
+        "store_name": "Asian Tools Center",
+        "website_url": "https://www.asiantoolscenter.com/",
+        "city": "Karachi",
+        "market_area": "Cooperative Market (Basement), Saddar",
+        "address": "Shop C5-C15, Basement, Saddar Co-operative Market, Karachi",
+        "store_type": "Physical / Walk-in",
+        "whatsapp": "+923353020632",
+        "contact_name": "0335-3020632 / 0311-8358361",
+        "maps_url": "https://www.google.com/maps/search/Asian+Tools+Center+Saddar+Co-operative+Market+Karachi",
+        "specialty": "Fixed-price wholesaler for electronics, mobile repair, industrial & IT tools: soldering irons & stations, multimeters, precision electric screwdrivers (Jakemy), metal vernier calipers, tweezers, wire strippers, spanners, and cable ties.",
+        "student_notes": "Fixed-price wholesaler in Saddar Co-op Market Basement—significantly cheaper than street retail. Keep your receipt (No return/exchange without bill). Online orders also available at asiantoolscenter.com.",
+        "review_text": "Sold me the Jakemy JM-8196 electric precision screwdriver kit for only Rs 7,900 when the regular market price is Rs 9,800–10,200, because they operate as fixed-price wholesalers. Amazing place to buy soldering irons, calipers, tweezers, and workshop tools in Karachi.",
+        "review_image": "/static/reviews/asian-tools-center-jm8196.jpg",
+        "verified": True,
+        "added_by": "Basil Saeed Bari - Jiddat3d",
+    },
 ]
 
 # Normalized listings extracted from all sheets of MIN_Delta-Initial Costing.xlsx
@@ -463,6 +481,14 @@ RAW_LISTINGS = [
     ("SVC-LASER-ENGRAVING-CNC", "Laser Engraving & Laser Cutting Service", "Laser Engraving / Laser Cutting (Korangi)", "fabrication_service", "Fabrication Services", "Service", "Service", "Custom Job", "Precision laser engraving and cutting for acrylic, metal, wood, and enclosures", None, "POR", "laserengraverspvtltd", "https://lasersengraverspvtltd.pk/", "Verified shop; ask for Director Tanver Saleem (+92312551094)"),
     ("SVC-CNC-MACHINING", "CNC Machining & Fabrication Service", "CNC Shop / CNC Cutting (Korangi)", "fabrication_service", "Fabrication Services", "Service", "Service", "Custom Job", "Custom CNC machining and industrial fabrication in Korangi Sector 24", None, "POR", "laserengraverspvtltd", "https://lasersengraverspvtltd.pk/", "Verified shop; ask for Director Tanver Saleem (+92312551094)"),
     ("IC-GENERAL-TRANSISTORS", "All Types of ICs, Transistors & Equivalents (Walk-in IC Counter)", "Har Qisam ki IC / Transistors / IC Alternatives", "microcontroller_ic", "Electronics & ICs", "IC / Discrete", "Mixed (DIP/SMD)", "DIP / SMD / TO-220", "Wide walk-in stock of logic, analog, power ICs, transistors, and drop-in alternatives", None, "POR", "rizwan_electronics_ic_corner", "", "Shop No. 179, Co-operative Market, Saddar; stocks almost any IC or equivalent alternative"),
+    ("JAKEMY-JM-8196", "Jakemy JM-8196 Cordless Electric Precision Screwdriver Kit", "Electric Screwdriver Set / Jakemy JM-8196", "workshop_tool", "PCB, Soldering & Tools", "Tool / Programmer", "Mechanical", "4-Gear Electric Kit", "4-gear adjustable torque cordless precision screwdriver with magnetic bit set", 7900, "Fixed", "asian_tools_center", "https://www.asiantoolscenter.com/", "Fixed-price wholesale Rs 7,900 vs Rs 9,800-10,200 regular market price (Invoice #159844, 2026-12-05)"),
+    ("YTH-VC92-CALIPER", "YTH VC92 Metal Vernier Caliper", "Metal Vernier Caliper / Vernier Gauge", "workshop_tool", "PCB, Soldering & Tools", "Tool / Programmer", "Mechanical", "Metal Vernier", "Durable metal vernier caliper for 3D printing & mechanical measurements", 3600, "Fixed", "asian_tools_center", "https://www.asiantoolscenter.com/", "Purchased at fixed wholesale rate (2026-12-05)"),
+    ("SHEK-SK-341B-TWEEZER", "SHE-K SK-341B / TS-9803 Stainless Steel Electron Tweezer Set (3-in-1)", "SMD Tweezers / Chinti Set (Yellow Pack)", "workshop_tool", "PCB, Soldering & Tools", "Tool / Programmer", "Mechanical", "3-in-1 Stainless", "Stainless steel precision electronics tweezers (straight + curved)", 170, "Fixed", "asian_tools_center", "https://www.asiantoolscenter.com/", "Wholesale price Rs 170 (2026-12-05)"),
+    ("RG45-WIRE-STRIPPER", "RG-45 Clipper & Wire Stripper (Yellow)", "Wire Stripper / Clipper", "workshop_tool", "PCB, Soldering & Tools", "Tool / Programmer", "Mechanical", "Hand Tool", "Compact yellow wire stripper and cutter for hookup/network cables", 70, "Fixed", "asian_tools_center", "https://www.asiantoolscenter.com/", "Wholesale price Rs 70 (2026-12-05)"),
+    ("SHEK-SK67-SPANNER", "SHE-K SK 6/7 Ring-to-Ring Spanner", "6/7 Ring Spanner / Pana", "workshop_tool", "PCB, Soldering & Tools", "Tool / Programmer", "Mechanical", "6mm / 7mm Ring", "Small metric ring spanner for M3/M4 nuts and 3D printer nozzles", 140, "Fixed", "asian_tools_center", "https://www.asiantoolscenter.com/", "Wholesale price Rs 140 (2026-12-05)"),
+    ("UM-CABLE-TIE-6IN", "UM Cable Tie 6\" (3.6mm) Pack", "Cable Tie / Zip Tie 6 inch", "fastener_hardware", "Bearings & Hardware", "Consumable", "Mechanical", "6 inch x 3.6mm", "Nylon cable ties for wiring harness management", 90, "Fixed", "asian_tools_center", "https://www.asiantoolscenter.com/", "Wholesale price Rs 90 (2026-12-05)"),
+    ("UM-CABLE-TIE-8IN", "UM Cable Tie 8\" (3.6mm) Pack", "Cable Tie / Zip Tie 8 inch", "fastener_hardware", "Bearings & Hardware", "Consumable", "Mechanical", "8 inch x 3.6mm", "Longer nylon cable ties for frames and power bundles", 130, "Fixed", "asian_tools_center", "https://www.asiantoolscenter.com/", "Wholesale price Rs 130 (2026-12-05)"),
+    ("SOLDER-IRONS-STATIONS", "Soldering Irons, Temperature-Controlled Stations & Multimeters", "Kaawiya / Soldering Iron / Soldering Station / Multimeter", "workshop_tool", "PCB, Soldering & Tools", "Tool / Programmer", "Mechanical", "Various Models", "Full wholesale range of standard & temp-controlled soldering irons, rework stations, and digital multimeters", None, "POR", "asian_tools_center", "https://www.asiantoolscenter.com/", "Fixed-price wholesaler in Saddar Co-op Market Basement; check asiantoolscenter.com for live models"),
 ]
 
 # Enrich existing electronics part numbers with Karachi local market ask-for names
@@ -498,6 +524,8 @@ def main():
         st.setdefault("contact_name", "")
         st.setdefault("maps_url", "https://www.google.com/maps/search/Component+Centre+Saddar+Karachi" if st["store_id"] == "saddar_component_centre" else "")
         st.setdefault("student_notes", "Walk-in counter in Saddar; street pricing." if st["store_id"] == "saddar_component_centre" else "")
+        st.setdefault("review_text", "")
+        st.setdefault("review_image", "")
         st.setdefault("verified", False)
         st["added_by"] = st.get("added_by") or "Basil Saeed Bari - Jiddat3d"
         if st["store_id"] == "circuit_pk" and not st["whatsapp"]:
@@ -512,11 +540,15 @@ def main():
                 if v and not stores_by_id[sid].get(k):
                     stores_by_id[sid][k] = v
             stores_by_id[sid].setdefault("address", "")
+            stores_by_id[sid].setdefault("review_text", "")
+            stores_by_id[sid].setdefault("review_image", "")
             stores_by_id[sid].setdefault("verified", False)
             stores_by_id[sid]["added_by"] = stores_by_id[sid].get("added_by") or "Basil Saeed Bari - Jiddat3d"
         else:
             ns_copy = dict(ns)
             ns_copy.setdefault("address", "")
+            ns_copy.setdefault("review_text", "")
+            ns_copy.setdefault("review_image", "")
             ns_copy.setdefault("verified", False)
             ns_copy.setdefault("added_by", "Basil Saeed Bari - Jiddat3d")
             ns_copy.setdefault("total_listings", 0)

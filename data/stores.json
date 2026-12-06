@@ -1,9 +1,30 @@
 {
   "dataset": "JiddatDex Karachi & Pakistan Parts Sellers",
   "version": "1.1",
-  "surveyed_date": "2026-11-29",
-  "store_count": 37,
+  "surveyed_date": "2026-12-06",
+  "store_count": 38,
   "stores": [
+    {
+      "store_id": "asian_tools_center",
+      "store_name": "Asian Tools Center",
+      "website_url": "https://www.asiantoolscenter.com/",
+      "city": "Karachi",
+      "market_area": "Cooperative Market (Basement), Saddar",
+      "address": "Shop C5-C15, Basement, Saddar Co-operative Market, Karachi",
+      "store_type": "Physical / Walk-in",
+      "whatsapp": "+923353020632",
+      "contact_name": "0335-3020632 / 0311-8358361",
+      "maps_url": "https://www.google.com/maps/search/Asian+Tools+Center+Saddar+Co-operative+Market+Karachi",
+      "specialty": "Fixed-price wholesaler for electronics, mobile repair, industrial & IT tools: soldering irons & stations, multimeters, precision electric screwdrivers (Jakemy), metal vernier calipers, tweezers, wire strippers, spanners, and cable ties.",
+      "student_notes": "Fixed-price wholesaler in Saddar Co-op Market Basement—significantly cheaper than street retail. Keep your receipt (No return/exchange without bill). Online orders also available at asiantoolscenter.com.",
+      "review_text": "Sold me the Jakemy JM-8196 electric precision screwdriver kit for only Rs 7,900 when the regular market price is Rs 9,800–10,200, because they operate as fixed-price wholesalers. Amazing place to buy soldering irons, calipers, tweezers, and workshop tools in Karachi.",
+      "review_image": "/static/reviews/asian-tools-center-jm8196.jpg",
+      "verified": true,
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "total_listings": 8,
+      "in_stock_listings": 8,
+      "direct_product_url_count": 8
+    },
     {
       "store_id": "hussaini_enterprises",
       "store_name": "Hussaini Enterprises",
@@ -21,7 +42,9 @@
       "direct_product_url_count": 0,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "saddar_component_centre",
@@ -40,7 +63,9 @@
       "student_notes": "Walk-in counter in Saddar; street pricing.",
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "etech_retails",
@@ -59,7 +84,9 @@
       "direct_product_url_count": 0,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "regal_electronics_market",
@@ -78,7 +105,9 @@
       "direct_product_url_count": 0,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "cheap_hardware_katchi_gali",
@@ -97,7 +126,9 @@
       "direct_product_url_count": 0,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "ma_bearing_center",
@@ -116,7 +147,9 @@
       "direct_product_url_count": 0,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "super_transmission_bearings",
@@ -135,7 +168,9 @@
       "direct_product_url_count": 0,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "laserengraverspvtltd",
@@ -154,7 +189,9 @@
       "added_by": "Basil Saeed Bari - Jiddat3d",
       "total_listings": 2,
       "in_stock_listings": 2,
-      "direct_product_url_count": 2
+      "direct_product_url_count": 2,
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "zakai_enterprises",
@@ -173,7 +210,9 @@
       "added_by": "Basil Saeed Bari - Jiddat3d",
       "total_listings": 2,
       "in_stock_listings": 2,
-      "direct_product_url_count": 0
+      "direct_product_url_count": 0,
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "3dprint_pk",
@@ -192,7 +231,9 @@
       "direct_product_url_count": 0,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "faizan_electronics_karachi",
@@ -211,7 +252,9 @@
       "direct_product_url_count": 0,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "hs_pneumatic_hub",
@@ -230,7 +273,9 @@
       "direct_product_url_count": 0,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "murtaza_fus_shershah",
@@ -249,7 +294,9 @@
       "direct_product_url_count": 0,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "nazeer_sanitary_electric",
@@ -268,7 +315,9 @@
       "direct_product_url_count": 0,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "omega_primes_eng",
@@ -287,7 +336,9 @@
       "direct_product_url_count": 0,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "rizwan_electronics_ic_corner",
@@ -306,7 +357,9 @@
       "added_by": "Muhammad Khan - Habib University",
       "total_listings": 1,
       "in_stock_listings": 1,
-      "direct_product_url_count": 0
+      "direct_product_url_count": 0,
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "skms_and_sons",
@@ -325,7 +378,9 @@
       "direct_product_url_count": 0,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "uni_metals_jail_road",
@@ -344,7 +399,9 @@
       "direct_product_url_count": 0,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "instock_pk",
@@ -363,7 +420,9 @@
       "student_notes": "",
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "epro_pk",
@@ -382,7 +441,9 @@
       "student_notes": "",
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "electronicshub_pk",
@@ -401,7 +462,9 @@
       "student_notes": "",
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "hallroadlahore_pk",
@@ -420,7 +483,9 @@
       "student_notes": "",
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "megaeshop_pk",
@@ -439,7 +504,9 @@
       "student_notes": "",
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "digilog_pk",
@@ -458,7 +525,9 @@
       "student_notes": "",
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "circuit_pk",
@@ -477,7 +546,9 @@
       "student_notes": "",
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "robochacha_pk",
@@ -496,7 +567,9 @@
       "student_notes": "",
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "kb_gsm_store",
@@ -515,7 +588,9 @@
       "student_notes": "",
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "colgroad_com",
@@ -534,7 +609,9 @@
       "student_notes": "",
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "smartsamaan_com",
@@ -553,7 +630,9 @@
       "student_notes": "",
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "diy_automation_pk",
@@ -572,7 +651,9 @@
       "direct_product_url_count": 0,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "zeko_pk",
@@ -591,7 +672,9 @@
       "student_notes": "",
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "electrobes_pk",
@@ -610,7 +693,9 @@
       "direct_product_url_count": 0,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "electronation_pk",
@@ -629,7 +714,9 @@
       "direct_product_url_count": 1,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "industryparts_pk",
@@ -648,7 +735,9 @@
       "direct_product_url_count": 1,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "luckyhome_pk",
@@ -667,7 +756,9 @@
       "direct_product_url_count": 1,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "mereeco_electronics",
@@ -686,7 +777,9 @@
       "direct_product_url_count": 1,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     },
     {
       "store_id": "multan_electronics",
@@ -705,7 +798,9 @@
       "direct_product_url_count": 1,
       "address": "",
       "verified": false,
-      "added_by": "Basil Saeed Bari - Jiddat3d"
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": ""
     }
   ]
 }

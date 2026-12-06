@@ -41,6 +41,8 @@ type Vendor struct {
 	MapsEmbedURL string `json:"maps_embed_url,omitempty"`
 	Specialty    string `json:"specialty"`
 	StudentNotes string `json:"student_notes"`
+	ReviewText   string `json:"review_text,omitempty"`
+	ReviewImage  string `json:"review_image,omitempty"`
 	PartCount    int    `json:"part_count"`
 }
 
@@ -190,7 +192,9 @@ CREATE TABLE IF NOT EXISTS vendors (
 	contact_name TEXT NOT NULL DEFAULT '',
 	maps_url TEXT NOT NULL DEFAULT '',
 	specialty TEXT NOT NULL DEFAULT '',
-	student_notes TEXT NOT NULL DEFAULT ''
+	student_notes TEXT NOT NULL DEFAULT '',
+	review_text TEXT NOT NULL DEFAULT '',
+	review_image TEXT NOT NULL DEFAULT ''
 );
 
 CREATE TABLE IF NOT EXISTS parts (
@@ -263,6 +267,8 @@ CREATE INDEX IF NOT EXISTS idx_submissions_status ON submissions(status);
 		`ALTER TABLE vendors ADD COLUMN added_by TEXT NOT NULL DEFAULT 'Basil Saeed Bari - Jiddat3d'`,
 		`ALTER TABLE listings ADD COLUMN added_by TEXT NOT NULL DEFAULT 'Basil Saeed Bari - Jiddat3d'`,
 		`ALTER TABLE submissions ADD COLUMN added_by TEXT NOT NULL DEFAULT ''`,
+		`ALTER TABLE vendors ADD COLUMN review_text TEXT NOT NULL DEFAULT ''`,
+		`ALTER TABLE vendors ADD COLUMN review_image TEXT NOT NULL DEFAULT ''`,
 	} {
 		_, _ = s.db.Exec(stmt)
 	}
@@ -295,6 +301,8 @@ func (s *Store) syncSeed() error {
 			MapsURL      string `json:"maps_url"`
 			Specialty    string `json:"specialty"`
 			StudentNotes string `json:"student_notes"`
+			ReviewText   string `json:"review_text"`
+			ReviewImage  string `json:"review_image"`
 		} `json:"stores"`
 	}
 	if err := json.Unmarshal(storesBytes, &storesFile); err != nil {
@@ -337,8 +345,8 @@ func (s *Store) syncSeed() error {
 	defer tx.Rollback()
 
 	vStmt, err := tx.Prepare(`INSERT OR REPLACE INTO vendors
-		(id, name, website_url, city, market_area, address, store_type, is_physical, verified, added_by, whatsapp, contact_name, maps_url, specialty, student_notes)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+		(id, name, website_url, city, market_area, address, store_type, is_physical, verified, added_by, whatsapp, contact_name, maps_url, specialty, student_notes, review_text, review_image)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
 	if err != nil {
 		return err
 	}
@@ -357,7 +365,7 @@ func (s *Store) syncSeed() error {
 		if addedBy == "" {
 			addedBy = "Basil Saeed Bari - Jiddat3d"
 		}
-		if _, err := vStmt.Exec(v.StoreID, v.StoreName, v.WebsiteURL, v.City, v.MarketArea, v.Address, v.StoreType, isPhys, ver, addedBy, v.WhatsApp, v.ContactName, v.MapsURL, v.Specialty, v.StudentNotes); err != nil {
+		if _, err := vStmt.Exec(v.StoreID, v.StoreName, v.WebsiteURL, v.City, v.MarketArea, v.Address, v.StoreType, isPhys, ver, addedBy, v.WhatsApp, v.ContactName, v.MapsURL, v.Specialty, v.StudentNotes, v.ReviewText, v.ReviewImage); err != nil {
 			return err
 		}
 	}
@@ -644,7 +652,7 @@ func (s *Store) ListVendors(marketType string) ([]Vendor, error) {
 	}
 	rows, err := s.db.Query(fmt.Sprintf(`
 		SELECT v.id, v.name, v.website_url, v.city, v.market_area, v.address, v.store_type, v.is_physical, v.verified, v.added_by,
-		       v.whatsapp, v.contact_name, v.maps_url, v.specialty, v.student_notes,
+		       v.whatsapp, v.contact_name, v.maps_url, v.specialty, v.student_notes, v.review_text, v.review_image,
 		       COUNT(DISTINCT l.part_slug) AS part_count
 		FROM vendors v
 		LEFT JOIN listings l ON l.vendor_id = v.id
@@ -662,7 +670,7 @@ func (s *Store) ListVendors(marketType string) ([]Vendor, error) {
 		var isPhys, ver int
 		if err := rows.Scan(
 			&v.ID, &v.Name, &v.WebsiteURL, &v.City, &v.MarketArea, &v.Address, &v.StoreType, &isPhys, &ver, &v.AddedBy,
-			&v.WhatsApp, &v.ContactName, &v.MapsURL, &v.Specialty, &v.StudentNotes, &v.PartCount,
+			&v.WhatsApp, &v.ContactName, &v.MapsURL, &v.Specialty, &v.StudentNotes, &v.ReviewText, &v.ReviewImage, &v.PartCount,
 		); err != nil {
 			return nil, err
 		}
@@ -680,10 +688,10 @@ func (s *Store) GetVendor(id string) (*Vendor, []PartSummary, error) {
 	var isPhys, ver int
 	err := s.db.QueryRow(`
 		SELECT id, name, website_url, city, market_area, address, store_type, is_physical, verified, added_by,
-		       whatsapp, contact_name, maps_url, specialty, student_notes
+		       whatsapp, contact_name, maps_url, specialty, student_notes, review_text, review_image
 		FROM vendors WHERE id = ?`, id).Scan(
 		&v.ID, &v.Name, &v.WebsiteURL, &v.City, &v.MarketArea, &v.Address, &v.StoreType, &isPhys, &ver, &v.AddedBy,
-		&v.WhatsApp, &v.ContactName, &v.MapsURL, &v.Specialty, &v.StudentNotes,
+		&v.WhatsApp, &v.ContactName, &v.MapsURL, &v.Specialty, &v.StudentNotes, &v.ReviewText, &v.ReviewImage,
 	)
 	if err != nil {
 		return nil, nil, err

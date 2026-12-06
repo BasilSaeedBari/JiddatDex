@@ -501,6 +501,44 @@ h2 {
   display: block;
 }
 
+.review-box {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.review-body { flex: 1 1 320px; min-width: 0; }
+.review-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.review-quote {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink);
+  max-width: 68ch;
+}
+.review-photo-link {
+  display: block;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+}
+.review-photo {
+  display: block;
+  width: 220px;
+  height: 132px;
+  object-fit: cover;
+}
+
 .tag {
   display: inline-flex;
   align-items: center;

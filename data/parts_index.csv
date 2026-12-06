@@ -232,6 +232,7 @@ irfp450-ic-discrete,IRFP450,IRFP450 Power MOSFET N-Channel,,electronics,Electron
 irfz44n-ic-discrete,IRFZ44N,IRFZ44N N-Channel Power MOSFET,IRFZ44N Power MOSFET,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,60,100,8
 irlz34n-ic-discrete,IRLZ34N,"IRLZ34N N-channel MOSFET – 55V, 30A, Logic Level",,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,88,90,2
 iso124u-ic-discrete,ISO124U,TI Isolation Amplifier ISO124U,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,SMD,SOIC-8,8700,8700,1
+jakemy-jm-8196-tool-programmer,JAKEMY-JM-8196,Jakemy JM-8196 Cordless Electric Precision Screwdriver Kit,Electric Screwdriver Set / Jakemy JM-8196,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Tool / Programmer,Mechanical,4-Gear Electric Kit,7900,7900,1
 jrc4558d-ic-discrete,JRC4558D,JRC4558D Dual Op Amp 4558D,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-8,157,157,2
 ka3100d-ic-discrete,KA3100D,KA3100D Stepping Motor Driver,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,DIP/SIP,78,78,1
 ka7552-ic-discrete,KA7552,KA7552 Dual Operational Amplifier IC,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-8,118,118,1
@@ -393,6 +394,7 @@ pt2272-m4-ic-discrete,PT2272-M4,PT2272-M4 Remote Control Decoder IC,,electronics
 pw080n10mfs-ic-discrete,PW080N10MFS,PW080N10MFS 100V N-channel power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,TO-220MF-3L,98,98,1
 ramps-1-6-module-dev-board,RAMPS-1.6,RAMPS 1.6 3D Printer Controller Shield,RAMPS Board / 3D Printer Shield,electronics,Electronics & ICs,electronics_3d_printer,Module / Dev Board,Module / Board,Arduino Mega Shield,1200,1200,1
 raspberry-pi-pico-w-module-dev-board,Raspberry-Pi-Pico-W,Raspberry Pi Pico W,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Dev Board,2646,3500,3
+rg45-wire-stripper-tool-programmer,RG45-WIRE-STRIPPER,RG-45 Clipper & Wire Stripper (Yellow),Wire Stripper / Clipper,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Tool / Programmer,Mechanical,Hand Tool,70,70,1
 rod-12mm-ss,ROD-12MM-SS,12mm Stainless Steel Smooth Round Rod (3000mm),12mm SS Smooth Rod / Shaft,bearings_hardware,Bearings & Hardware,bearing_linear,Mechanical,Mechanical,12mm Dia,4000,4000,1
 rod-8mm-ss,ROD-8MM-SS,8mm Stainless Steel Smooth Round Rod (3000mm),8mm SS Smooth Rod / Shaft,bearings_hardware,Bearings & Hardware,bearing_linear,Mechanical,Mechanical,8mm Dia,3000,3000,1
 rp2040-module-dev-board,RP2040,Raspberry Pi Pico RP2040,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,1210,3500,6
@@ -403,6 +405,8 @@ sc0918-module-dev-board,SC0918,Raspberry Pi Pico W (SC0918),,electronics,Electro
 sg3525-ic-discrete,SG3525,UC3845B (DIP Rs. 49 / SOP-8 Rs. 59) & SG3525 (SMD Rs. 88 / DIP Rs. 98),,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Mixed (DIP/SMD),DIP / SOP-8,49,60,3
 sgm41510-ic-discrete,SGM41510,SGM41510 Charging IC 5A I2C Fast Charger,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,QFN (TQFN-24),300,300,1
 sgm41513-ic-discrete,SGM41513,SGM41513 (Rs 550) / SGM41512 (Rs 250) / SGM41511 (Rs 300),,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,QFN,250,250,1
+shek-sk-341b-tweezer-tool-programmer,SHEK-SK-341B-TWEEZER,SHE-K SK-341B / TS-9803 Stainless Steel Electron Tweezer Set (3-in-1),SMD Tweezers / Chinti Set (Yellow Pack),pcb_tools,"PCB, Soldering & Tools",workshop_tool,Tool / Programmer,Mechanical,3-in-1 Stainless,170,170,1
+shek-sk67-spanner-tool-programmer,SHEK-SK67-SPANNER,SHE-K SK 6/7 Ring-to-Ring Spanner,6/7 Ring Spanner / Pana,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Tool / Programmer,Mechanical,6mm / 7mm Ring,140,140,1
 si2300-ic-discrete,SI2300,SI2300 2300 30V 3.6A N-Channel SMD MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,SMD,SOT-23,39,500,3
 si2301ds-ic-discrete,SI2301DS,SI2301DS (A1SHB) P-Channel Logic MOSFET,,electronics,Electronics & ICs,mosfet_p_channel,IC / Discrete,SMD,SOT-23,20,20,1
 si2302ds-ic-discrete,SI2302DS,SI2302DS (A2SHB) N-Channel Logic MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,SMD,SOT-23,20,20,1
@@ -434,6 +438,7 @@ sn74ls86n-ic-discrete,SN74LS86N,TI SN74LS86N Quad XOR,,electronics,Electronics &
 sn74lvc2g132dctr-ic-discrete,SN74LVC2G132DCTR,TI SN74LVC2G132DCTR Dual Schmitt NAND,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Unknown,SM8,210,210,1
 sn754410-ic-discrete,SN754410,"SN754410 Quadruple Half-H Drivers IN PAKISTAN (1A/ch, 4.5–36V)",,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,DIP-16,147,147,1
 solder-6040,SOLDER-6040,60/40 Rosin-Core Solder Wire (0.8mm) & Flux,Solder / Tanka (0.8mm) & Flux Paste,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Consumable,Mechanical,0.8mm 60/40,,,1
+solder-irons-stations-tool-programmer,SOLDER-IRONS-STATIONS,"Soldering Irons, Temperature-Controlled Stations & Multimeters",Kaawiya / Soldering Iron / Soldering Station / Multimeter,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Tool / Programmer,Mechanical,Various Models,,,1
 sp232een-ic-discrete,SP232EEN,SP232EEN RS232 Line Driver/Receiver,,electronics,Electronics & ICs,interface_ic,IC / Discrete,Unknown,NSOIC-16,75,75,1
 spa20n60c3-ic-discrete,SPA20N60C3,N-Channel MOSFET SPA20N60C3 (600V/20.7A),,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,TO-220FP,150,150,1
 spp24n60c3-ic-discrete,SPP24N60C3,SPP24N60C3 (24N60C3) Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,160,160,1
@@ -524,6 +529,8 @@ uc3845b-ic-discrete,UC3845B,UC3845B Current Mode PWM Controller (DIP & SOP-8),,e
 uln2003-ic-discrete,ULN2003,ULN2003 Stepper Motor Driver IC,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,DIP-16,25,30,2
 uln2803-ic-discrete,ULN2803,ULN2803 Darlington Array IC,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,DIP-18,50,50,1
 uln2803a-ic-discrete,ULN2803A,ULN2803A SMD High-Voltage Darlington Array,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,SMD,SOIC,45,45,1
+um-cable-tie-6in,UM-CABLE-TIE-6IN,"UM Cable Tie 6"" (3.6mm) Pack",Cable Tie / Zip Tie 6 inch,bearings_hardware,Bearings & Hardware,fastener_hardware,Consumable,Mechanical,6 inch x 3.6mm,90,90,1
+um-cable-tie-8in,UM-CABLE-TIE-8IN,"UM Cable Tie 8"" (3.6mm) Pack",Cable Tie / Zip Tie 8 inch,bearings_hardware,Bearings & Hardware,fastener_hardware,Consumable,Mechanical,8 inch x 3.6mm,130,130,1
 vnh3asp30-module-dev-board,VNH3ASP30,VNH3ASP30 Dual Monster DC Motor Driver Shield,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,1450,1450,1
 wcd9385-ic-discrete,WCD9385,Qualcomm Audio Codecs: WCD9385 (Rs 350) / WCD9380 (Rs 450) / WCD9341 (Rs 300) / WCD9330 (Rs 300),,electronics,Electronics & ICs,audio_rf_mobile_ic,IC / Discrete,SMD,BGA,300,300,1
 wire-14awg-silicone,WIRE-14AWG-SILICONE,14 AWG Silicone Copper Power Wire (Red/Black),14 Number Silicon Taar (Laal / Kaala),wiring_power,Wiring & Power,wiring_connector,Consumable,Mechanical,14 AWG (15A+),,,1
@@ -534,3 +541,4 @@ xl4016-module-dev-board,XL4016,XL4016 300W 9A Step-Down Buck Converter,,electron
 xl4016e1-module-dev-board,XL4016E1,XL4016E1 8A DC-DC Buck Regulator Module,,electronics,Electronics & ICs,regulator_smps_pmic,Module / Dev Board,Module / Board,Module,530,530,1
 xr2206cp-ic-discrete,XR2206CP,XR2206CP Function Generator IC,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,DIP,,,1
 yjd50n06a-ic-discrete,YJD50N06A,YJD50N06A N-Channel Power MOSFET 60V 50A,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,SMD,TO-252 (DPAK),69,69,1
+yth-vc92-caliper-tool-programmer,YTH-VC92-CALIPER,YTH VC92 Metal Vernier Caliper,Metal Vernier Caliper / Vernier Gauge,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Tool / Programmer,Mechanical,Metal Vernier,3600,3600,1

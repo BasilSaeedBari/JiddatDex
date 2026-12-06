@@ -31,6 +31,19 @@
   {{if $v.Specialty}}<p class="specs-line">{{$v.Specialty}}</p>{{end}}
   {{if $v.StudentNotes}}<p class="student-note">{{$v.StudentNotes}}</p>{{end}}
   {{if $v.AddedBy}}<p class="provenance-line"><span>Added by: {{$v.AddedBy}}</span></p>{{end}}
+  {{if or $v.ReviewText $v.ReviewImage}}
+  <div class="review-box">
+    <div class="review-body">
+      <div class="review-label">Verified Buyer Review{{if $v.AddedBy}} &middot; {{$v.AddedBy}}{{end}}</div>
+      {{if $v.ReviewText}}<p class="review-quote">&ldquo;{{$v.ReviewText}}&rdquo;</p>{{end}}
+    </div>
+    {{if $v.ReviewImage}}
+    <a href="{{$v.ReviewImage}}" target="_blank" rel="noopener noreferrer" class="review-photo-link">
+      <img class="review-photo" src="{{$v.ReviewImage}}" alt="Purchase photo from {{$v.Name}}" loading="lazy">
+    </a>
+    {{end}}
+  </div>
+  {{end}}
   {{if $v.MapsEmbedURL}}
   <div class="map-frame-wrap map-frame-lg">
     <iframe class="map-frame" src="{{$v.MapsEmbedURL}}" title="Google Maps location for {{$v.Name}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
