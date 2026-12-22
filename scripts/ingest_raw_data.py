@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 RAW_DIR = ROOT / "Raw_Data_Dumb"
-TODAY = "2026-12-06"
+TODAY = "2026-12-22"
 
 # Map fine-grained electronics categories + new mechanical/3D-printing categories
 # into JiddatDex's 8 top-level UI categories.
@@ -403,6 +403,22 @@ NEW_STORES = [
         "verified": True,
         "added_by": "Basil Saeed Bari - Jiddat3d",
     },
+    {
+        "store_id": "mospec_international",
+        "store_name": "MOSPEC International",
+        "website_url": "",
+        "city": "Karachi",
+        "market_area": "Sarmad Road (Near Passport Office), Saddar",
+        "address": "Shop #4, Arafat Centre, Al Sadat Hotel, Sarmad Road, Near Passport Office, Saddar, Karachi-74400, Pakistan",
+        "store_type": "Physical / Walk-in",
+        "whatsapp": "+923002146400",
+        "contact_name": "Muhammad Younus Bandukda: 0300-2146400 | Muhammad Anas Bandukda: 0300-2498718 | Muhammad Obaid Aziz: 0322-2654154 | Tel: +92-21-35685919",
+        "maps_url": "https://www.google.com/maps/search/Arafat+Centre+Sarmad+Road+Near+Passport+Office+Saddar+Karachi",
+        "specialty": "ICs, transistors, SMD & DIP components, 2.50mm/2.54mm connectors (male/female housings + crimp pins), cables, heat shrink tubing, cable ties & cable accessories.",
+        "student_notes": "Email: mospecintl@hotmail.com | WeChat: mospecinternational | Landline: 021-35685919 | Sells connectors and heat shrink tubing in small student quantities (Bill #2701, 2026-12-18).",
+        "verified": True,
+        "added_by": "Basil Saeed Bari - Jiddat3d",
+    },
 ]
 
 # Normalized listings extracted from all sheets of MIN_Delta-Initial Costing.xlsx
@@ -489,6 +505,11 @@ RAW_LISTINGS = [
     ("UM-CABLE-TIE-6IN", "UM Cable Tie 6\" (3.6mm) Pack", "Cable Tie / Zip Tie 6 inch", "fastener_hardware", "Bearings & Hardware", "Consumable", "Mechanical", "6 inch x 3.6mm", "Nylon cable ties for wiring harness management", 90, "Fixed", "asian_tools_center", "https://www.asiantoolscenter.com/", "Wholesale price Rs 90 (2026-12-05)"),
     ("UM-CABLE-TIE-8IN", "UM Cable Tie 8\" (3.6mm) Pack", "Cable Tie / Zip Tie 8 inch", "fastener_hardware", "Bearings & Hardware", "Consumable", "Mechanical", "8 inch x 3.6mm", "Longer nylon cable ties for frames and power bundles", 130, "Fixed", "asian_tools_center", "https://www.asiantoolscenter.com/", "Wholesale price Rs 130 (2026-12-05)"),
     ("SOLDER-IRONS-STATIONS", "Soldering Irons, Temperature-Controlled Stations & Multimeters", "Kaawiya / Soldering Iron / Soldering Station / Multimeter", "workshop_tool", "PCB, Soldering & Tools", "Tool / Programmer", "Mechanical", "Various Models", "Full wholesale range of standard & temp-controlled soldering irons, rework stations, and digital multimeters", None, "POR", "asian_tools_center", "https://www.asiantoolscenter.com/", "Fixed-price wholesaler in Saddar Co-op Market Basement; check asiantoolscenter.com for live models"),
+    ("CONN-250-4PIN-F", "2.50mm 4-Pin Female Connector Housing + Crimp Pins", "2.50mm 4-Pin Female Connector / Relimate 4-Pin (with Pins)", "wiring_connector", "Wiring & Power", "Mechanical", "Through-Hole", "2.50mm 4-Pin Female", "4-pin female wire-to-board connector housing with crimp pins (MH/MG-250)", 20, "Fixed", "mospec_international", "", "Rs 20/pc (10 pcs = Rs 200, Bill #2701 on 2026-12-18)"),
+    ("CONN-250-6PIN-F", "2.50mm 6-Pin Female Connector Housing + Crimp Pins", "2.50mm 6-Pin Female Connector / Relimate 6-Pin (with Pins)", "wiring_connector", "Wiring & Power", "Mechanical", "Through-Hole", "2.50mm 6-Pin Female", "6-pin female wire-to-board connector housing with crimp pins (MH/MG-250)", 50, "Fixed", "mospec_international", "", "Rs 50/pc (4 pcs = Rs 200, Bill #2701 on 2026-12-18)"),
+    ("CONN-250-2PIN-M", "2.50mm 2-Pin Male Connector Header", "2.50mm 2-Pin Male Connector / Relimate 2-Pin Male", "wiring_connector", "Wiring & Power", "Mechanical", "Through-Hole", "2.50mm 2-Pin Male", "2-pin male connector (MH/MG-250)", 10, "Fixed", "mospec_international", "", "Rs 10/pc (2 pcs = Rs 20, Bill #2701 on 2026-12-18)"),
+    ("HEATSHRINK-2MM", "Heat Shrink Tubing 2mm (per Meter)", "Heat Shrink 2mm / Garm Hone wali Nali (2mm)", "wiring_connector", "Wiring & Power", "Consumable", "Mechanical", "2mm Dia (1m)", "2mm diameter heat-shrinkable insulation sleeve sold per meter", 30, "Fixed", "mospec_international", "", "Rs 30/meter (Bill #2701 on 2026-12-18)"),
+    ("HEATSHRINK-3MM", "Heat Shrink Tubing 3mm (per Meter)", "Heat Shrink 3mm / Garm Hone wali Nali (3mm)", "wiring_connector", "Wiring & Power", "Consumable", "Mechanical", "3mm Dia (1m)", "3mm diameter heat-shrinkable insulation sleeve sold per meter", 40, "Fixed", "mospec_international", "", "Rs 40/meter (Bill #2701 on 2026-12-18)"),
 ]
 
 # Enrich existing electronics part numbers with Karachi local market ask-for names

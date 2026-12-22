@@ -120,6 +120,9 @@ cd4093-ic-discrete,CD4093,CD4093 / HCF4093BE Quad NAND Schmitt Trigger,,electron
 cd4543be-ic-discrete,CD4543BE,CMOS BCD-to-7-Seg Driver CD4543BE,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,Through-Hole,DIP-16,120,120,1
 cks32f103c8t6-module-dev-board,CKS32F103C8T6,CKS32F103C8T6 Arm Cortex-M3 Minimum System Development Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,350,588,2
 cny74-4h-ic-discrete,CNY74-4H,Vishay 4-Channel Optoisolator CNY74-4H,,electronics,Electronics & ICs,optocoupler_isolator,IC / Discrete,Through-Hole,DIP-16,650,650,1
+conn-250-2pin-m,CONN-250-2PIN-M,2.50mm 2-Pin Male Connector Header,2.50mm 2-Pin Male Connector / Relimate 2-Pin Male,wiring_power,Wiring & Power,wiring_connector,Mechanical,Through-Hole,2.50mm 2-Pin Male,10,10,1
+conn-250-4pin-f,CONN-250-4PIN-F,2.50mm 4-Pin Female Connector Housing + Crimp Pins,2.50mm 4-Pin Female Connector / Relimate 4-Pin (with Pins),wiring_power,Wiring & Power,wiring_connector,Mechanical,Through-Hole,2.50mm 4-Pin Female,20,20,1
+conn-250-6pin-f,CONN-250-6PIN-F,2.50mm 6-Pin Female Connector Housing + Crimp Pins,2.50mm 6-Pin Female Connector / Relimate 6-Pin (with Pins),wiring_power,Wiring & Power,wiring_connector,Mechanical,Through-Hole,2.50mm 6-Pin Female,50,50,1
 conn-dupont-254,CONN-DUPONT-254,Dupont 2.54mm Jumper Housing & Crimp Pin Kit,"Jumper Headers (Black, 2.54mm) / Relimate Black",wiring_power,Wiring & Power,wiring_connector,Mechanical,Through-Hole,2.54mm Pitch,,,1
 conn-jst-xh,CONN-JST-XH,JST-XH / Relimate 2.54mm Connector Kit (2/3/4-Pin),"Relimate Connector (White, 2.54mm)",wiring_power,Wiring & Power,wiring_connector,Mechanical,Through-Hole,2.54mm Pitch,,,1
 coupler-5x8,COUPLER-5X8,Flexible Shaft Coupler 5mm to 8mm (D19 L25),Flexible Coupler / Z-Motor Coupler,motors,Motors & Motion,motion_belt_pulley,Mechanical,Mechanical,5mm to 8mm bore,250,250,1
@@ -178,6 +181,8 @@ gt2-pulley-20t,GT2-PULLEY-20T,"GT2 20T Aluminum Timing Pulley (5mm Bore, 6mm Bel
 hcpl-3120-ic-discrete,HCPL-3120,A3120 / HCPL3120 / HCPL-3120 Gate Driver Optocoupler,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,Through-Hole,DIP-8,150,550,2
 hcpl-7840-ic-discrete,HCPL-7840,Hcpl 7840 Hcpl-7840 Isolated Amplifier For Current Sensing,,electronics,Electronics & ICs,current_sense,IC / Discrete,Through-Hole,DIP-8/SO-8,333,333,2
 heated-bed-mk2b-module-dev-board,HEATED-BED-MK2B,"MK2B 3D Printer PCB Heated Bed (214x214mm, 12V/24V)",Heated Bed / Garam Bed (12V),printing_toolhead,3D Printing & Toolhead,filament_bed,Module / Dev Board,Module / Board,214x214mm PCB,1800,1950,2
+heatshrink-2mm,HEATSHRINK-2MM,Heat Shrink Tubing 2mm (per Meter),Heat Shrink 2mm / Garm Hone wali Nali (2mm),wiring_power,Wiring & Power,wiring_connector,Consumable,Mechanical,2mm Dia (1m),30,30,1
+heatshrink-3mm,HEATSHRINK-3MM,Heat Shrink Tubing 3mm (per Meter),Heat Shrink 3mm / Garm Hone wali Nali (3mm),wiring_power,Wiring & Power,wiring_connector,Consumable,Mechanical,3mm Dia (1m),40,40,1
 hlw8012-ic-discrete,HLW8012,HLW8012 High-Precision Energy Metering IC,,electronics,Electronics & ICs,current_sense,IC / Discrete,SMD,SOIC,98,98,1
 hlw8032-ic-discrete,HLW8032,HLW8032 High-Precision Energy Metering IC,,electronics,Electronics & ICs,current_sense,IC / Discrete,SMD,SOIC,150,150,1
 hotend-e3d-v6,HOTEND-E3D-V6,"E3D V6 / J-Head Hotend Assembly (12V, 0.4mm)",V6 Hotend / Garam Karne wala Part,printing_toolhead,3D Printing & Toolhead,hotend_extruder,Mechanical,Mechanical,"12V, 0.4mm Nozzle",1450,1699,2

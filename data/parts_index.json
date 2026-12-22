@@ -1,8 +1,8 @@
 {
   "dataset": "JiddatDex Parts Index",
   "version": "1.1",
-  "surveyed_date": "2026-12-06",
-  "part_count": 543,
+  "surveyed_date": "2026-12-22",
+  "part_count": 548,
   "parts": [
     {
       "slug": "2dm542-module-dev-board",
@@ -4020,6 +4020,96 @@
       ]
     },
     {
+      "slug": "conn-250-2pin-m",
+      "part_number": "CONN-250-2PIN-M",
+      "product_title": "2.50mm 2-Pin Male Connector Header",
+      "local_market_name": "2.50mm 2-Pin Male Connector / Relimate 2-Pin Male",
+      "category": "wiring_connector",
+      "category_label": "Wiring & Power",
+      "group_slug": "wiring_power",
+      "group_label": "Wiring & Power",
+      "item_type": "Mechanical",
+      "mounting_type": "Through-Hole",
+      "package": "2.50mm 2-Pin Male",
+      "specs_summary": "2-pin male connector (MH/MG-250)",
+      "min_price_pkr": 10,
+      "max_price_pkr": 10,
+      "offer_count": 1,
+      "offers": [
+        {
+          "id": "JDEX-0869",
+          "store_id": "mospec_international",
+          "store_name": "MOSPEC International",
+          "price_pkr": 10,
+          "price_type": "Fixed",
+          "condition": "New",
+          "product_url": "",
+          "store_url": "",
+          "notes": "Rs 10/pc (2 pcs = Rs 20, Bill #2701 on 2026-12-18)"
+        }
+      ]
+    },
+    {
+      "slug": "conn-250-4pin-f",
+      "part_number": "CONN-250-4PIN-F",
+      "product_title": "2.50mm 4-Pin Female Connector Housing + Crimp Pins",
+      "local_market_name": "2.50mm 4-Pin Female Connector / Relimate 4-Pin (with Pins)",
+      "category": "wiring_connector",
+      "category_label": "Wiring & Power",
+      "group_slug": "wiring_power",
+      "group_label": "Wiring & Power",
+      "item_type": "Mechanical",
+      "mounting_type": "Through-Hole",
+      "package": "2.50mm 4-Pin Female",
+      "specs_summary": "4-pin female wire-to-board connector housing with crimp pins (MH/MG-250)",
+      "min_price_pkr": 20,
+      "max_price_pkr": 20,
+      "offer_count": 1,
+      "offers": [
+        {
+          "id": "JDEX-0867",
+          "store_id": "mospec_international",
+          "store_name": "MOSPEC International",
+          "price_pkr": 20,
+          "price_type": "Fixed",
+          "condition": "New",
+          "product_url": "",
+          "store_url": "",
+          "notes": "Rs 20/pc (10 pcs = Rs 200, Bill #2701 on 2026-12-18)"
+        }
+      ]
+    },
+    {
+      "slug": "conn-250-6pin-f",
+      "part_number": "CONN-250-6PIN-F",
+      "product_title": "2.50mm 6-Pin Female Connector Housing + Crimp Pins",
+      "local_market_name": "2.50mm 6-Pin Female Connector / Relimate 6-Pin (with Pins)",
+      "category": "wiring_connector",
+      "category_label": "Wiring & Power",
+      "group_slug": "wiring_power",
+      "group_label": "Wiring & Power",
+      "item_type": "Mechanical",
+      "mounting_type": "Through-Hole",
+      "package": "2.50mm 6-Pin Female",
+      "specs_summary": "6-pin female wire-to-board connector housing with crimp pins (MH/MG-250)",
+      "min_price_pkr": 50,
+      "max_price_pkr": 50,
+      "offer_count": 1,
+      "offers": [
+        {
+          "id": "JDEX-0868",
+          "store_id": "mospec_international",
+          "store_name": "MOSPEC International",
+          "price_pkr": 50,
+          "price_type": "Fixed",
+          "condition": "New",
+          "product_url": "",
+          "store_url": "",
+          "notes": "Rs 50/pc (4 pcs = Rs 200, Bill #2701 on 2026-12-18)"
+        }
+      ]
+    },
+    {
       "slug": "conn-dupont-254",
       "part_number": "CONN-DUPONT-254",
       "product_title": "Dupont 2.54mm Jumper Housing & Crimp Pin Kit",
@@ -6174,6 +6264,66 @@
           "product_url": "https://multanelectronics.com/shop/3d-printer-pcb-heated-bed-mk2b-12v-and-24v-in-pakistan/",
           "store_url": "https://multanelectronics.com",
           "notes": "Ships nationwide"
+        }
+      ]
+    },
+    {
+      "slug": "heatshrink-2mm",
+      "part_number": "HEATSHRINK-2MM",
+      "product_title": "Heat Shrink Tubing 2mm (per Meter)",
+      "local_market_name": "Heat Shrink 2mm / Garm Hone wali Nali (2mm)",
+      "category": "wiring_connector",
+      "category_label": "Wiring & Power",
+      "group_slug": "wiring_power",
+      "group_label": "Wiring & Power",
+      "item_type": "Consumable",
+      "mounting_type": "Mechanical",
+      "package": "2mm Dia (1m)",
+      "specs_summary": "2mm diameter heat-shrinkable insulation sleeve sold per meter",
+      "min_price_pkr": 30,
+      "max_price_pkr": 30,
+      "offer_count": 1,
+      "offers": [
+        {
+          "id": "JDEX-0870",
+          "store_id": "mospec_international",
+          "store_name": "MOSPEC International",
+          "price_pkr": 30,
+          "price_type": "Fixed",
+          "condition": "New",
+          "product_url": "",
+          "store_url": "",
+          "notes": "Rs 30/meter (Bill #2701 on 2026-12-18)"
+        }
+      ]
+    },
+    {
+      "slug": "heatshrink-3mm",
+      "part_number": "HEATSHRINK-3MM",
+      "product_title": "Heat Shrink Tubing 3mm (per Meter)",
+      "local_market_name": "Heat Shrink 3mm / Garm Hone wali Nali (3mm)",
+      "category": "wiring_connector",
+      "category_label": "Wiring & Power",
+      "group_slug": "wiring_power",
+      "group_label": "Wiring & Power",
+      "item_type": "Consumable",
+      "mounting_type": "Mechanical",
+      "package": "3mm Dia (1m)",
+      "specs_summary": "3mm diameter heat-shrinkable insulation sleeve sold per meter",
+      "min_price_pkr": 40,
+      "max_price_pkr": 40,
+      "offer_count": 1,
+      "offers": [
+        {
+          "id": "JDEX-0871",
+          "store_id": "mospec_international",
+          "store_name": "MOSPEC International",
+          "price_pkr": 40,
+          "price_type": "Fixed",
+          "condition": "New",
+          "product_url": "",
+          "store_url": "",
+          "notes": "Rs 40/meter (Bill #2701 on 2026-12-18)"
         }
       ]
     },
