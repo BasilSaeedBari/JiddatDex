@@ -1,74 +1,107 @@
 {{define "content"}}
 {{$d := .Content}}
 {{$v := $d.Vendor}}
-<nav class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/vendors">Markets &amp; Vendors</a>
-  <span aria-hidden="true">/</span>
-  <span>{{$v.Name}}</span>
-</nav>
+<div class="std-page">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/vendors">Markets &amp; vendors</a>
+    <span aria-hidden="true">/</span>
+    <span>{{$v.Name}}</span>
+  </nav>
 
-<article class="detail-header">
-  <div class="vendor-detail-head">
-    <div class="vendor-title-with-logo">
-      <img class="vendor-logo vendor-logo-lg" src="/vendors/{{$v.ID}}/logo" alt="" width="44" height="44" loading="lazy">
-      <div>
-        <h1>{{$v.Name}}</h1>
-        <div class="detail-meta-row">
-          {{if $v.Verified}}<span class="badge badge-verified">Verified</span>{{end}}
-          <span class="badge {{if $v.IsPhysical}}badge-physical{{else}}badge-online{{end}}">{{$v.StoreType}}</span>
-          <span class="tag">{{$v.City}}{{if and $v.MarketArea (ne $v.MarketArea "Online PK")}} &middot; {{$v.MarketArea}}{{end}}</span>
-          {{if $v.ContactName}}<span class="tag">Contact: {{$v.ContactName}}</span>{{end}}
+  <article class="vendor-header-box">
+    <div class="vendor-header-top">
+      <div class="vendor-title-with-logo">
+        <img class="vendor-logo" src="/vendors/{{$v.ID}}/logo" alt="" width="44" height="44" loading="lazy">
+        <div>
+          <h1>{{$v.Name}}</h1>
+          <div class="vendor-meta-row">
+            {{if $v.Verified}}<span class="seller-verified">Verified</span>{{end}}
+            <span class="meta-tag">{{$v.StoreType}}</span>
+            <span class="meta-tag">{{$v.City}}{{if and $v.MarketArea (ne $v.MarketArea "Online PK")}} &middot; {{$v.MarketArea}}{{end}}</span>
+            {{if $v.ContactName}}<span class="meta-tag">Contact: {{$v.ContactName}}</span>{{end}}
+          </div>
         </div>
       </div>
-    </div>
-    <div class="offer-actions">
-      {{if $v.MapsURL}}<a href="{{$v.MapsURL}}" target="_blank" rel="noopener noreferrer" class="action-btn">Open in Maps</a>{{end}}
-      {{if $v.WhatsAppHref}}<a href="{{$v.WhatsAppHref}}" target="_blank" rel="noopener noreferrer" class="action-btn action-wa">WhatsApp {{$v.WhatsApp}}</a>{{end}}
-      {{if $v.WebsiteURL}}<a href="{{$v.WebsiteURL}}" target="_blank" rel="noopener noreferrer" class="action-btn action-primary">Website</a>{{end}}
-    </div>
-  </div>
-  {{if $v.Address}}<p class="specs-line"><strong>Address:</strong> {{$v.Address}}</p>{{end}}
-  {{if $v.Specialty}}<p class="specs-line">{{$v.Specialty}}</p>{{end}}
-  {{if $v.StudentNotes}}<p class="student-note">{{$v.StudentNotes}}</p>{{end}}
-  {{if $v.AddedBy}}<p class="provenance-line"><span>Added by: {{$v.AddedBy}}</span></p>{{end}}
-  {{if or $v.ReviewText $v.ReviewImage}}
-  <div class="review-box">
-    <div class="review-body">
-      <div class="review-label">Verified Buyer Review{{if $v.AddedBy}} &middot; {{$v.AddedBy}}{{end}}</div>
-      {{if $v.ReviewText}}<p class="review-quote">&ldquo;{{$v.ReviewText}}&rdquo;</p>{{end}}
-    </div>
-    {{if $v.ReviewImage}}
-    <a href="{{$v.ReviewImage}}" target="_blank" rel="noopener noreferrer" class="review-photo-link">
-      <img class="review-photo" src="{{$v.ReviewImage}}" alt="Purchase photo from {{$v.Name}}" loading="lazy">
-    </a>
-    {{end}}
-  </div>
-  {{end}}
-  {{if $v.MapsEmbedURL}}
-  <div class="map-frame-wrap map-frame-lg">
-    <iframe class="map-frame" src="{{$v.MapsEmbedURL}}" title="Google Maps location for {{$v.Name}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-  </div>
-  {{end}}
-</article>
 
-<section class="sellers-section">
-  <div class="section-head">
-    <h2>Indexed Parts ({{len $d.Parts}})</h2>
-  </div>
-  <div class="part-grid">
-    {{range $d.Parts}}
-    <a class="part-card" href="/parts/{{.Slug}}">
-      <div class="part-card-top">
-        <span class="part-icon">{{catIcon .GroupSlug}}</span>
-        <span class="badge {{if .HasPhysical}}badge-physical{{else}}badge-online{{end}}">{{.MarketBadge}}</span>
+      <div class="seller-actions" style="margin-top:0">
+        {{if $v.WhatsAppHref}}<a href="{{$v.WhatsAppHref}}" target="_blank" rel="noopener noreferrer" class="btn-wa">WhatsApp {{$v.WhatsApp}}</a>{{end}}
+        {{if $v.MapsURL}}<a href="{{$v.MapsURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline">Directions</a>{{end}}
+        {{if $v.WebsiteURL}}<a href="{{$v.WebsiteURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline">Website</a>{{end}}
       </div>
-      <h3 class="part-title">{{.Title}}</h3>
-      {{if .LocalMarketName}}<p class="part-alias">Ask for: {{.LocalMarketName}}</p>{{else}}<p class="part-alias mono">{{.PartNumber}}</p>{{end}}
-      <div class="part-card-foot">
-        <span class="price mono">{{priceRange .MinPricePKR .MaxPricePKR}}</span>
+    </div>
+
+    {{if $v.Address}}<p class="pd-specs"><strong>Address:</strong> {{$v.Address}}</p>{{end}}
+    {{if $v.Specialty}}<p class="pd-specs">{{$v.Specialty}}</p>{{end}}
+    {{if $v.StudentNotes}}<p class="seller-note">{{$v.StudentNotes}}</p>{{end}}
+    {{if $v.AddedBy}}<div class="seller-checked" style="margin-top:6px">Added by: {{$v.AddedBy}}</div>{{end}}
+
+    {{if or $v.ReviewText $v.ReviewImage}}
+    <div class="review-box">
+      <div class="review-body">
+        <div class="review-label">Verified buyer review{{if $v.AddedBy}} &middot; {{$v.AddedBy}}{{end}}</div>
+        {{if $v.ReviewText}}<p class="review-quote">&ldquo;{{$v.ReviewText}}&rdquo;</p>{{end}}
       </div>
-    </a>
+      {{if $v.ReviewImage}}
+      <a href="{{$v.ReviewImage}}" target="_blank" rel="noopener noreferrer">
+        <img class="review-photo" src="{{$v.ReviewImage}}" alt="Purchase photo from {{$v.Name}}" loading="lazy">
+      </a>
+      {{end}}
+    </div>
     {{end}}
-  </div>
-</section>
+
+    {{if $v.MapsEmbedURL}}
+    <div class="map-frame-wrap map-frame-lg" style="margin-top:14px">
+      <iframe class="map-frame" src="{{$v.MapsEmbedURL}}" title="Google Maps location for {{$v.Name}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    {{end}}
+  </article>
+
+  <section aria-label="Indexed parts at this shop">
+    <div class="pd-section-head">
+      <h2>Indexed parts (<span class="tnum">{{len $d.Parts}}</span>)</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="parts-table">
+        <thead>
+          <tr>
+            <th scope="col" class="col-part">Part</th>
+            <th scope="col" class="col-ask">Ask for at the shop</th>
+            <th scope="col" class="col-market">Market</th>
+            <th scope="col" class="col-price num">Price (Rs)</th>
+            <th scope="col" class="col-sellers num">Offers</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range $d.Parts}}
+          <tr class="part-row">
+            <td class="col-part">
+              <a href="/parts/{{.Slug}}" class="row-link">
+                <span class="row-icon {{if and (not .PhotoURL) .IconKey}}has-sprite{{end}}" aria-hidden="true">
+                  {{if .PhotoURL}}
+                  <img class="part-thumb-img" src="{{.PhotoURL}}" alt="" width="48" height="48" loading="lazy" decoding="async">
+                  {{else if .IconKey}}
+                  <span class="part-sprite" aria-hidden="true" {{spriteStyle .IconKey}}></span>
+                  {{else}}
+                  {{catIcon .GroupSlug}}
+                  {{end}}
+                </span>
+                <span class="row-text">
+                  <span class="row-title">{{.Title}}</span>
+                  <span class="row-spec">{{if .SpecsSummary}}{{.SpecsSummary}}{{else}}{{.PartNumber}}{{end}}</span>
+                </span>
+              </a>
+            </td>
+            <td class="col-ask">
+              {{if .LocalMarketName}}<span class="ask-term">{{.LocalMarketName}}</span>{{else}}<span class="ask-code"><span class="code-label">Code:</span> {{.PartNumber}}</span>{{end}}
+            </td>
+            <td class="col-market">{{.MarketBadge}}</td>
+            <td class="col-price num tnum {{if not .MinPricePKR}}price-status{{end}}">{{tablePrice .MinPricePKR .MaxPricePKR .AllOutOfStock}}</td>
+            <td class="col-sellers num tnum">{{.OfferCount}}</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
 {{end}}

@@ -1,108 +1,152 @@
 {{define "content"}}
 {{$p := .Content}}
-<nav class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">Catalog</a>
-  <span aria-hidden="true">/</span>
-  <a href="/?category={{$p.GroupSlug}}">{{$p.GroupLabel}}</a>
-  <span aria-hidden="true">/</span>
-  <span>{{$p.PartNumber}}</span>
-</nav>
+<div class="pd-topbar">
+  <a href="/" class="pd-back-link js-back-to-catalog" aria-label="Back to parts directory">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M19 12H5m7-7-7 7 7 7"/>
+    </svg>
+    <span>{{$p.Title}}</span>
+  </a>
+</div>
 
-<article class="detail-header">
-  <div class="detail-title-row">
-    <span class="detail-icon">{{catIcon $p.GroupSlug}}</span>
-    <div>
-      <h1>{{$p.Title}}</h1>
-      <div class="detail-meta-row">
-        <span class="mono tag">{{$p.PartNumber}}</span>
-        {{if $p.MountingType}}<span class="tag">{{$p.MountingType}}</span>{{end}}
-        {{if $p.Package}}<span class="tag">{{$p.Package}}</span>{{end}}
-        {{if $p.MinPricePKR}}<span class="mono tag tag-price">{{priceRange $p.MinPricePKR $p.MaxPricePKR}}</span>{{end}}
+<div class="pd-page">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/" class="js-back-to-catalog">Catalog</a>
+    <span aria-hidden="true">/</span>
+    <a href="/?category={{$p.GroupSlug}}">{{$p.GroupLabel}}</a>
+    <span aria-hidden="true">/</span>
+    <span>{{$p.PartNumber}}</span>
+  </nav>
+
+  <article class="pd-hero">
+    <div class="pd-hero-main">
+      <h1 class="pd-title">{{$p.Title}}</h1>
+      <div class="pd-price-large tnum">{{priceLabel $p.MinPricePKR $p.MaxPricePKR $p.AllOutOfStock}}</div>
+
+      {{if $p.LocalMarketName}}
+      <div class="ask-banner">
+        <span>Ask for: {{$p.LocalMarketName}}</span>
       </div>
+      {{else}}
+      <div class="code-banner">
+        <span class="code-label">Code:</span> <span class="tnum">{{$p.PartNumber}}</span>
+      </div>
+      {{end}}
+
+      <div class="pd-meta-line">
+        <span class="meta-tag">{{$p.PartNumber}}</span>
+        {{if $p.MountingType}}<span class="meta-tag">{{$p.MountingType}}</span>{{end}}
+        {{if $p.Package}}<span class="meta-tag">{{$p.Package}}</span>{{end}}
+      </div>
+      {{if $p.SpecsSummary}}<p class="pd-specs">{{$p.SpecsSummary}}</p>{{end}}
     </div>
-  </div>
 
-  {{if $p.LocalMarketName}}
-  <div class="local-term-box">
-    <span class="local-term-label">Karachi Market Name / Ask For</span>
-    <strong>{{$p.LocalMarketName}}</strong>
-  </div>
+    <div class="pd-visual">
+      {{if $p.PhotoURL}}
+      <div class="part-photo-frame">
+        <img class="part-detail-photo" src="{{$p.PhotoURL}}" alt="{{$p.Title}}" width="170" height="170" decoding="async">
+      </div>
+      {{else if $p.IconKey}}
+      <span class="part-sprite part-sprite-lg" role="img" aria-label="{{$p.Title}} illustration" {{spriteStyle $p.IconKey}}></span>
+      <span class="illustration-label">Illustration</span>
+      {{else}}
+      <span class="pd-icon" aria-hidden="true">{{catIcon $p.GroupSlug}}</span>
+      <span class="illustration-label">Illustration</span>
+      {{end}}
+      {{with extractDimensions $p.Package}}
+      <div class="pd-dims tnum">{{.}}</div>
+      {{end}}
+    </div>
+  </article>
+
+  {{if $p.DrawingURL}}
+  <figure class="part-drawing part-drawing-page">
+    <img class="part-drawing-img" src="{{$p.DrawingURL}}" alt="Engineering drawing for {{$p.Title}}" loading="lazy" decoding="async">
+    <figcaption class="part-drawing-cap">Engineering drawing</figcaption>
+  </figure>
   {{end}}
 
-  {{if $p.SpecsSummary}}
-  <p class="specs-line">{{$p.SpecsSummary}}</p>
-  {{end}}
-</article>
+  <section class="pd-sellers" aria-label="Sellers carrying this part">
+    <div class="pd-section-head">
+      <h2>Available at <span class="tnum">{{$p.OfferCount}}</span> {{if eq $p.OfferCount 1}}shop{{else}}shops{{end}}</h2>
+      <a href="/submit" class="inline-link">Know another shop? Submit it</a>
+    </div>
 
-<section class="sellers-section" aria-label="Sellers carrying this part">
-  <div class="section-head">
-    <h2>Where to Buy ({{$p.OfferCount}})</h2>
-    <a href="/submit" class="text-link">Know another shop? Submit it</a>
-  </div>
+    <p class="price-disclaimer" role="note">
+      <strong>Reference pricing:</strong> Prices in Karachi markets and online stores fluctuate frequently. Check each listing&rsquo;s last-checked date and confirm current rates with the shop before visiting.
+    </p>
 
-  <p class="price-disclaimer" role="note">
-    <strong>Reference pricing:</strong> Prices in Karachi markets and online stores fluctuate frequently. Check each listing&rsquo;s reference date and confirm current rates with the shop before visiting.
-  </p>
-
-  <div class="offer-list">
-    {{range $p.Offers}}
-    <div class="offer-row">
-      <div class="offer-main">
-        <div class="offer-vendor-line">
-          <img class="vendor-logo" src="/vendors/{{.VendorID}}/logo" alt="" width="28" height="28" loading="lazy">
-          <a href="/vendors/{{.VendorID}}" class="vendor-link">{{.VendorName}}</a>
-          {{if .Verified}}<span class="badge badge-verified">Verified</span>{{end}}
-          <span class="badge {{if .IsPhysical}}badge-physical{{else}}badge-online{{end}}">
-            {{if .IsPhysical}}{{.MarketArea}}{{else}}Online PK{{end}}
-          </span>
-          {{if not .InStock}}<span class="badge badge-warn">Out of stock</span>{{end}}
-          {{if and .Condition (ne .Condition "New")}}<span class="badge badge-warn">{{.Condition}}</span>{{end}}
+    <div class="pd-offer-list">
+      {{range $p.Offers}}
+      <div class="seller-block pd-seller-block">
+        <div class="pd-seller-info">
+          <div class="seller-name-row">
+            <a href="/vendors/{{.VendorID}}" class="seller-name">{{.VendorName}}</a>
+            {{if .Verified}}<span class="seller-verified">Verified</span>{{end}}
+            <span class="seller-market-tag">{{if .IsPhysical}}{{.MarketArea}}{{else}}Online PK{{end}}</span>
+            {{if not .InStock}}<span class="state-tag">Out of stock</span>{{else if eq .PriceType "Starting From"}}<span class="state-tag">Starting from</span>{{end}}
+            {{if and .Condition (ne .Condition "New")}}<span class="state-tag">{{.Condition}}</span>{{end}}
+          </div>
+          {{if .Address}}<div class="seller-addr">{{.Address}}</div>{{else if .City}}<div class="seller-addr">{{.City}}</div>{{end}}
+          {{if .ContactName}}<div class="seller-addr">Contact: {{.ContactName}}</div>{{end}}
+          <div class="seller-price-line">
+            Price: <strong class="tnum">{{if .PricePKR}}{{formatPKR .PricePKR}}{{else}}Ask price{{end}}</strong>
+          </div>
+          {{if or .SurveyedDate .AddedBy}}
+          <div class="seller-checked">
+            {{if .SurveyedDate}}Last checked: <time class="tnum" datetime="{{.SurveyedDate}}">{{.SurveyedDate}}</time>{{end}}
+            {{if and .SurveyedDate .AddedBy}} &middot; {{end}}
+            {{if .AddedBy}}Added by: {{.AddedBy}}{{end}}
+          </div>
+          {{end}}
+          {{if or .Notes .StudentNotes}}
+          <p class="seller-note">{{if .Notes}}{{.Notes}}{{end}}{{if and .Notes .StudentNotes}} &middot; {{end}}{{if .StudentNotes}}{{.StudentNotes}}{{end}}</p>
+          {{end}}
         </div>
 
-        <p class="offer-location">
-          {{if .Address}}{{.Address}}{{else}}{{.City}}{{if and .MarketArea (ne .MarketArea "Online PK")}} &middot; {{.MarketArea}}{{end}}{{end}}
-          {{if .ContactName}} &middot; Contact: {{.ContactName}}{{end}}
-        </p>
-
-        {{if or .Notes .StudentNotes}}
-        <p class="student-note">
-          {{if .Notes}}{{.Notes}}{{end}}{{if and .Notes .StudentNotes}} &middot; {{end}}{{if .StudentNotes}}{{.StudentNotes}}{{end}}
-        </p>
-        {{end}}
-
-        <p class="provenance-line">
-          {{if .SurveyedDate}}<span>Price ref: <time class="mono" datetime="{{.SurveyedDate}}">{{.SurveyedDate}}</time></span>{{end}}
-          {{if .AddedBy}}<span>Added by: {{.AddedBy}}</span>{{end}}
-        </p>
-
-        {{if .MapsEmbedURL}}
-        <details class="map-drawer">
-          <summary>Show location on map</summary>
-          <div class="map-frame-wrap">
-            <iframe class="map-frame" src="{{.MapsEmbedURL}}" title="Map location for {{.VendorName}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          </div>
-        </details>
-        {{end}}
-      </div>
-
-      <div class="offer-aside">
-        <div class="offer-price mono">{{formatPKR .PricePKR}}</div>
-        <div class="offer-actions">
-          {{if .MapsURL}}
-          <a href="{{.MapsURL}}" target="_blank" rel="noopener noreferrer" class="action-btn">Maps</a>
-          {{end}}
+        {{if or .WhatsAppHref .MapsURL .ProductURL .WebsiteURL}}
+        <div class="seller-actions pd-seller-actions">
           {{if .WhatsAppHref}}
-          <a href="{{.WhatsAppHref}}" target="_blank" rel="noopener noreferrer" class="action-btn action-wa">WhatsApp</a>
+          <a href="{{.WhatsAppHref}}" target="_blank" rel="noopener noreferrer" class="btn-wa">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            WhatsApp
+          </a>
+          {{end}}
+          {{if .MapsURL}}
+          <a href="{{.MapsURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline">Directions</a>
           {{end}}
           {{if .ProductURL}}
-          <a href="{{.ProductURL}}" target="_blank" rel="noopener noreferrer" class="action-btn action-primary">Product</a>
+          <a href="{{.ProductURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline">Product page</a>
           {{else if .WebsiteURL}}
-          <a href="{{.WebsiteURL}}" target="_blank" rel="noopener noreferrer" class="action-btn">Website</a>
+          <a href="{{.WebsiteURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline">Website</a>
           {{end}}
         </div>
+        {{end}}
       </div>
+      {{end}}
     </div>
-    {{end}}
-  </div>
-</section>
+  </section>
+
+  {{$firstMap := ""}}
+  {{range $p.Offers}}{{if and .MapsEmbedURL (eq $firstMap "")}}{{$firstMap = .MapsEmbedURL}}{{end}}{{end}}
+  {{if $firstMap}}
+  <section class="pd-map-section" aria-label="Shop locations on map">
+    <h2>Shop locations on map</h2>
+    <div class="dp-map-tabs" role="group" aria-label="Choose shop to display on map">
+      {{$idx := 0}}
+      {{range $p.Offers}}
+        {{if .MapsEmbedURL}}
+        <button type="button" class="map-tab-btn {{if eq $idx 0}}is-active{{end}}" data-map-src="{{.MapsEmbedURL}}" data-map-title="Map for {{.VendorName}}">{{.VendorName}}</button>
+        {{$idx = 1}}
+        {{end}}
+      {{end}}
+    </div>
+    <div class="map-frame-wrap map-frame-lg">
+      <iframe class="map-frame" src="{{$firstMap}}" title="Shop location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+  {{end}}
+</div>
 {{end}}

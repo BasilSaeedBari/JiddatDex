@@ -1,11 +1,32 @@
-# SQLite runtime database & WAL files
+# SQLite runtime database & journal files
 data/*.db
 data/*.db-wal
 data/*.db-shm
+data/*.db-journal
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
 
-# Compiled Go binary
+# Compiled Go binary & temp files
 jiddatdex
 jiddatdex.exe
+*.tmp
+report_tmp_test.go
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs & local verification screenshots
+*.log
+screenshots/
 
 # Generated Graphify cache/outputs & Impeccable local config
 graphify-out/

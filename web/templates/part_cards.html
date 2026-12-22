@@ -1,42 +1,94 @@
 {{define "part_cards"}}
-<div class="results-bar">
-  <span class="results-count">
-    Showing <strong>{{len .Parts}}</strong>{{if gt .TotalMatches (len .Parts)}} of <strong>{{.TotalMatches}}</strong>{{end}} {{if eq (len .Parts) 1}}part{{else}}parts{{end}}
-    {{if .Query}} matching &ldquo;{{.Query}}&rdquo;{{end}}
-  </span>
-  {{if or .Query .GroupSlug .MarketType}}
-  <a href="/" class="clear-link" id="clear-filters">Reset filters</a>
-  {{end}}
-</div>
+{{$sel := .SelectedSlug}}
+<div class="results-meta-data" data-total="{{.TotalMatches}}" data-loaded="{{.LoadedCount}}" data-query="{{.Query}}" data-has-filters="{{if or .Query .GroupSlug .MarketType .Area}}1{{else}}0{{end}}" hidden></div>
 
 {{if .Parts}}
-<div class="part-grid">
+<div class="table-wrap">
+  <table class="parts-table">
+    <thead>
+      <tr>
+        <th scope="col" class="col-part">Part</th>
+        <th scope="col" class="col-ask">Ask for at the shop</th>
+        <th scope="col" class="col-market">Market</th>
+        <th scope="col" class="col-price num">Price (Rs)</th>
+        <th scope="col" class="col-sellers num">Sellers</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Parts}}
+      <tr class="part-row {{if eq .Slug $sel}}is-selected{{end}}" data-slug="{{.Slug}}" data-href="/parts/{{.Slug}}" tabindex="0">
+        <td class="col-part">
+          <a href="/parts/{{.Slug}}" class="row-link js-part-link" data-slug="{{.Slug}}">
+            <span class="row-icon {{if and (not .PhotoURL) .IconKey}}has-sprite{{end}}" aria-hidden="true">
+              {{if .PhotoURL}}
+              <img class="part-thumb-img" src="{{.PhotoURL}}" alt="" width="48" height="48" loading="lazy" decoding="async">
+              {{else if .IconKey}}
+              <span class="part-sprite" aria-hidden="true" {{spriteStyle .IconKey}}></span>
+              {{else}}
+              {{catIcon .GroupSlug}}
+              {{end}}
+            </span>
+            <span class="row-text">
+              <span class="row-title">{{.Title}}</span>
+              <span class="row-spec">{{if .SpecsSummary}}{{.SpecsSummary}}{{else}}{{.PartNumber}}{{if .Package}} &middot; {{.Package}}{{end}}{{end}}</span>
+            </span>
+          </a>
+        </td>
+        <td class="col-ask">
+          {{if .LocalMarketName}}
+            <span class="ask-term">{{.LocalMarketName}}</span>
+          {{else}}
+            <span class="ask-code"><span class="code-label">Code:</span> {{.PartNumber}}</span>
+          {{end}}
+        </td>
+        <td class="col-market">{{.MarketBadge}}</td>
+        <td class="col-price num tnum {{if not .MinPricePKR}}price-status{{end}}">{{tablePrice .MinPricePKR .MaxPricePKR .AllOutOfStock}}</td>
+        <td class="col-sellers num tnum">{{.OfferCount}}</td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+
+<ul class="mobile-parts-list" aria-label="Matching parts">
   {{range .Parts}}
-  <a class="part-card" href="/parts/{{.Slug}}">
-    <div class="part-card-top">
-      <span class="part-icon">{{catIcon .GroupSlug}}</span>
-      <span class="badge {{if .HasPhysical}}badge-physical{{else}}badge-online{{end}}">{{.MarketBadge}}</span>
-    </div>
-    <h2 class="part-title">{{.Title}}</h2>
-    {{if .LocalMarketName}}
-    <p class="part-alias">Ask for: {{.LocalMarketName}}</p>
-    {{else}}
-    <p class="part-alias mono">{{.PartNumber}}</p>
-    {{end}}
-    <div class="part-card-foot">
-      <span class="price mono">{{priceRange .MinPricePKR .MaxPricePKR}}</span>
-      <span class="sellers-meta">{{.OfferCount}} {{if eq .OfferCount 1}}seller{{else}}sellers{{end}}</span>
-    </div>
-  </a>
+  <li class="mobile-part-item">
+    <a href="/parts/{{.Slug}}" class="mobile-part-link">
+      <span class="mobile-part-thumb {{if and (not .PhotoURL) .IconKey}}has-sprite{{end}}" aria-hidden="true">
+        {{if .PhotoURL}}
+        <img class="part-thumb-img" src="{{.PhotoURL}}" alt="" width="56" height="56" loading="lazy" decoding="async">
+        {{else if .IconKey}}
+        <span class="part-sprite" aria-hidden="true" {{spriteStyle .IconKey}}></span>
+        {{else}}
+        {{catIcon .GroupSlug}}
+        {{end}}
+      </span>
+      <span class="mobile-part-main">
+        <span class="mobile-part-title">{{.Title}}</span>
+        <span class="mobile-part-ask">
+          {{if .LocalMarketName}}Ask for: {{.LocalMarketName}}{{else}}<span class="code-label">Code:</span> {{.PartNumber}}{{end}}
+        </span>
+        <span class="mobile-part-meta">{{.MarketBadge}} &middot; <span class="tnum">{{.OfferCount}}</span> {{if eq .OfferCount 1}}seller{{else}}sellers{{end}}</span>
+      </span>
+      <span class="mobile-part-price tnum {{if not .MinPricePKR}}price-status{{end}}">{{priceLabel .MinPricePKR .MaxPricePKR .AllOutOfStock}}</span>
+    </a>
+  </li>
+  {{end}}
+</ul>
+
+<div class="pagination-bar">
+  <span class="pagination-count">Showing <strong class="tnum">{{.LoadedCount}}</strong> of <strong class="tnum">{{.TotalMatches}}</strong></span>
+  {{if .HasMore}}
+  <button type="button" class="btn-outline js-load-more" data-next-limit="{{.NextLimit}}">Load more</button>
   {{end}}
 </div>
 {{else}}
 <div class="empty-state">
-  <h2>No matching parts found</h2>
-  <p>Try a shorter part code (like <code>LM8UU</code> or <code>STM32</code>), a Karachi market area (<code>Saddar</code>, <code>Regal</code>, <code>Gul Plaza</code>), or clear your active filters.</p>
+  <h2>Nothing matched</h2>
+  <p>No parts matched your current search or filters. Try a shorter code like <code>LM8UU</code> or clear filters to browse everything.</p>
   <div class="empty-actions">
-    <a href="/" class="btn-secondary">Show all parts</a>
-    <a href="/submit" class="btn-primary">Submit a missing shop or part</a>
+    <a href="/" class="btn-outline js-clear-filters">Clear filters</a>
+    <a href="/submit" class="btn-header-solid">Submit a shop</a>
   </div>
 </div>
 {{end}}

@@ -9,6 +9,7 @@ import (
 	"html/template"
 	"net/http"
 	"net/url"
+	"regexp"
 	"strconv"
 	"strings"
 	"time"
@@ -18,6 +19,7 @@ type Server struct {
 	store                  *Store
 	tmpl                   map[string]*template.Template
 	partial                *template.Template
+	detailPartial          *template.Template
 	logos                  *logoFetcher
 	adminToken             string
 	baseURL                string
@@ -37,9 +39,18 @@ type HomeData struct {
 	Query         string
 	GroupSlug     string
 	MarketType    string
+	Area          string
+	AreaLabel     string
 	Categories    []Category
+	MarketTabs    []MarketTab
 	Parts         []PartSummary
+	SelectedSlug  string
+	SelectedPart  *PartDetail
 	TotalMatches  int
+	LoadedCount   int
+	HasMore       bool
+	NextLimit     int
+	Limit         int
 	PartsTotal    int
 	VendorsTotal  int
 	PhysicalTotal int
@@ -63,24 +74,57 @@ type AdminData struct {
 	Submissions []Submission
 }
 
+var dimRe = regexp.MustCompile(`(?i)(\d+\s*[x×]\s*\d+|\d+(?:\.\d+)?\s*(?:mm|cm|m|in|ft)\b|\bM\d+\s*[x×])`)
+
+func extractDimensions(pkg string) string {
+	pkg = strings.TrimSpace(pkg)
+	if pkg == "" || strings.EqualFold(pkg, "Unspecified") {
+		return ""
+	}
+	if dimRe.MatchString(pkg) {
+		return pkg
+	}
+	return ""
+}
+
+func formatPartPrice(minP, maxP *int, allOutOfStock, withPrefix bool) string {
+	if minP != nil {
+		prefix := ""
+		if withPrefix {
+			prefix = "Rs "
+		}
+		if maxP == nil || *minP == *maxP {
+			return prefix + formatInt(*minP)
+		}
+		return fmt.Sprintf("%s%s–%s", prefix, formatInt(*minP), formatInt(*maxP))
+	}
+	if allOutOfStock {
+		return "Out of stock"
+	}
+	return "Ask price"
+}
+
 func NewServer(store *Store, adminToken, baseURL string) (*Server, error) {
 	funcMap := template.FuncMap{
 		"formatPKR": func(p *int) string {
 			if p == nil {
-				return "POR"
+				return "Ask price"
 			}
 			return fmt.Sprintf("Rs %s", formatInt(*p))
 		},
 		"priceRange": func(minP, maxP *int) string {
-			if minP == nil {
-				return "POR"
-			}
-			if maxP == nil || *minP == *maxP {
-				return fmt.Sprintf("Rs %s", formatInt(*minP))
-			}
-			return fmt.Sprintf("Rs %s–%s", formatInt(*minP), formatInt(*maxP))
+			return formatPartPrice(minP, maxP, false, true)
 		},
-		"catIcon": categoryIconSVG,
+		"priceLabel": func(minP, maxP *int, allOutOfStock bool) string {
+			return formatPartPrice(minP, maxP, allOutOfStock, true)
+		},
+		"tablePrice": func(minP, maxP *int, allOutOfStock bool) string {
+			return formatPartPrice(minP, maxP, allOutOfStock, false)
+		},
+		"extractDimensions": extractDimensions,
+		"areaLabel":         marketTabLabel,
+		"catIcon":           categoryIconSVG,
+		"spriteStyle":       spriteStyle,
 	}
 
 	pages := []string{"home.html", "part_detail.html", "vendors.html", "vendor_detail.html", "submit.html", "admin.html"}
@@ -89,6 +133,7 @@ func NewServer(store *Store, adminToken, baseURL string) (*Server, error) {
 		t, err := template.New("layout.html").Funcs(funcMap).ParseFS(webFS,
 			"web/templates/layout.html",
 			"web/templates/part_cards.html",
+			"web/templates/part_detail_panel.html",
 			"web/templates/"+p,
 		)
 		if err != nil {
@@ -100,14 +145,19 @@ func NewServer(store *Store, adminToken, baseURL string) (*Server, error) {
 	if err != nil {
 		return nil, fmt.Errorf("parse partial: %w", err)
 	}
+	detailPartial, err := template.New("part_detail_panel.html").Funcs(funcMap).ParseFS(webFS, "web/templates/part_detail_panel.html")
+	if err != nil {
+		return nil, fmt.Errorf("parse detail partial: %w", err)
+	}
 
 	return &Server{
-		store:      store,
-		tmpl:       tmpls,
-		partial:    partial,
-		logos:      newLogoFetcher(),
-		adminToken: adminToken,
-		baseURL:    strings.TrimRight(baseURL, "/"),
+		store:         store,
+		tmpl:          tmpls,
+		partial:       partial,
+		detailPartial: detailPartial,
+		logos:         newLogoFetcher(),
+		adminToken:    adminToken,
+		baseURL:       strings.TrimRight(baseURL, "/"),
 	}, nil
 }
 
@@ -135,14 +185,33 @@ func formatInt(n int) string {
 
 func (s *Server) Routes() http.Handler {
 	mux := http.NewServeMux()
-	mux.Handle("GET /static/", http.FileServer(http.FS(staticFS)))
+	staticHandler := http.FileServer(http.FS(staticFS))
+	mux.HandleFunc("GET /static/sprites/", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+		staticHandler.ServeHTTP(w, r)
+	})
+	mux.HandleFunc("GET /static/site.webmanifest", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/manifest+json; charset=utf-8")
+		w.Header().Set("Cache-Control", "public, max-age=86400")
+		staticHandler.ServeHTTP(w, r)
+	})
+	mux.HandleFunc("GET /static/favicon.ico", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "image/x-icon")
+		w.Header().Set("Cache-Control", "public, max-age=86400")
+		staticHandler.ServeHTTP(w, r)
+	})
+	mux.HandleFunc("GET /static/parts/{kind}/{file}", s.handlePartMedia)
+	mux.Handle("GET /static/", staticHandler)
 	mux.HandleFunc("GET /favicon.ico", func(w http.ResponseWriter, r *http.Request) {
-		http.Redirect(w, r, "/static/favicon.svg", http.StatusMovedPermanently)
+		w.Header().Set("Content-Type", "image/x-icon")
+		w.Header().Set("Cache-Control", "public, max-age=86400")
+		http.ServeFileFS(w, r, staticFS, "static/favicon.ico")
 	})
 
 	// HTML SSR routes
 	mux.HandleFunc("GET /{$}", s.handleHome)
 	mux.HandleFunc("GET /partials/parts", s.handlePartsPartial)
+	mux.HandleFunc("GET /partials/part-detail/{slug}", s.handlePartDetailPartial)
 	mux.HandleFunc("GET /parts/{slug}", s.handlePartDetail)
 	mux.HandleFunc("GET /vendors", s.handleVendors)
 	mux.HandleFunc("GET /vendors/{id}", s.handleVendorDetail)
@@ -195,12 +264,31 @@ func (s *Server) render(w http.ResponseWriter, page string, data PageData) {
 	_, _ = buf.WriteTo(w)
 }
 
+const defaultPageSize = 50
+
+func parsePageLimit(raw string, fallback int) int {
+	if raw != "" {
+		if n, err := strconv.Atoi(raw); err == nil && n > 0 && n <= 600 {
+			return n
+		}
+	}
+	return fallback
+}
+
 func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
 	q := strings.TrimSpace(r.URL.Query().Get("q"))
 	cat := strings.TrimSpace(r.URL.Query().Get("category"))
 	market := strings.TrimSpace(r.URL.Query().Get("market"))
+	area := strings.TrimSpace(r.URL.Query().Get("area"))
+	selected := strings.TrimSpace(r.URL.Query().Get("selected"))
+	limit := parsePageLimit(r.URL.Query().Get("limit"), defaultPageSize)
 
 	cats, err := s.store.ListCategories()
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	marketTabs, err := s.store.ListMarketTabs()
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
@@ -209,13 +297,34 @@ func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
 		Query:      q,
 		GroupSlug:  cat,
 		MarketType: market,
-		Limit:      120,
+		Area:       area,
+		Limit:      limit,
 	})
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
 	partsTotal, vendorsTotal, physicalTotal := s.store.Stats()
+
+	var selectedPart *PartDetail
+	if selected != "" {
+		if pd, err := s.store.GetPart(selected); err == nil {
+			selectedPart = pd
+		} else {
+			selected = ""
+		}
+	}
+	if selectedPart == nil && len(parts) > 0 {
+		if pd, err := s.store.GetPart(parts[0].Slug); err == nil {
+			selectedPart = pd
+			selected = parts[0].Slug
+		}
+	}
+
+	nextLimit := limit + defaultPageSize
+	if nextLimit > 600 {
+		nextLimit = 600
+	}
 
 	base := s.canonicalFor(r, "")
 	ld, _ := json.Marshal(map[string]any{
@@ -233,7 +342,7 @@ func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
 
 	s.render(w, "home.html", PageData{
 		Title:       "JiddatDex — Karachi Parts & Vendor Directory",
-		Description: "Find electronics, motors, bearings, extrusions, and hardware across Karachi physical markets (Saddar, Regal, Hashoo, Gul Plaza, Shershah) and Pakistani online stores.",
+		Description: "Find electronics, motors, bearings, extrusions, and hardware across Karachi physical markets (Saddar, Regal, Gul Plaza, Shershah, Korangi) and Pakistani online stores.",
 		Canonical:   s.canonicalFor(r, "/"),
 		ActiveNav:   "catalog",
 		JSONLD:      template.JS(ld),
@@ -241,9 +350,18 @@ func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
 			Query:         q,
 			GroupSlug:     cat,
 			MarketType:    market,
+			Area:          area,
+			AreaLabel:     marketTabLabel(area),
 			Categories:    cats,
+			MarketTabs:    marketTabs,
 			Parts:         parts,
+			SelectedSlug:  selected,
+			SelectedPart:  selectedPart,
 			TotalMatches:  total,
+			LoadedCount:   len(parts),
+			HasMore:       len(parts) < total,
+			NextLimit:     nextLimit,
+			Limit:         limit,
 			PartsTotal:    partsTotal,
 			VendorsTotal:  vendorsTotal,
 			PhysicalTotal: physicalTotal,
@@ -252,24 +370,58 @@ func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handlePartsPartial(w http.ResponseWriter, r *http.Request) {
+	q := strings.TrimSpace(r.URL.Query().Get("q"))
+	cat := strings.TrimSpace(r.URL.Query().Get("category"))
+	market := strings.TrimSpace(r.URL.Query().Get("market"))
+	area := strings.TrimSpace(r.URL.Query().Get("area"))
+	selected := strings.TrimSpace(r.URL.Query().Get("selected"))
+	limit := parsePageLimit(r.URL.Query().Get("limit"), defaultPageSize)
+
 	parts, total, err := s.store.SearchParts(SearchParams{
-		Query:      strings.TrimSpace(r.URL.Query().Get("q")),
-		GroupSlug:  strings.TrimSpace(r.URL.Query().Get("category")),
-		MarketType: strings.TrimSpace(r.URL.Query().Get("market")),
-		Limit:      120,
+		Query:      q,
+		GroupSlug:  cat,
+		MarketType: market,
+		Area:       area,
+		Limit:      limit,
 	})
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
+	nextLimit := limit + defaultPageSize
+	if nextLimit > 600 {
+		nextLimit = 600
+	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	_ = s.partial.ExecuteTemplate(w, "part_cards", HomeData{
-		Query:        strings.TrimSpace(r.URL.Query().Get("q")),
-		GroupSlug:    strings.TrimSpace(r.URL.Query().Get("category")),
-		MarketType:   strings.TrimSpace(r.URL.Query().Get("market")),
+		Query:        q,
+		GroupSlug:    cat,
+		MarketType:   market,
+		Area:         area,
+		AreaLabel:    marketTabLabel(area),
 		Parts:        parts,
+		SelectedSlug: selected,
 		TotalMatches: total,
+		LoadedCount:  len(parts),
+		HasMore:      len(parts) < total,
+		NextLimit:    nextLimit,
+		Limit:        limit,
 	})
+}
+
+func (s *Server) handlePartDetailPartial(w http.ResponseWriter, r *http.Request) {
+	slug := r.PathValue("slug")
+	part, err := s.store.GetPart(slug)
+	if err == sql.ErrNoRows {
+		http.NotFound(w, r)
+		return
+	}
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	_ = s.detailPartial.ExecuteTemplate(w, "part_detail_panel", part)
 }
 
 func (s *Server) handlePartDetail(w http.ResponseWriter, r *http.Request) {
@@ -330,7 +482,7 @@ func (s *Server) handlePartDetail(w http.ResponseWriter, r *http.Request) {
 		Title:       fmt.Sprintf("%s — JiddatDex", part.PartNumber),
 		Description: desc,
 		Canonical:   s.canonicalFor(r, "/parts/"+url.PathEscape(part.Slug)),
-		ActiveNav:   "catalog",
+		ActiveNav:   "part-detail",
 		JSONLD:      template.JS(ld),
 		Content:     part,
 	})
@@ -616,7 +768,7 @@ func (s *Server) handleLLMsTxt(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(&b, "- [Catalog & Search](%s/): Browse and search parts by part number, Karachi local market name (Urdu/street terms), category, or vendor.\n", base)
 	fmt.Fprintf(&b, "- [Karachi Markets & Vendors](%s/vendors): Directory of physical Karachi shops (Saddar, Regal, Hashoo, Gul Plaza, Shershah, Jail Road, Denso Hall) and Pakistani online stores.\n", base)
 	fmt.Fprintf(&b, "- [Full Markdown Catalog for LLMs](%s/llms-full.txt): Complete list of vendors, local market aliases, PKR prices, WhatsApp numbers, and Google Maps links.\n", base)
-	fmt.Fprintf(&b, "- [JSON API — Parts](%s/api/parts): Searchable JSON (`?q=`, `?category=`, `?market=physical|online`).\n", base)
+	fmt.Fprintf(&b, "- [JSON API — Parts](%s/api/parts): Searchable JSON (`?q=`, `?category=`, `?market=physical|online`, `?area=saddar|regal|gul-plaza|shershah|korangi|other`, `?limit=`, `?offset=`).\n", base)
 	fmt.Fprintf(&b, "- [JSON API — Vendors](%s/api/vendors): Full vendor directory in JSON.\n", base)
 	fmt.Fprintf(&b, "- [Submit a Shop or Part](%s/submit): Community contribution form.\n\n", base)
 	fmt.Fprintf(&b, "## Categories\n")
@@ -675,13 +827,7 @@ func (s *Server) handleLLMsFullTxt(w http.ResponseWriter, r *http.Request) {
 
 	b.WriteString("\n## Parts Index\n\n")
 	for _, p := range parts {
-		price := "POR"
-		if p.MinPricePKR != nil {
-			price = fmt.Sprintf("Rs %d", *p.MinPricePKR)
-			if p.MaxPricePKR != nil && *p.MaxPricePKR != *p.MinPricePKR {
-				price = fmt.Sprintf("Rs %d-%d", *p.MinPricePKR, *p.MaxPricePKR)
-			}
-		}
+		price := formatPartPrice(p.MinPricePKR, p.MaxPricePKR, p.AllOutOfStock, true)
 		fmt.Fprintf(&b, "- **%s** (%s) [%s] — %s | %s | %d seller(s) | %s/parts/%s",
 			p.PartNumber, p.Title, p.GroupLabel, price, p.MarketBadge, p.OfferCount, base, p.Slug)
 		if p.LocalMarketName != "" {
@@ -704,17 +850,20 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 }
 
 func (s *Server) handleAPIParts(w http.ResponseWriter, r *http.Request) {
-	limit := 100
-	if ls := r.URL.Query().Get("limit"); ls != "" {
-		if n, err := strconv.Atoi(ls); err == nil && n > 0 && n <= 600 {
-			limit = n
+	limit := parsePageLimit(r.URL.Query().Get("limit"), 100)
+	offset := 0
+	if os := r.URL.Query().Get("offset"); os != "" {
+		if n, err := strconv.Atoi(os); err == nil && n >= 0 {
+			offset = n
 		}
 	}
 	parts, total, err := s.store.SearchParts(SearchParams{
 		Query:      strings.TrimSpace(r.URL.Query().Get("q")),
 		GroupSlug:  strings.TrimSpace(r.URL.Query().Get("category")),
 		MarketType: strings.TrimSpace(r.URL.Query().Get("market")),
+		Area:       strings.TrimSpace(r.URL.Query().Get("area")),
 		Limit:      limit,
+		Offset:     offset,
 	})
 	if err != nil {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": err.Error()})

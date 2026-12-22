@@ -5,7 +5,9 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"testing"
 )
@@ -199,5 +201,312 @@ func TestVendorLogoCacheAndMapsEmbed(t *testing.T) {
 	h.ServeHTTP(vRec, httptest.NewRequest("GET", "/vendors/mock_shop", nil))
 	if vRec.Code != http.StatusOK || !strings.Contains(vRec.Body.String(), "maps.google.com/maps?q=") {
 		t.Fatalf("expected embedded Google Maps iframe on vendor detail page")
+	}
+}
+
+func TestSearchNormalizationMarketTabsPricingAndWhatsApp(t *testing.T) {
+	srv, store := newTestServer(t)
+	h := srv.Routes()
+
+	// 1. Space & hyphen insensitive search: "lm 8uu" and "lm-8uu" find LM8UU
+	for _, q := range []string{"lm 8uu", "lm-8uu", "LM8UU"} {
+		parts, total, err := store.SearchParts(SearchParams{Query: q, Limit: 20})
+		if err != nil || total == 0 {
+			t.Fatalf("SearchParts(%q) expected match, got total=%d err=%v", q, total, err)
+		}
+		found := false
+		for _, p := range parts {
+			if p.PartNumber == "LM8UU" {
+				found = true
+			}
+		}
+		if !found {
+			t.Fatalf("SearchParts(%q) did not return LM8UU", q)
+		}
+	}
+
+	// 2. Market tab grouping & multi-area shops
+	tabs, err := store.ListMarketTabs()
+	if err != nil {
+		t.Fatalf("ListMarketTabs: %v", err)
+	}
+	wantTabs := []string{"saddar", "regal", "gul-plaza", "shershah", "korangi", "other"}
+	if len(tabs) != len(wantTabs) {
+		t.Fatalf("got %d tabs, want %d", len(tabs), len(wantTabs))
+	}
+	for i, wt := range wantTabs {
+		if tabs[i].Slug != wt || tabs[i].Count == 0 {
+			t.Fatalf("tab[%d] = %+v, want slug=%q count>0", i, tabs[i], wt)
+		}
+	}
+
+	// Gul Plaza / Saddar shop (M.A Bearing Center) carries LM8UU -> must appear in both gul-plaza and saddar
+	for _, area := range []string{"gul-plaza", "saddar"} {
+		parts, _, err := store.SearchParts(SearchParams{Query: "LM8UU", Area: area, Limit: 10})
+		if err != nil || len(parts) == 0 {
+			t.Fatalf("expected LM8UU under area=%q, got %d err=%v", area, len(parts), err)
+		}
+	}
+	// Regal / Saddar shop (etech_retails) parts must appear in both regal and saddar
+	regalParts, rTotal, err := store.SearchParts(SearchParams{Area: "regal", Limit: 50})
+	if err != nil || rTotal == 0 {
+		t.Fatalf("expected parts under area=regal, got total=%d err=%v", rTotal, err)
+	}
+	foundInSaddar := false
+	saddarParts, _, _ := store.SearchParts(SearchParams{Area: "saddar", Limit: 500})
+	for _, sp := range saddarParts {
+		if sp.Slug == regalParts[0].Slug {
+			foundInSaddar = true
+			break
+		}
+	}
+	if !foundInSaddar {
+		t.Fatalf("expected Regal/Saddar part %q to also appear under saddar", regalParts[0].Slug)
+	}
+
+	// 3. WhatsApp validation: invalid number hidden, valid part link includes ?text=
+	if got := whatsappHref("+92312551094"); got != "" {
+		t.Fatalf("expected invalid 11-digit number to be rejected, got %q", got)
+	}
+	if got := whatsappPartHref("+92312551094", "Acrylic Cut", "ACRYLIC"); got != "" {
+		t.Fatalf("expected invalid 11-digit number to be rejected for part href, got %q", got)
+	}
+	validWA := whatsappPartHref("+923332249541", "LM8UU 8mm Linear Ball Bearing", "LM8UU")
+	if !strings.HasPrefix(validWA, "https://wa.me/923332249541?text=") || !strings.Contains(validWA, "LM8UU") {
+		t.Fatalf("unexpected valid WA part link: %q", validWA)
+	}
+	laserVendor, _, err := store.GetVendor("laserengraverspvtltd")
+	if err != nil || laserVendor.WhatsAppHref != "" {
+		t.Fatalf("expected laserengraverspvtltd WhatsAppHref to be empty, got %q (err=%v)", laserVendor.WhatsAppHref, err)
+	}
+
+	// 4. Unified pricing rule & unchanged API JSON shape
+	_, _ = store.db.Exec(`INSERT INTO parts (slug, part_number, title, group_slug, group_label) VALUES ('test-oos', 'TEST-OOS', 'Test OOS Part', 'electronics', 'Electronics & ICs')`)
+	_, _ = store.db.Exec(`INSERT INTO parts (slug, part_number, title, group_slug, group_label) VALUES ('test-por', 'TEST-POR', 'Test POR Part', 'electronics', 'Electronics & ICs')`)
+	_, _ = store.db.Exec(`INSERT INTO listings (id, part_slug, vendor_id, price_pkr, price_type, in_stock) VALUES ('T1', 'test-oos', 'ma_bearing_center', 500, 'Fixed', 0)`)
+	_, _ = store.db.Exec(`INSERT INTO listings (id, part_slug, vendor_id, price_pkr, price_type, in_stock) VALUES ('T2', 'test-por', 'ma_bearing_center', NULL, 'POR', 1)`)
+
+	oosDet, err := store.GetPart("test-oos")
+	if err != nil || oosDet.MinPricePKR != nil || !oosDet.AllOutOfStock {
+		t.Fatalf("expected test-oos MinPrice=nil AllOutOfStock=true, got %+v err=%v", oosDet, err)
+	}
+	if got := formatPartPrice(oosDet.MinPricePKR, oosDet.MaxPricePKR, oosDet.AllOutOfStock, true); got != "Out of stock" {
+		t.Fatalf("oos label=%q", got)
+	}
+	porDet, err := store.GetPart("test-por")
+	if err != nil || porDet.MinPricePKR != nil || porDet.AllOutOfStock {
+		t.Fatalf("expected test-por MinPrice=nil AllOutOfStock=false, got %+v err=%v", porDet, err)
+	}
+	if got := formatPartPrice(porDet.MinPricePKR, porDet.MaxPricePKR, porDet.AllOutOfStock, true); got != "Ask price" {
+		t.Fatalf("por label=%q", got)
+	}
+
+	// API must NOT expose AllOutOfStock / extra keys
+	apiRec := httptest.NewRecorder()
+	h.ServeHTTP(apiRec, httptest.NewRequest("GET", "/api/parts?q=TEST-OOS", nil))
+	if apiRec.Code != http.StatusOK {
+		t.Fatalf("api status=%d", apiRec.Code)
+	}
+	if strings.Contains(apiRec.Body.String(), "all_out_of_stock") || strings.Contains(apiRec.Body.String(), "AllOutOfStock") {
+		t.Fatalf("API JSON shape changed unexpectedly: %s", apiRec.Body.String())
+	}
+
+	// 5. No priceValidUntil in Product JSON-LD
+	detRec := httptest.NewRecorder()
+	h.ServeHTTP(detRec, httptest.NewRequest("GET", "/parts/lm8uu", nil))
+	if strings.Contains(detRec.Body.String(), "priceValidUntil") {
+		t.Fatalf("JSON-LD must not include priceValidUntil")
+	}
+
+	// 6. extractDimensions
+	if got := extractDimensions("8x15x24mm"); got != "8x15x24mm" {
+		t.Fatalf("extractDimensions(8x15x24mm)=%q", got)
+	}
+	if got := extractDimensions("DIP-8"); got != "" {
+		t.Fatalf("extractDimensions(DIP-8)=%q, want empty", got)
+	}
+	if got := extractDimensions("Unspecified"); got != "" {
+		t.Fatalf("extractDimensions(Unspecified)=%q, want empty", got)
+	}
+}
+
+func TestPartIconKeysPhotosAndDrawings(t *testing.T) {
+	srv, store := newTestServer(t)
+	h := srv.Routes()
+
+	// 1. Validate every part's icon_key is empty or in the 36 allowed keys, and print report
+	parts, total, err := store.SearchParts(SearchParams{Limit: 600})
+	if err != nil {
+		t.Fatalf("SearchParts: %v", err)
+	}
+	if total != len(parts) {
+		t.Fatalf("expected all parts, got %d of %d", len(parts), total)
+	}
+	counts := map[string]int{}
+	var unmatched []string
+	for _, p := range parts {
+		if p.IconKey != "" && !isValidIconKey(p.IconKey) {
+			t.Fatalf("part %s has invalid icon_key %q", p.Slug, p.IconKey)
+		}
+		if p.IconKey == "" {
+			unmatched = append(unmatched, p.Slug)
+		} else {
+			counts[p.IconKey]++
+		}
+	}
+	sort.Strings(unmatched)
+	t.Logf("Total parts: %d | Matched: %d | Unmatched: %d", len(parts), len(parts)-len(unmatched), len(unmatched))
+
+	// Key spot-checks
+	for slug, want := range map[string]string{
+		"lm8uu":                                 "linear-bearing",
+		"623zz":                                 "ball-bearing",
+		"3m-pos":                                "rod-end",
+		"m3-shcs-10mm":                          "cap-screw",
+		"m3-hex-nut":                            "hex-nut",
+		"ext-2020-2m":                           "extrusion",
+		"nema17":                                "nema17",
+		"hotend-e3d-v6":                         "hotend",
+		"pla-plus-1kg":                          "filament",
+		"lcd-2004-sd-module-dev-board":          "lcd",
+		"st-link-v2-tool-programmer":            "programmer",
+		"stm32f103c8t6-module-dev-board":        "bluepill",
+		"smps-12v-30a-module-dev-board":         "psu",
+		"lm2596-module-dev-board":               "buck",
+		"a4988-module-dev-board":                "stepper-carrier",
+		"tb6600-module-dev-board":               "stepper-industrial",
+		"l298-module-dev-board":                 "motor-driver",
+		"wire-14awg-silicone":                   "wire",
+		"conn-jst-xh":                           "connector",
+		"solder-irons-stations-tool-programmer": "soldering-iron",
+		"arduino-nano-uno-mega-module-dev-board": "",
+		"arduino-uno-r3-module-dev-board":        "uno",
+		"arduino-uno-r4-module-dev-board":        "uno",
+		"tnut-m3-2020":                           "",
+		"tnut-m5-2020":                           "",
+		"stk672-050-module-dev-board":            "",
+		"ramps-1-6-module-dev-board":            "",
+	} {
+		pd, err := store.GetPart(slug)
+		if err != nil {
+			t.Fatalf("GetPart(%s): %v", slug, err)
+		}
+		if pd.IconKey != want {
+			t.Fatalf("part %s icon_key=%q, want %q", slug, pd.IconKey, want)
+		}
+	}
+
+	// 2. Detail view labels generic icons "Illustration" and uses sprite positioning when no photo exists
+	detNoPhoto := httptest.NewRecorder()
+	h.ServeHTTP(detNoPhoto, httptest.NewRequest("GET", "/parts/lm8uu", nil))
+	if !strings.Contains(detNoPhoto.Body.String(), "Illustration") ||
+		!strings.Contains(detNoPhoto.Body.String(), `part-sprite`) ||
+		!strings.Contains(detNoPhoto.Body.String(), `background-position-x:20%;background-position-y:80%`) {
+		t.Fatalf("expected Illustration label and sprite positioning (20%% 80%%) for lm8uu on detail view without photo")
+	}
+
+	// Sprite assets served with long-term immutable Cache-Control
+	spRec := httptest.NewRecorder()
+	h.ServeHTTP(spRec, httptest.NewRequest("GET", "/static/sprites/part-sprite-1152.1fc772d5.webp", nil))
+	if spRec.Code != http.StatusOK || !strings.Contains(spRec.Header().Get("Cache-Control"), "immutable") {
+		t.Fatalf("expected 200 immutable sprite response, got status=%d cc=%q", spRec.Code, spRec.Header().Get("Cache-Control"))
+	}
+
+	// 3. API JSON fields unchanged
+	apiRec := httptest.NewRecorder()
+	h.ServeHTTP(apiRec, httptest.NewRequest("GET", "/api/parts/lm8uu", nil))
+	for _, forbidden := range []string{"icon_key", "photo_url", "drawing_url", "IconKey", "PhotoURL", "DrawingURL"} {
+		if strings.Contains(apiRec.Body.String(), forbidden) {
+			t.Fatalf("API response leaked %q: %s", forbidden, apiRec.Body.String())
+		}
+	}
+
+	// 4. Real photo replaces icon, drawing shows only on detail view
+	mediaDir := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(mediaDir, "photos"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Join(mediaDir, "drawings"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	fakePNG := []byte("\x89PNG\r\n\x1a\nfake")
+	fakeSVG := []byte(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"></svg>`)
+	if err := os.WriteFile(filepath.Join(mediaDir, "photos", "lm8uu.png"), fakePNG, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(mediaDir, "drawings", "lm8uu.svg"), fakeSVG, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PARTS_MEDIA_DIR", mediaDir)
+
+	// List partial: shows photo, does NOT show drawing
+	listRec := httptest.NewRecorder()
+	h.ServeHTTP(listRec, httptest.NewRequest("GET", "/partials/parts?q=LM8UU", nil))
+	listBody := listRec.Body.String()
+	if !strings.Contains(listBody, "/static/parts/photos/lm8uu.png") {
+		t.Fatalf("expected photo URL in list view")
+	}
+	if strings.Contains(listBody, "/static/parts/drawings/lm8uu.svg") {
+		t.Fatalf("drawing must NOT appear in list view")
+	}
+
+	// Detail view: shows photo (no Illustration label) AND engineering drawing
+	detRec := httptest.NewRecorder()
+	h.ServeHTTP(detRec, httptest.NewRequest("GET", "/parts/lm8uu", nil))
+	detBody := detRec.Body.String()
+	if !strings.Contains(detBody, "/static/parts/photos/lm8uu.png") {
+		t.Fatalf("expected photo URL on detail view")
+	}
+	if strings.Contains(detBody, `class="illustration-label"`) {
+		t.Fatalf("must not show Illustration label when real photo exists")
+	}
+	if !strings.Contains(detBody, "/static/parts/drawings/lm8uu.svg") || !strings.Contains(detBody, "Engineering drawing") {
+		t.Fatalf("expected engineering drawing on detail view")
+	}
+
+	// Media endpoint serves the real file and blocks path traversal
+	mediaOK := httptest.NewRecorder()
+	h.ServeHTTP(mediaOK, httptest.NewRequest("GET", "/static/parts/photos/lm8uu.png", nil))
+	if mediaOK.Code != http.StatusOK {
+		t.Fatalf("media serve status=%d", mediaOK.Code)
+	}
+	mediaBad := httptest.NewRecorder()
+	h.ServeHTTP(mediaBad, httptest.NewRequest("GET", "/static/parts/photos/..%2F..%2Fgo.mod", nil))
+	if mediaBad.Code != http.StatusNotFound {
+		t.Fatalf("expected 404 on traversal, got %d", mediaBad.Code)
+	}
+}
+
+func TestBrandAssetsAndManifest(t *testing.T) {
+	srv, _ := newTestServer(t)
+	h := srv.Routes()
+
+	for _, tc := range []struct {
+		path string
+		ct   string
+	}{
+		{"/static/favicon.svg", "image/svg+xml"},
+		{"/static/favicon.ico", "image/x-icon"},
+		{"/favicon.ico", "image/x-icon"},
+		{"/static/apple-touch-icon.png", "image/png"},
+		{"/static/icon-192.png", "image/png"},
+		{"/static/icon-512.png", "image/png"},
+		{"/static/logo-mark-inverted.svg", "image/svg+xml"},
+		{"/static/site.webmanifest", "application/manifest+json"},
+	} {
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, httptest.NewRequest("GET", tc.path, nil))
+		if rec.Code != http.StatusOK {
+			t.Fatalf("%s status=%d, want 200", tc.path, rec.Code)
+		}
+		if got := rec.Header().Get("Content-Type"); !strings.Contains(got, tc.ct) {
+			t.Fatalf("%s Content-Type=%q, want containing %q", tc.path, got, tc.ct)
+		}
+	}
+
+	mRec := httptest.NewRecorder()
+	h.ServeHTTP(mRec, httptest.NewRequest("GET", "/static/site.webmanifest", nil))
+	if !strings.Contains(mRec.Body.String(), `"/static/icon-192.png"`) || !strings.Contains(mRec.Body.String(), `"/static/icon-512.png"`) {
+		t.Fatalf("manifest icon paths not updated: %s", mRec.Body.String())
 	}
 }

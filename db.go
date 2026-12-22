@@ -5,6 +5,7 @@ import (
 	"embed"
 	"encoding/json"
 	"fmt"
+	"net/url"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -46,6 +47,12 @@ type Vendor struct {
 	PartCount    int    `json:"part_count"`
 }
 
+type MarketTab struct {
+	Slug  string `json:"slug"`
+	Label string `json:"label"`
+	Count int    `json:"count"`
+}
+
 type PartSummary struct {
 	Slug            string `json:"slug"`
 	PartNumber      string `json:"part_number"`
@@ -64,6 +71,10 @@ type PartSummary struct {
 	HasPhysical     bool   `json:"has_physical"`
 	HasOnline       bool   `json:"has_online"`
 	MarketBadge     string `json:"market_badge"`
+	AllOutOfStock   bool   `json:"-"`
+	IconKey         string `json:"-"`
+	PhotoURL        string `json:"-"`
+	DrawingURL      string `json:"-"`
 }
 
 type Offer struct {
@@ -126,6 +137,119 @@ var categoryOrder = []Category{
 	{Slug: "fabrication", Label: "Fabrication Services"},
 }
 
+var marketTabOrder = []MarketTab{
+	{Slug: "saddar", Label: "Saddar"},
+	{Slug: "regal", Label: "Regal"},
+	{Slug: "gul-plaza", Label: "Gul Plaza"},
+	{Slug: "shershah", Label: "Shershah"},
+	{Slug: "korangi", Label: "Korangi"},
+	{Slug: "other", Label: "Other"},
+}
+
+// Explicit mapping from exact vendors.market_area strings to one or more market tabs.
+// Shops spanning two markets (e.g. "Regal / Saddar") appear under both tabs.
+// Online sellers are filtered via the seller switch, not market tabs.
+var marketAreaToTabs = map[string][]string{
+	"Cooperative Market (Basement), Saddar":      {"saddar"},
+	"Cooperative Market, Saddar":                 {"saddar"},
+	"Hashoo / Cooperative Market, Saddar":        {"saddar"},
+	"Saddar":                                     {"saddar"},
+	"Saddar Electronics Market":                  {"saddar"},
+	"Sarmad Road (Near Passport Office), Saddar": {"saddar"},
+	"Saddar / Plaza":                             {"saddar"},
+	"Saddar / Market Quarter":                    {"saddar"},
+	"Regal / Saddar":                             {"regal", "saddar"},
+	"Regal Chowk, Saddar":                        {"regal", "saddar"},
+	"Gul Plaza / Saddar":                         {"gul-plaza", "saddar"},
+	"Shershah":                                   {"shershah"},
+	"Korangi Industrial Area (Sec. 24)":          {"korangi"},
+	"Katchi Gali 3, Market Quarter":              {"other"},
+	"Block-15, Gulistan-e-Johar":                 {"other"},
+	"Azam Basti, DHA Phase 1":                    {"other"},
+	"Denso Hall, North Napier Road":              {"other"},
+	"Jail Road":                                  {"other"},
+	"Karachi (Direct / Call)":                    {"other"},
+}
+
+func marketTabLabel(slug string) string {
+	for _, t := range marketTabOrder {
+		if t.Slug == slug {
+			return t.Label
+		}
+	}
+	return ""
+}
+
+func marketTabsForArea(area string, isPhysical bool) []string {
+	if !isPhysical {
+		return nil
+	}
+	if tabs, ok := marketAreaToTabs[area]; ok {
+		return tabs
+	}
+	return []string{"other"}
+}
+
+func marketTabSQLClause(tabSlug string) (string, []any) {
+	if tabSlug == "" {
+		return "", nil
+	}
+	valid := false
+	for _, t := range marketTabOrder {
+		if t.Slug == tabSlug {
+			valid = true
+			break
+		}
+	}
+	if !valid {
+		return "1 = 0", nil
+	}
+
+	var matched []string
+	var allMapped []string
+	for area, tabs := range marketAreaToTabs {
+		allMapped = append(allMapped, area)
+		for _, t := range tabs {
+			if t == tabSlug {
+				matched = append(matched, area)
+				break
+			}
+		}
+	}
+
+	if tabSlug == "other" {
+		mPH := placeholders(len(matched))
+		aPH := placeholders(len(allMapped))
+		args := make([]any, 0, len(matched)+len(allMapped))
+		for _, m := range matched {
+			args = append(args, m)
+		}
+		for _, a := range allMapped {
+			args = append(args, a)
+		}
+		if len(matched) == 0 {
+			return fmt.Sprintf("EXISTS (SELECT 1 FROM listings lm JOIN vendors vm ON vm.id = lm.vendor_id WHERE lm.part_slug = p.slug AND vm.is_physical = 1 AND vm.market_area NOT IN (%s))", aPH), args
+		}
+		return fmt.Sprintf("EXISTS (SELECT 1 FROM listings lm JOIN vendors vm ON vm.id = lm.vendor_id WHERE lm.part_slug = p.slug AND vm.is_physical = 1 AND (vm.market_area IN (%s) OR vm.market_area NOT IN (%s)))", mPH, aPH), args
+	}
+
+	if len(matched) == 0 {
+		return "1 = 0", nil
+	}
+	args := make([]any, 0, len(matched))
+	for _, m := range matched {
+		args = append(args, m)
+	}
+	return fmt.Sprintf("EXISTS (SELECT 1 FROM listings lm JOIN vendors vm ON vm.id = lm.vendor_id WHERE lm.part_slug = p.slug AND vm.is_physical = 1 AND vm.market_area IN (%s))", placeholders(len(matched))), args
+}
+
+func placeholders(n int) string {
+	if n <= 0 {
+		return ""
+	}
+	return strings.TrimSuffix(strings.Repeat("?,", n), ",")
+}
+
 var nonAlnumRe = regexp.MustCompile(`[^a-z0-9]+`)
 var nonDigitRe = regexp.MustCompile(`[^0-9]+`)
 
@@ -137,7 +261,14 @@ func slugify(s string) string {
 	return out
 }
 
-func whatsappHref(raw string) string {
+func normalizeSearch(s string) string {
+	s = strings.ToLower(strings.TrimSpace(s))
+	s = strings.ReplaceAll(s, " ", "")
+	s = strings.ReplaceAll(s, "-", "")
+	return s
+}
+
+func whatsappDigits(raw string) string {
 	digits := nonDigitRe.ReplaceAllString(raw, "")
 	if digits == "" {
 		return ""
@@ -145,7 +276,32 @@ func whatsappHref(raw string) string {
 	if strings.HasPrefix(digits, "0") && len(digits) == 11 {
 		digits = "92" + digits[1:]
 	}
+	// Valid Pakistani international format: 92 + 10 digits (12 digits total).
+	if len(digits) != 12 || !strings.HasPrefix(digits, "92") {
+		return ""
+	}
+	return digits
+}
+
+func whatsappHref(raw string) string {
+	digits := whatsappDigits(raw)
+	if digits == "" {
+		return ""
+	}
 	return "https://wa.me/" + digits
+}
+
+func whatsappPartHref(raw, partTitle, partNumber string) string {
+	digits := whatsappDigits(raw)
+	if digits == "" {
+		return ""
+	}
+	label := strings.TrimSpace(partTitle)
+	if partNumber != "" && !strings.Contains(strings.ToLower(label), strings.ToLower(partNumber)) {
+		label = strings.TrimSpace(label + " (" + partNumber + ")")
+	}
+	msg := fmt.Sprintf("Assalam-o-Alaikum, I'm asking from JiddatDex about %s. Is it available, and what is the current price?", label)
+	return "https://wa.me/" + digits + "?text=" + url.QueryEscape(msg)
 }
 
 type Store struct {
@@ -209,7 +365,8 @@ CREATE TABLE IF NOT EXISTS parts (
 	item_type TEXT NOT NULL DEFAULT '',
 	mounting_type TEXT NOT NULL DEFAULT '',
 	package TEXT NOT NULL DEFAULT '',
-	specs_summary TEXT NOT NULL DEFAULT ''
+	specs_summary TEXT NOT NULL DEFAULT '',
+	icon_key TEXT NOT NULL DEFAULT ''
 );
 
 CREATE TABLE IF NOT EXISTS listings (
@@ -269,6 +426,7 @@ CREATE INDEX IF NOT EXISTS idx_submissions_status ON submissions(status);
 		`ALTER TABLE submissions ADD COLUMN added_by TEXT NOT NULL DEFAULT ''`,
 		`ALTER TABLE vendors ADD COLUMN review_text TEXT NOT NULL DEFAULT ''`,
 		`ALTER TABLE vendors ADD COLUMN review_image TEXT NOT NULL DEFAULT ''`,
+		`ALTER TABLE parts ADD COLUMN icon_key TEXT NOT NULL DEFAULT ''`,
 	} {
 		_, _ = s.db.Exec(stmt)
 	}
@@ -371,12 +529,18 @@ func (s *Store) syncSeed() error {
 	}
 
 	pStmt, err := tx.Prepare(`INSERT OR IGNORE INTO parts
-		(slug, part_number, title, local_market_name, group_slug, group_label, category_slug, category_label, item_type, mounting_type, package, specs_summary)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+		(slug, part_number, title, local_market_name, group_slug, group_label, category_slug, category_label, item_type, mounting_type, package, specs_summary, icon_key)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
 	if err != nil {
 		return err
 	}
 	defer pStmt.Close()
+
+	pIconStmt, err := tx.Prepare(`UPDATE parts SET icon_key = ? WHERE slug = ?`)
+	if err != nil {
+		return err
+	}
+	defer pIconStmt.Close()
 
 	lStmt, err := tx.Prepare(`INSERT OR REPLACE INTO listings
 		(id, part_slug, vendor_id, price_pkr, price_type, condition, in_stock, product_url, notes, added_by, surveyed_date)
@@ -400,7 +564,11 @@ func (s *Store) syncSeed() error {
 		if gLabel == "" {
 			gLabel = groupLabelFor(gSlug)
 		}
-		if _, err := pStmt.Exec(slug, l.PartNumber, l.ProductTitle, l.LocalMarketName, gSlug, gLabel, l.Category, l.CategoryLabel, l.ItemType, l.MountingType, l.Package, l.SpecsSummary); err != nil {
+		iconKey := resolveIconKey(slug, l.Package, l.ProductTitle, l.Category)
+		if _, err := pStmt.Exec(slug, l.PartNumber, l.ProductTitle, l.LocalMarketName, gSlug, gLabel, l.Category, l.CategoryLabel, l.ItemType, l.MountingType, l.Package, l.SpecsSummary, iconKey); err != nil {
+			return err
+		}
+		if _, err := pIconStmt.Exec(iconKey, slug); err != nil {
 			return err
 		}
 		inStock := 0
@@ -452,11 +620,45 @@ func (s *Store) ListCategories() ([]Category, error) {
 	return out, nil
 }
 
+func (s *Store) ListMarketTabs() ([]MarketTab, error) {
+	rows, err := s.db.Query(`
+		SELECT DISTINCT l.part_slug, v.market_area
+		FROM listings l
+		JOIN vendors v ON v.id = l.vendor_id
+		WHERE v.is_physical = 1`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	seen := make(map[string]map[string]bool, len(marketTabOrder))
+	for _, t := range marketTabOrder {
+		seen[t.Slug] = make(map[string]bool)
+	}
+	for rows.Next() {
+		var partSlug, area string
+		if err := rows.Scan(&partSlug, &area); err != nil {
+			return nil, err
+		}
+		for _, tab := range marketTabsForArea(area, true) {
+			seen[tab][partSlug] = true
+		}
+	}
+	out := make([]MarketTab, len(marketTabOrder))
+	for i, t := range marketTabOrder {
+		t.Count = len(seen[t.Slug])
+		out[i] = t
+	}
+	return out, nil
+}
+
 type SearchParams struct {
 	Query      string
 	GroupSlug  string
 	MarketType string // "", "physical", "online"
+	Area       string // "", "saddar", "regal", "gul-plaza", "shershah", "korangi", "other"
 	Limit      int
+	Offset     int
 }
 
 func (s *Store) SearchParts(p SearchParams) ([]PartSummary, int, error) {
@@ -472,28 +674,36 @@ func (s *Store) SearchParts(p SearchParams) ([]PartSummary, int, error) {
 	} else if p.MarketType == "online" {
 		where = append(where, "EXISTS (SELECT 1 FROM listings l2 JOIN vendors v2 ON v2.id = l2.vendor_id WHERE l2.part_slug = p.slug AND v2.is_physical = 0)")
 	}
+	if p.Area != "" {
+		clause, areaArgs := marketTabSQLClause(p.Area)
+		where = append(where, clause)
+		args = append(args, areaArgs...)
+	}
 
-	q := strings.TrimSpace(p.Query)
-	if q != "" {
-		like := "%" + strings.ToLower(q) + "%"
-		where = append(where, `(
-			LOWER(p.part_number) LIKE ? OR
-			LOWER(p.title) LIKE ? OR
-			LOWER(p.local_market_name) LIKE ? OR
-			LOWER(p.category_label) LIKE ? OR
-			LOWER(p.group_label) LIKE ? OR
-			LOWER(p.specs_summary) LIKE ? OR
-			EXISTS (
+	normQ := normalizeSearch(p.Query)
+	if normQ != "" {
+		like := "%" + normQ + "%"
+		normExpr := func(col string) string {
+			return "REPLACE(REPLACE(LOWER(" + col + "), ' ', ''), '-', '') LIKE ?"
+		}
+		where = append(where, `(`+strings.Join([]string{
+			normExpr("p.part_number"),
+			normExpr("p.title"),
+			normExpr("p.local_market_name"),
+			normExpr("p.category_label"),
+			normExpr("p.group_label"),
+			normExpr("p.specs_summary"),
+			`EXISTS (
 				SELECT 1 FROM listings lx JOIN vendors vx ON vx.id = lx.vendor_id
-				WHERE lx.part_slug = p.slug AND (
-					LOWER(vx.name) LIKE ? OR
-					LOWER(vx.market_area) LIKE ? OR
-					LOWER(vx.address) LIKE ? OR
-					LOWER(vx.contact_name) LIKE ? OR
-					LOWER(vx.city) LIKE ?
-				)
-			)
-		)`)
+				WHERE lx.part_slug = p.slug AND (` + strings.Join([]string{
+				normExpr("vx.name"),
+				normExpr("vx.market_area"),
+				normExpr("vx.address"),
+				normExpr("vx.contact_name"),
+				normExpr("vx.city"),
+			}, " OR ") + `)
+			)`,
+		}, " OR ")+`)`)
 		for i := 0; i < 11; i++ {
 			args = append(args, like)
 		}
@@ -512,31 +722,37 @@ func (s *Store) SearchParts(p SearchParams) ([]PartSummary, int, error) {
 
 	limit := p.Limit
 	if limit <= 0 || limit > 600 {
-		limit = 120
+		limit = 100
+	}
+	offset := p.Offset
+	if offset < 0 {
+		offset = 0
 	}
 
-	// Prioritize physical Karachi parts + exact prefix matches when searching
+	// Prioritize physical Karachi parts + multi-seller parts.
+	// Prices strictly aggregate in-stock, priced offers.
 	querySQL := fmt.Sprintf(`
 SELECT
 	p.slug, p.part_number, p.title, p.local_market_name,
-	p.group_slug, p.group_label, p.category_label, p.item_type,
+	p.group_slug, p.group_label, p.category_slug, p.category_label, p.item_type,
 	p.mounting_type, p.package, p.specs_summary,
-	MIN(CASE WHEN l.in_stock = 1 THEN l.price_pkr END) AS min_price,
-	MAX(CASE WHEN l.in_stock = 1 THEN l.price_pkr END) AS max_price,
+	MIN(CASE WHEN l.in_stock = 1 AND l.price_pkr IS NOT NULL THEN l.price_pkr END) AS min_price,
+	MAX(CASE WHEN l.in_stock = 1 AND l.price_pkr IS NOT NULL THEN l.price_pkr END) AS max_price,
 	COUNT(DISTINCT l.vendor_id) AS offer_count,
 	MAX(v.is_physical) AS has_physical,
 	MAX(CASE WHEN v.is_physical = 0 THEN 1 ELSE 0 END) AS has_online,
-	COALESCE(MAX(CASE WHEN v.is_physical = 1 THEN v.market_area END), 'Online PK') AS primary_area
+	COALESCE(MAX(CASE WHEN v.is_physical = 1 THEN v.market_area END), 'Online PK') AS primary_area,
+	COALESCE(MAX(l.in_stock), 0) AS any_in_stock
 FROM parts p
 LEFT JOIN listings l ON l.part_slug = p.slug
 LEFT JOIN vendors v ON v.id = l.vendor_id
 %s
 GROUP BY p.slug
 ORDER BY has_physical DESC, offer_count DESC, p.part_number ASC
-LIMIT ?`, whereSQL)
+LIMIT ? OFFSET ?`, whereSQL)
 
-	argsWithLimit := append(append([]any{}, args...), limit)
-	rows, err := s.db.Query(querySQL, argsWithLimit...)
+	argsWithPage := append(append([]any{}, args...), limit, offset)
+	rows, err := s.db.Query(querySQL, argsWithPage...)
 	if err != nil {
 		return nil, 0, err
 	}
@@ -546,16 +762,18 @@ LIMIT ?`, whereSQL)
 	for rows.Next() {
 		var item PartSummary
 		var minP, maxP sql.NullInt64
-		var hasPhys, hasOnl sql.NullInt64
-		var primaryArea string
+		var hasPhys, hasOnl, anyInStock sql.NullInt64
+		var primaryArea, catSlug string
 		if err := rows.Scan(
 			&item.Slug, &item.PartNumber, &item.Title, &item.LocalMarketName,
-			&item.GroupSlug, &item.GroupLabel, &item.CategoryLabel, &item.ItemType,
+			&item.GroupSlug, &item.GroupLabel, &catSlug, &item.CategoryLabel, &item.ItemType,
 			&item.MountingType, &item.Package, &item.SpecsSummary,
-			&minP, &maxP, &item.OfferCount, &hasPhys, &hasOnl, &primaryArea,
+			&minP, &maxP, &item.OfferCount, &hasPhys, &hasOnl, &primaryArea, &anyInStock,
 		); err != nil {
 			return nil, 0, err
 		}
+		item.IconKey = resolveIconKey(item.Slug, item.Package, item.Title, catSlug)
+		resolvePartMedia(&item)
 		if minP.Valid {
 			v := int(minP.Int64)
 			item.MinPricePKR = &v
@@ -566,6 +784,7 @@ LIMIT ?`, whereSQL)
 		}
 		item.HasPhysical = hasPhys.Int64 == 1
 		item.HasOnline = hasOnl.Int64 == 1
+		item.AllOutOfStock = item.OfferCount > 0 && anyInStock.Int64 == 0
 		if item.HasPhysical && primaryArea != "" && primaryArea != "Online PK" {
 			item.MarketBadge = primaryArea
 		} else if item.HasPhysical {
@@ -580,16 +799,19 @@ LIMIT ?`, whereSQL)
 
 func (s *Store) GetPart(slug string) (*PartDetail, error) {
 	var d PartDetail
+	var catSlug string
 	err := s.db.QueryRow(`
 		SELECT slug, part_number, title, local_market_name, group_slug, group_label,
-		       category_label, item_type, mounting_type, package, specs_summary
+		       category_slug, category_label, item_type, mounting_type, package, specs_summary
 		FROM parts WHERE slug = ?`, slug).Scan(
 		&d.Slug, &d.PartNumber, &d.Title, &d.LocalMarketName, &d.GroupSlug, &d.GroupLabel,
-		&d.CategoryLabel, &d.ItemType, &d.MountingType, &d.Package, &d.SpecsSummary,
+		&catSlug, &d.CategoryLabel, &d.ItemType, &d.MountingType, &d.Package, &d.SpecsSummary,
 	)
 	if err != nil {
 		return nil, err
 	}
+	d.IconKey = resolveIconKey(d.Slug, d.Package, d.Title, catSlug)
+	resolvePartMedia(&d.PartSummary)
 
 	rows, err := s.db.Query(`
 		SELECT l.id, v.id, v.name, v.market_area, v.address, v.city, v.is_physical, v.verified, v.contact_name,
@@ -604,6 +826,7 @@ func (s *Store) GetPart(slug string) (*PartDetail, error) {
 	}
 	defer rows.Close()
 
+	anyInStock := false
 	for rows.Next() {
 		var o Offer
 		var isPhys, ver, inStock int
@@ -618,18 +841,23 @@ func (s *Store) GetPart(slug string) (*PartDetail, error) {
 		o.IsPhysical = isPhys == 1
 		o.Verified = ver == 1
 		o.InStock = inStock == 1
-		o.WhatsAppHref = whatsappHref(o.WhatsApp)
+		o.WhatsAppHref = whatsappPartHref(o.WhatsApp, d.Title, d.PartNumber)
 		o.MapsEmbedURL = mapsEmbedURL(o.VendorName, o.Address, o.MarketArea, o.City, o.IsPhysical)
+		if o.InStock {
+			anyInStock = true
+		}
 		if price.Valid {
 			v := int(price.Int64)
 			o.PricePKR = &v
-			if d.MinPricePKR == nil || v < *d.MinPricePKR {
-				cp := v
-				d.MinPricePKR = &cp
-			}
-			if d.MaxPricePKR == nil || v > *d.MaxPricePKR {
-				cp := v
-				d.MaxPricePKR = &cp
+			if o.InStock {
+				if d.MinPricePKR == nil || v < *d.MinPricePKR {
+					cp := v
+					d.MinPricePKR = &cp
+				}
+				if d.MaxPricePKR == nil || v > *d.MaxPricePKR {
+					cp := v
+					d.MaxPricePKR = &cp
+				}
 			}
 		}
 		if o.IsPhysical {
@@ -640,6 +868,7 @@ func (s *Store) GetPart(slug string) (*PartDetail, error) {
 		d.Offers = append(d.Offers, o)
 	}
 	d.OfferCount = len(d.Offers)
+	d.AllOutOfStock = d.OfferCount > 0 && !anyInStock
 	return &d, nil
 }
 
@@ -703,8 +932,11 @@ func (s *Store) GetVendor(id string) (*Vendor, []PartSummary, error) {
 
 	rows, err := s.db.Query(`
 		SELECT p.slug, p.part_number, p.title, p.local_market_name, p.group_slug, p.group_label,
-		       p.category_label, p.item_type, p.mounting_type, p.package, p.specs_summary,
-		       MIN(l.price_pkr), MAX(l.price_pkr), COUNT(l.id)
+		       p.category_slug, p.category_label, p.item_type, p.mounting_type, p.package, p.specs_summary,
+		       MIN(CASE WHEN l.in_stock = 1 AND l.price_pkr IS NOT NULL THEN l.price_pkr END),
+		       MAX(CASE WHEN l.in_stock = 1 AND l.price_pkr IS NOT NULL THEN l.price_pkr END),
+		       COUNT(l.id),
+		       COALESCE(MAX(l.in_stock), 0)
 		FROM listings l
 		JOIN parts p ON p.slug = l.part_slug
 		WHERE l.vendor_id = ?
@@ -719,13 +951,17 @@ func (s *Store) GetVendor(id string) (*Vendor, []PartSummary, error) {
 	for rows.Next() {
 		var item PartSummary
 		var minP, maxP sql.NullInt64
+		var anyInStock int
+		var catSlug string
 		if err := rows.Scan(
 			&item.Slug, &item.PartNumber, &item.Title, &item.LocalMarketName, &item.GroupSlug, &item.GroupLabel,
-			&item.CategoryLabel, &item.ItemType, &item.MountingType, &item.Package, &item.SpecsSummary,
-			&minP, &maxP, &item.OfferCount,
+			&catSlug, &item.CategoryLabel, &item.ItemType, &item.MountingType, &item.Package, &item.SpecsSummary,
+			&minP, &maxP, &item.OfferCount, &anyInStock,
 		); err != nil {
 			return nil, nil, err
 		}
+		item.IconKey = resolveIconKey(item.Slug, item.Package, item.Title, catSlug)
+		resolvePartMedia(&item)
 		if minP.Valid {
 			val := int(minP.Int64)
 			item.MinPricePKR = &val
@@ -734,6 +970,7 @@ func (s *Store) GetVendor(id string) (*Vendor, []PartSummary, error) {
 			val := int(maxP.Int64)
 			item.MaxPricePKR = &val
 		}
+		item.AllOutOfStock = item.OfferCount > 0 && anyInStock == 0
 		item.HasPhysical = v.IsPhysical
 		item.HasOnline = !v.IsPhysical
 		if v.IsPhysical {
