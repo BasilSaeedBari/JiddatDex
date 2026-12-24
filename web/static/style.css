@@ -248,6 +248,33 @@ a {
   background: var(--surface-alt);
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.header-visit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: var(--radius);
+  color: #DCECE6;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.header-visit-btn:hover {
+  background: var(--header-green-hover);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
 .header-submit-btn {
   display: inline-flex;
   align-items: center;
@@ -1682,7 +1709,7 @@ a {
   .brand {
     font-size: 28px;
   }
-  .header-submit-btn {
+  .header-actions {
     display: none;
   }
   .header-search input[type="search"] {
