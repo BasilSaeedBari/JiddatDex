@@ -1,8 +1,8 @@
 {
   "dataset": "JiddatDex Karachi & Pakistan Parts Sellers",
   "version": "1.1",
-  "surveyed_date": "2026-12-22",
-  "store_count": 39,
+  "surveyed_date": "2026-12-24",
+  "store_count": 40,
   "stores": [
     {
       "store_id": "asian_tools_center",
@@ -87,6 +87,27 @@
       "added_by": "Basil Saeed Bari - Jiddat3d",
       "review_text": "",
       "review_image": ""
+    },
+    {
+      "store_id": "general_electronics_ssuet",
+      "store_name": "General Electronics (GE)",
+      "website_url": "https://www.fb.com/generalelectronics",
+      "city": "Karachi",
+      "market_area": "Gulshan-e-Iqbal (Adjacent SSUET)",
+      "address": "Shop #18, Plot #B-16, Block-5, Sardar Ali Sabir Road, Adjacent Sir Syed University of Eng. & Tech., Gulshan-e-Iqbal, Karachi",
+      "store_type": "Physical / Walk-in",
+      "whatsapp": "+923003549837",
+      "contact_name": "Cell: 0300-3549837 | Tel: 021-34832239 | Email: generalelectronics2002@gmail.com",
+      "maps_url": "https://www.google.com/maps/search/General+Electronics+Sir+Syed+University+Gulshan-e-Iqbal+Karachi",
+      "specialty": "Arduino boards, sensor modules, robotics parts, industrial electronics, 3D printer hardware (heated beds, linear bearing blocks, leadscrews, couplers), and PCB/soldering consumables (UV solder mask).",
+      "student_notes": "Right next to SSUET in Gulshan-e-Iqbal Block-5—super convenient for Gulshan/University Road students who want to skip a trip to Saddar. Email: generalelectronics2002@gmail.com | Tel: 021-34832239 (Verified purchase 2026-12-24 19:05 PKT, Slip #45).",
+      "verified": true,
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": "",
+      "total_listings": 5,
+      "in_stock_listings": 5,
+      "direct_product_url_count": 0
     },
     {
       "store_id": "mospec_international",

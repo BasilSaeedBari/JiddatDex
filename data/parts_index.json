@@ -1,8 +1,8 @@
 {
   "dataset": "JiddatDex Parts Index",
   "version": "1.1",
-  "surveyed_date": "2026-12-22",
-  "part_count": 548,
+  "surveyed_date": "2026-12-24",
+  "part_count": 550,
   "parts": [
     {
       "slug": "2dm542-module-dev-board",
@@ -4173,7 +4173,7 @@
       "slug": "coupler-5x8",
       "part_number": "COUPLER-5X8",
       "product_title": "Flexible Shaft Coupler 5mm to 8mm (D19 L25)",
-      "local_market_name": "Flexible Coupler / Z-Motor Coupler",
+      "local_market_name": "Flexible Coupler / Z-Motor Coupler / Flexible Coupling / Z-Motor Coupler",
       "category": "motion_belt_pulley",
       "category_label": "Motors & Motion",
       "group_slug": "motors",
@@ -4182,10 +4182,21 @@
       "mounting_type": "Mechanical",
       "package": "5mm to 8mm bore",
       "specs_summary": "Aluminum flexible coupling for NEMA 17 to T8 leadscrew",
-      "min_price_pkr": 250,
+      "min_price_pkr": 220,
       "max_price_pkr": 250,
-      "offer_count": 1,
+      "offer_count": 2,
       "offers": [
+        {
+          "id": "JDEX-0875",
+          "store_id": "general_electronics_ssuet",
+          "store_name": "General Electronics (GE)",
+          "price_pkr": 220,
+          "price_type": "Fixed",
+          "condition": "New",
+          "product_url": "",
+          "store_url": "https://www.fb.com/generalelectronics",
+          "notes": "Purchased at General Electronics (Adjacent SSUET), Slip #45 on 2026-12-24 19:05 PKT"
+        },
         {
           "id": "JDEX-0810",
           "store_id": "diy_automation_pk",
@@ -6240,8 +6251,8 @@
       "package": "214x214mm PCB",
       "specs_summary": "Dual-voltage 12V/24V heated bed; pair with external MOSFET",
       "min_price_pkr": 1800,
-      "max_price_pkr": 1950,
-      "offer_count": 2,
+      "max_price_pkr": 3000,
+      "offer_count": 3,
       "offers": [
         {
           "id": "JDEX-0844",
@@ -6264,6 +6275,17 @@
           "product_url": "https://multanelectronics.com/shop/3d-printer-pcb-heated-bed-mk2b-12v-and-24v-in-pakistan/",
           "store_url": "https://multanelectronics.com",
           "notes": "Ships nationwide"
+        },
+        {
+          "id": "JDEX-0872",
+          "store_id": "general_electronics_ssuet",
+          "store_name": "General Electronics (GE)",
+          "price_pkr": 3000,
+          "price_type": "Fixed",
+          "condition": "New",
+          "product_url": "",
+          "store_url": "https://www.fb.com/generalelectronics",
+          "notes": "Purchased at General Electronics (Adjacent SSUET), Slip #45 on 2026-12-24 19:05 PKT"
         }
       ]
     },
@@ -14554,6 +14576,36 @@
       ]
     },
     {
+      "slug": "rl-uvh902g-solder-mask",
+      "part_number": "RL-UVH902G-SOLDER-MASK",
+      "product_title": "RELIFE RL-UVH902G UV Curable Solder Resist Mask (Green)",
+      "local_market_name": "UV Flux / UV Solder Mask (Green)",
+      "category": "workshop_tool",
+      "category_label": "PCB, Soldering & Tools",
+      "group_slug": "pcb_tools",
+      "group_label": "PCB, Soldering & Tools",
+      "item_type": "Consumable",
+      "mounting_type": "Chemical",
+      "package": "Syringe (Green, 3s Fast Dry)",
+      "specs_summary": "3-second fast-dry UV curable green solder resist oil / PCB repair mask",
+      "min_price_pkr": 430,
+      "max_price_pkr": 430,
+      "offer_count": 1,
+      "offers": [
+        {
+          "id": "JDEX-0876",
+          "store_id": "general_electronics_ssuet",
+          "store_name": "General Electronics (GE)",
+          "price_pkr": 430,
+          "price_type": "Fixed",
+          "condition": "New",
+          "product_url": "",
+          "store_url": "https://www.fb.com/generalelectronics",
+          "notes": "Purchased at General Electronics (Adjacent SSUET), Slip #45 on 2026-12-24 19:05 PKT"
+        }
+      ]
+    },
+    {
       "slug": "rod-12mm-ss",
       "part_number": "ROD-12MM-SS",
       "product_title": "12mm Stainless Steel Smooth Round Rod (3000mm)",
@@ -14848,6 +14900,36 @@
           "product_url": "https://instock.pk/raspberry-pi-pico-w-microcontroller-board-with-integrated-wifi-rp2040-sc0918.html",
           "store_url": "https://instock.pk",
           "notes": ""
+        }
+      ]
+    },
+    {
+      "slug": "sc8uu-bearing-block",
+      "part_number": "SC8UU-BEARING-BLOCK",
+      "product_title": "SC8UU Aluminum Linear Bearing Pillow Block",
+      "local_market_name": "Bearing Block / Linear Slide Block",
+      "category": "bearing_linear",
+      "category_label": "Bearings & Hardware",
+      "group_slug": "bearings_hardware",
+      "group_label": "Bearings & Hardware",
+      "item_type": "Mechanical",
+      "mounting_type": "Mechanical",
+      "package": "8mm Linear Block",
+      "specs_summary": "Aluminum linear motion bearing housing block for 8mm smooth rods",
+      "min_price_pkr": 400,
+      "max_price_pkr": 400,
+      "offer_count": 1,
+      "offers": [
+        {
+          "id": "JDEX-0873",
+          "store_id": "general_electronics_ssuet",
+          "store_name": "General Electronics (GE)",
+          "price_pkr": 400,
+          "price_type": "Fixed",
+          "condition": "New",
+          "product_url": "",
+          "store_url": "https://www.fb.com/generalelectronics",
+          "notes": "Purchased at General Electronics (Adjacent SSUET), Slip #45 on 2026-12-24 19:05 PKT"
         }
       ]
     },
@@ -17735,7 +17817,7 @@
       "slug": "t8-leadscrew-300",
       "part_number": "T8-LEADSCREW-300",
       "product_title": "T8 Lead Screw 300mm with Square Brass Nut",
-      "local_market_name": "T8 Lead Screw / Z-axis Screw (8mm)",
+      "local_market_name": "T8 Lead Screw / Z-axis Screw (8mm) / Thread Rod / T8 Lead Screw",
       "category": "motion_belt_pulley",
       "category_label": "Motors & Motion",
       "group_slug": "motors",
@@ -17745,8 +17827,8 @@
       "package": "8mm dia, 300mm",
       "specs_summary": "T8-8 300mm Z-axis leadscrew + nut",
       "min_price_pkr": 580,
-      "max_price_pkr": 580,
-      "offer_count": 1,
+      "max_price_pkr": 700,
+      "offer_count": 2,
       "offers": [
         {
           "id": "JDEX-0811",
@@ -17758,6 +17840,17 @@
           "product_url": "",
           "store_url": "https://diyautomation.pk",
           "notes": "Includes square nut"
+        },
+        {
+          "id": "JDEX-0874",
+          "store_id": "general_electronics_ssuet",
+          "store_name": "General Electronics (GE)",
+          "price_pkr": 700,
+          "price_type": "Fixed",
+          "condition": "New",
+          "product_url": "",
+          "store_url": "https://www.fb.com/generalelectronics",
+          "notes": "Purchased at General Electronics (Adjacent SSUET), Slip #45 on 2026-12-24 19:05 PKT"
         }
       ]
     },

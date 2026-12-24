@@ -125,7 +125,7 @@ conn-250-4pin-f,CONN-250-4PIN-F,2.50mm 4-Pin Female Connector Housing + Crimp Pi
 conn-250-6pin-f,CONN-250-6PIN-F,2.50mm 6-Pin Female Connector Housing + Crimp Pins,2.50mm 6-Pin Female Connector / Relimate 6-Pin (with Pins),wiring_power,Wiring & Power,wiring_connector,Mechanical,Through-Hole,2.50mm 6-Pin Female,50,50,1
 conn-dupont-254,CONN-DUPONT-254,Dupont 2.54mm Jumper Housing & Crimp Pin Kit,"Jumper Headers (Black, 2.54mm) / Relimate Black",wiring_power,Wiring & Power,wiring_connector,Mechanical,Through-Hole,2.54mm Pitch,,,1
 conn-jst-xh,CONN-JST-XH,JST-XH / Relimate 2.54mm Connector Kit (2/3/4-Pin),"Relimate Connector (White, 2.54mm)",wiring_power,Wiring & Power,wiring_connector,Mechanical,Through-Hole,2.54mm Pitch,,,1
-coupler-5x8,COUPLER-5X8,Flexible Shaft Coupler 5mm to 8mm (D19 L25),Flexible Coupler / Z-Motor Coupler,motors,Motors & Motion,motion_belt_pulley,Mechanical,Mechanical,5mm to 8mm bore,250,250,1
+coupler-5x8,COUPLER-5X8,Flexible Shaft Coupler 5mm to 8mm (D19 L25),Flexible Coupler / Z-Motor Coupler / Flexible Coupling / Z-Motor Coupler,motors,Motors & Motion,motion_belt_pulley,Mechanical,Mechanical,5mm to 8mm bore,220,250,2
 cs47l93-ic-discrete,CS47L93,CS47L93 Cirrus Logic Audio DSP/Codec IC,,electronics,Electronics & ICs,audio_rf_mobile_ic,IC / Discrete,SMD,BGA,300,300,1
 cy7c1041g30-ic-discrete,CY7C1041G30,CY7C1041G30 4-Mbit CMOS SRAM,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,TSOP,1555,1555,1
 cy7c68013a-ic-discrete,CY7C68013A,Cypress CY7C68013A Low Power USB Interface,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,SSOP-56,2540,2540,1
@@ -180,7 +180,7 @@ gt2-belt-6mm,GT2-BELT-6MM,GT2 / 2MGT Steel-Core Timing Belt (6mm),Timing Belt (6
 gt2-pulley-20t,GT2-PULLEY-20T,"GT2 20T Aluminum Timing Pulley (5mm Bore, 6mm Belt)",Belt Pulley (5mm bore) / GT2 Pulley,motors,Motors & Motion,motion_belt_pulley,Mechanical,Mechanical,"20T, 5mm bore",210,210,1
 hcpl-3120-ic-discrete,HCPL-3120,A3120 / HCPL3120 / HCPL-3120 Gate Driver Optocoupler,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,Through-Hole,DIP-8,150,550,2
 hcpl-7840-ic-discrete,HCPL-7840,Hcpl 7840 Hcpl-7840 Isolated Amplifier For Current Sensing,,electronics,Electronics & ICs,current_sense,IC / Discrete,Through-Hole,DIP-8/SO-8,333,333,2
-heated-bed-mk2b-module-dev-board,HEATED-BED-MK2B,"MK2B 3D Printer PCB Heated Bed (214x214mm, 12V/24V)",Heated Bed / Garam Bed (12V),printing_toolhead,3D Printing & Toolhead,filament_bed,Module / Dev Board,Module / Board,214x214mm PCB,1800,1950,2
+heated-bed-mk2b-module-dev-board,HEATED-BED-MK2B,"MK2B 3D Printer PCB Heated Bed (214x214mm, 12V/24V)",Heated Bed / Garam Bed (12V),printing_toolhead,3D Printing & Toolhead,filament_bed,Module / Dev Board,Module / Board,214x214mm PCB,1800,3000,3
 heatshrink-2mm,HEATSHRINK-2MM,Heat Shrink Tubing 2mm (per Meter),Heat Shrink 2mm / Garm Hone wali Nali (2mm),wiring_power,Wiring & Power,wiring_connector,Consumable,Mechanical,2mm Dia (1m),30,30,1
 heatshrink-3mm,HEATSHRINK-3MM,Heat Shrink Tubing 3mm (per Meter),Heat Shrink 3mm / Garm Hone wali Nali (3mm),wiring_power,Wiring & Power,wiring_connector,Consumable,Mechanical,3mm Dia (1m),40,40,1
 hlw8012-ic-discrete,HLW8012,HLW8012 High-Precision Energy Metering IC,,electronics,Electronics & ICs,current_sense,IC / Discrete,SMD,SOIC,98,98,1
@@ -400,6 +400,7 @@ pw080n10mfs-ic-discrete,PW080N10MFS,PW080N10MFS 100V N-channel power MOSFET,,ele
 ramps-1-6-module-dev-board,RAMPS-1.6,RAMPS 1.6 3D Printer Controller Shield,RAMPS Board / 3D Printer Shield,electronics,Electronics & ICs,electronics_3d_printer,Module / Dev Board,Module / Board,Arduino Mega Shield,1200,1200,1
 raspberry-pi-pico-w-module-dev-board,Raspberry-Pi-Pico-W,Raspberry Pi Pico W,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Dev Board,2646,3500,3
 rg45-wire-stripper-tool-programmer,RG45-WIRE-STRIPPER,RG-45 Clipper & Wire Stripper (Yellow),Wire Stripper / Clipper,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Tool / Programmer,Mechanical,Hand Tool,70,70,1
+rl-uvh902g-solder-mask,RL-UVH902G-SOLDER-MASK,RELIFE RL-UVH902G UV Curable Solder Resist Mask (Green),UV Flux / UV Solder Mask (Green),pcb_tools,"PCB, Soldering & Tools",workshop_tool,Consumable,Chemical,"Syringe (Green, 3s Fast Dry)",430,430,1
 rod-12mm-ss,ROD-12MM-SS,12mm Stainless Steel Smooth Round Rod (3000mm),12mm SS Smooth Rod / Shaft,bearings_hardware,Bearings & Hardware,bearing_linear,Mechanical,Mechanical,12mm Dia,4000,4000,1
 rod-8mm-ss,ROD-8MM-SS,8mm Stainless Steel Smooth Round Rod (3000mm),8mm SS Smooth Rod / Shaft,bearings_hardware,Bearings & Hardware,bearing_linear,Mechanical,Mechanical,8mm Dia,3000,3000,1
 rp2040-module-dev-board,RP2040,Raspberry Pi Pico RP2040,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,1210,3500,6
@@ -407,6 +408,7 @@ rp2350-module-dev-board,RP2350,Raspberry Pi Pico 2 RP2350 Development Board,,ele
 rt8059gj5-ic-discrete,RT8059GJ5,RT8059GJ5 1.5MHz Step-Down Buck IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOT-23-5,30,30,1
 rt9193-ic-discrete,RT9193,RT9193-33 3.3V LDO Regulator IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOT-23-5,55,55,1
 sc0918-module-dev-board,SC0918,Raspberry Pi Pico W (SC0918),,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,2650,2650,1
+sc8uu-bearing-block,SC8UU-BEARING-BLOCK,SC8UU Aluminum Linear Bearing Pillow Block,Bearing Block / Linear Slide Block,bearings_hardware,Bearings & Hardware,bearing_linear,Mechanical,Mechanical,8mm Linear Block,400,400,1
 sg3525-ic-discrete,SG3525,UC3845B (DIP Rs. 49 / SOP-8 Rs. 59) & SG3525 (SMD Rs. 88 / DIP Rs. 98),,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Mixed (DIP/SMD),DIP / SOP-8,49,60,3
 sgm41510-ic-discrete,SGM41510,SGM41510 Charging IC 5A I2C Fast Charger,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,QFN (TQFN-24),300,300,1
 sgm41513-ic-discrete,SGM41513,SGM41513 (Rs 550) / SGM41512 (Rs 250) / SGM41511 (Rs 300),,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,QFN,250,250,1
@@ -492,7 +494,7 @@ svc-cnc-machining-service,SVC-CNC-MACHINING,CNC Machining & Fabrication Service,
 svc-laser-engraving-cnc-service,SVC-LASER-ENGRAVING-CNC,Laser Engraving & Laser Cutting Service,Laser Engraving / Laser Cutting (Korangi),fabrication,Fabrication Services,fabrication_service,Service,Service,Custom Job,,,1
 svg104r5nt-ic-discrete,SVG104R5NT,SVG104R5NT 100V 120A N-Channel Low Voltage Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220-3L,108,108,1
 sy8008c-ic-discrete,SY8008C,SY8008C 1.5MHz 1.2A Sync Step-Down Buck IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOT-23-5,55,55,1
-t8-leadscrew-300,T8-LEADSCREW-300,T8 Lead Screw 300mm with Square Brass Nut,T8 Lead Screw / Z-axis Screw (8mm),motors,Motors & Motion,motion_belt_pulley,Mechanical,Mechanical,"8mm dia, 300mm",580,580,1
+t8-leadscrew-300,T8-LEADSCREW-300,T8 Lead Screw 300mm with Square Brass Nut,T8 Lead Screw / Z-axis Screw (8mm) / Thread Rod / T8 Lead Screw,motors,Motors & Motion,motion_belt_pulley,Mechanical,Mechanical,"8mm dia, 300mm",580,700,2
 tb6560-module-dev-board,TB6560,TB6560 3A CNC Stepper Motor Driver Board,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,1400,1666,2
 tb6560ahq-ic-discrete,TB6560AHQ,TB6560AHQ (Toshiba Sinusoidal Microstep Stepper IC),,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,HZIP25 Through-Hole,588,588,1
 tb6600-module-dev-board,TB6600,TB6600 Stepper Motor Driver,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,1450,2470,3

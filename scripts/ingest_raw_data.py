@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 RAW_DIR = ROOT / "Raw_Data_Dumb"
-TODAY = "2026-12-22"
+TODAY = "2026-12-24"
 
 # Map fine-grained electronics categories + new mechanical/3D-printing categories
 # into JiddatDex's 8 top-level UI categories.
@@ -419,6 +419,22 @@ NEW_STORES = [
         "verified": True,
         "added_by": "Basil Saeed Bari - Jiddat3d",
     },
+    {
+        "store_id": "general_electronics_ssuet",
+        "store_name": "General Electronics (GE)",
+        "website_url": "https://www.fb.com/generalelectronics",
+        "city": "Karachi",
+        "market_area": "Gulshan-e-Iqbal (Adjacent SSUET)",
+        "address": "Shop #18, Plot #B-16, Block-5, Sardar Ali Sabir Road, Adjacent Sir Syed University of Eng. & Tech., Gulshan-e-Iqbal, Karachi",
+        "store_type": "Physical / Walk-in",
+        "whatsapp": "+923003549837",
+        "contact_name": "Cell: 0300-3549837 | Tel: 021-34832239 | Email: generalelectronics2002@gmail.com",
+        "maps_url": "https://www.google.com/maps/search/General+Electronics+Sir+Syed+University+Gulshan-e-Iqbal+Karachi",
+        "specialty": "Arduino boards, sensor modules, robotics parts, industrial electronics, 3D printer hardware (heated beds, linear bearing blocks, leadscrews, couplers), and PCB/soldering consumables (UV solder mask).",
+        "student_notes": "Right next to SSUET in Gulshan-e-Iqbal Block-5—super convenient for Gulshan/University Road students who want to skip a trip to Saddar. Email: generalelectronics2002@gmail.com | Tel: 021-34832239 (Verified purchase 2026-12-24 19:05 PKT, Slip #45).",
+        "verified": True,
+        "added_by": "Basil Saeed Bari - Jiddat3d",
+    },
 ]
 
 # Normalized listings extracted from all sheets of MIN_Delta-Initial Costing.xlsx
@@ -510,6 +526,11 @@ RAW_LISTINGS = [
     ("CONN-250-2PIN-M", "2.50mm 2-Pin Male Connector Header", "2.50mm 2-Pin Male Connector / Relimate 2-Pin Male", "wiring_connector", "Wiring & Power", "Mechanical", "Through-Hole", "2.50mm 2-Pin Male", "2-pin male connector (MH/MG-250)", 10, "Fixed", "mospec_international", "", "Rs 10/pc (2 pcs = Rs 20, Bill #2701 on 2026-12-18)"),
     ("HEATSHRINK-2MM", "Heat Shrink Tubing 2mm (per Meter)", "Heat Shrink 2mm / Garm Hone wali Nali (2mm)", "wiring_connector", "Wiring & Power", "Consumable", "Mechanical", "2mm Dia (1m)", "2mm diameter heat-shrinkable insulation sleeve sold per meter", 30, "Fixed", "mospec_international", "", "Rs 30/meter (Bill #2701 on 2026-12-18)"),
     ("HEATSHRINK-3MM", "Heat Shrink Tubing 3mm (per Meter)", "Heat Shrink 3mm / Garm Hone wali Nali (3mm)", "wiring_connector", "Wiring & Power", "Consumable", "Mechanical", "3mm Dia (1m)", "3mm diameter heat-shrinkable insulation sleeve sold per meter", 40, "Fixed", "mospec_international", "", "Rs 40/meter (Bill #2701 on 2026-12-18)"),
+    ("HEATED-BED-MK2B", "3D Printer Heated Bed with Wiring Harness", "Heated Bed / Garam Bed (12V)", "filament_bed", "3D Printing & Toolhead", "Module / Dev Board", "Module / Board", "Heated Bed + Cable", "3D printer heated bed with pre-wired connector harness", 3000, "Fixed", "general_electronics_ssuet", "", "Purchased at General Electronics (Adjacent SSUET), Slip #45 on 2026-12-24 19:05 PKT"),
+    ("SC8UU-BEARING-BLOCK", "SC8UU Aluminum Linear Bearing Pillow Block", "Bearing Block / Linear Slide Block", "bearing_linear", "Bearings & Hardware", "Mechanical", "Mechanical", "8mm Linear Block", "Aluminum linear motion bearing housing block for 8mm smooth rods", 400, "Fixed", "general_electronics_ssuet", "", "Purchased at General Electronics (Adjacent SSUET), Slip #45 on 2026-12-24 19:05 PKT"),
+    ("T8-LEADSCREW-300", "T8 Threaded Lead Screw Rod", "Thread Rod / T8 Lead Screw", "motion_belt_pulley", "Motors & Motion", "Mechanical", "Mechanical", "8mm Lead Screw", "Threaded Z-axis leadscrew rod for 3D printers and CNC", 700, "Fixed", "general_electronics_ssuet", "", "Purchased at General Electronics (Adjacent SSUET), Slip #45 on 2026-12-24 19:05 PKT"),
+    ("COUPLER-5X8", "Flexible Aluminum Shaft Coupling (5mm to 8mm)", "Flexible Coupling / Z-Motor Coupler", "motion_belt_pulley", "Motors & Motion", "Mechanical", "Mechanical", "5mm to 8mm bore", "Helical aluminum flexible shaft coupler for NEMA 17 to T8 leadscrew", 220, "Fixed", "general_electronics_ssuet", "", "Purchased at General Electronics (Adjacent SSUET), Slip #45 on 2026-12-24 19:05 PKT"),
+    ("RL-UVH902G-SOLDER-MASK", "RELIFE RL-UVH902G UV Curable Solder Resist Mask (Green)", "UV Flux / UV Solder Mask (Green)", "workshop_tool", "PCB, Soldering & Tools", "Consumable", "Chemical", "Syringe (Green, 3s Fast Dry)", "3-second fast-dry UV curable green solder resist oil / PCB repair mask", 430, "Fixed", "general_electronics_ssuet", "", "Purchased at General Electronics (Adjacent SSUET), Slip #45 on 2026-12-24 19:05 PKT"),
 ]
 
 # Enrich existing electronics part numbers with Karachi local market ask-for names
