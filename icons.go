@@ -136,7 +136,7 @@ func resolveIconKey(slug, pkg, title, category string) string {
 		}
 		return ""
 	case "workshop_tool":
-		if strings.Contains(t, "soldering iron") {
+		if strings.Contains(t, "soldering iron") || strings.Contains(t, "soldering station") {
 			return "soldering-iron"
 		}
 		return ""

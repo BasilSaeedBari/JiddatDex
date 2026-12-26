@@ -158,6 +158,7 @@ var marketAreaToTabs = map[string][]string{
 	"Sarmad Road (Near Passport Office), Saddar": {"saddar"},
 	"Saddar / Plaza":                             {"saddar"},
 	"Saddar / Market Quarter":                    {"saddar"},
+	"Star City Mall, Saddar":                     {"saddar"},
 	"Regal / Saddar":                             {"regal", "saddar"},
 	"Regal Chowk, Saddar":                        {"regal", "saddar"},
 	"Gul Plaza / Saddar":                         {"gul-plaza", "saddar"},

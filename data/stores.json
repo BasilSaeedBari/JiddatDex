@@ -1,8 +1,8 @@
 {
   "dataset": "JiddatDex Karachi & Pakistan Parts Sellers",
   "version": "1.1",
-  "surveyed_date": "2026-12-24",
-  "store_count": 40,
+  "surveyed_date": "2026-12-26",
+  "store_count": 41,
   "stores": [
     {
       "store_id": "asian_tools_center",
@@ -234,6 +234,27 @@
       "direct_product_url_count": 2,
       "review_text": "",
       "review_image": ""
+    },
+    {
+      "store_id": "saz_mobile_parts_tools",
+      "store_name": "SAZ Mobile Parts & Tools",
+      "website_url": "",
+      "city": "Karachi",
+      "market_area": "Star City Mall, Saddar",
+      "address": "LB-87, Star City Mall, Saddar, Karachi",
+      "store_type": "Physical / Walk-in",
+      "whatsapp": "+923333429823",
+      "contact_name": "0333-3429823 / 0345-3681162 / 0339-2005339",
+      "maps_url": "https://www.google.com/maps/search/Star+City+Mall+Saddar+Karachi",
+      "specialty": "Soldering stations (Mastergo T12 Pro), fine solder wire (0.4mm), mobile repair parts, and electronics workshop tools.",
+      "student_notes": "Star City Mall, Saddar (LB-87). Phones: 0333-3429823 / 0345-3681162 / 0339-2005339. Claim policy: accepted within 2 months after sale. Verified purchase Invoice #015640 (2026-12-26 06:18 PM).",
+      "verified": true,
+      "added_by": "Basil Saeed Bari - Jiddat3d",
+      "review_text": "",
+      "review_image": "",
+      "total_listings": 2,
+      "in_stock_listings": 2,
+      "direct_product_url_count": 0
     },
     {
       "store_id": "zakai_enterprises",

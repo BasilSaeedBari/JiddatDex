@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 RAW_DIR = ROOT / "Raw_Data_Dumb"
-TODAY = "2026-12-24"
+TODAY = "2026-12-26"
 
 # Map fine-grained electronics categories + new mechanical/3D-printing categories
 # into JiddatDex's 8 top-level UI categories.
@@ -435,6 +435,22 @@ NEW_STORES = [
         "verified": True,
         "added_by": "Basil Saeed Bari - Jiddat3d",
     },
+    {
+        "store_id": "saz_mobile_parts_tools",
+        "store_name": "SAZ Mobile Parts & Tools",
+        "website_url": "",
+        "city": "Karachi",
+        "market_area": "Star City Mall, Saddar",
+        "address": "LB-87, Star City Mall, Saddar, Karachi",
+        "store_type": "Physical / Walk-in",
+        "whatsapp": "+923333429823",
+        "contact_name": "0333-3429823 / 0345-3681162 / 0339-2005339",
+        "maps_url": "https://www.google.com/maps/search/Star+City+Mall+Saddar+Karachi",
+        "specialty": "Soldering stations (Mastergo T12 Pro), fine solder wire (0.4mm), mobile repair parts, and electronics workshop tools.",
+        "student_notes": "Star City Mall, Saddar (LB-87). Phones: 0333-3429823 / 0345-3681162 / 0339-2005339. Claim policy: accepted within 2 months after sale. Verified purchase Invoice #015640 (2026-12-26 06:18 PM).",
+        "verified": True,
+        "added_by": "Basil Saeed Bari - Jiddat3d",
+    },
 ]
 
 # Normalized listings extracted from all sheets of MIN_Delta-Initial Costing.xlsx
@@ -531,6 +547,8 @@ RAW_LISTINGS = [
     ("T8-LEADSCREW-300", "T8 Threaded Lead Screw Rod", "Thread Rod / T8 Lead Screw", "motion_belt_pulley", "Motors & Motion", "Mechanical", "Mechanical", "8mm Lead Screw", "Threaded Z-axis leadscrew rod for 3D printers and CNC", 700, "Fixed", "general_electronics_ssuet", "", "Purchased at General Electronics (Adjacent SSUET), Slip #45 on 2026-12-24 19:05 PKT"),
     ("COUPLER-5X8", "Flexible Aluminum Shaft Coupling (5mm to 8mm)", "Flexible Coupling / Z-Motor Coupler", "motion_belt_pulley", "Motors & Motion", "Mechanical", "Mechanical", "5mm to 8mm bore", "Helical aluminum flexible shaft coupler for NEMA 17 to T8 leadscrew", 220, "Fixed", "general_electronics_ssuet", "", "Purchased at General Electronics (Adjacent SSUET), Slip #45 on 2026-12-24 19:05 PKT"),
     ("RL-UVH902G-SOLDER-MASK", "RELIFE RL-UVH902G UV Curable Solder Resist Mask (Green)", "UV Flux / UV Solder Mask (Green)", "workshop_tool", "PCB, Soldering & Tools", "Consumable", "Chemical", "Syringe (Green, 3s Fast Dry)", "3-second fast-dry UV curable green solder resist oil / PCB repair mask", 430, "Fixed", "general_electronics_ssuet", "", "Purchased at General Electronics (Adjacent SSUET), Slip #45 on 2026-12-24 19:05 PKT"),
+    ("MGT12-PRO", "Mastergo T12 Pro (MGT12 Pro) Soldering Station", "T12 Soldering Station / Mastergo T12 Pro", "workshop_tool", "PCB, Soldering & Tools", "Tool / Programmer", "Mechanical", "200–240V AC, 120W, T12 Handle", "ESD-safe temperature-controlled T12 soldering station; 40–450°C, 120W peak, 4 tip slots, sponge tray", 7500, "Fixed", "saz_mobile_parts_tools", "", "Purchased at LB-87, Star City Mall, Saddar (Invoice #015640, 2026-12-26 06:18 PM). 2-month claim window."),
+    ("MG-SOLDER-04", "Mastergo 0.4mm Solder Wire", "0.4mm Solder Wire / Fine Tanka Wire", "workshop_tool", "PCB, Soldering & Tools", "Consumable", "Mechanical", "0.4mm", "Fine 0.4mm solder wire (Mastergo brand)", 350, "Fixed", "saz_mobile_parts_tools", "", "Purchased at LB-87, Star City Mall, Saddar (Invoice #015640, 2026-12-26 06:18 PM)."),
 ]
 
 # Enrich existing electronics part numbers with Karachi local market ask-for names

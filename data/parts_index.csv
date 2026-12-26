@@ -328,6 +328,8 @@ mcp2551-ic-discrete,MCP2551,Microchip MCP2551-I/SN CAN Transceiver,,electronics,
 mcp3008-ic-discrete,MCP3008,Microchip MCP3008-I/P 8-Ch 10-bit ADC,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,DIP-16,860,860,1
 mcp3208-ic-discrete,MCP3208,MCP3208 8-Ch 12-Bit SPI ADC IC,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,DIP,,,1
 mdt10f684-ic-discrete,MDT10F684,MDT10F684 8-bit Microcontroller DIP-14,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP-14,160,160,2
+mg-solder-04,MG-SOLDER-04,Mastergo 0.4mm Solder Wire,0.4mm Solder Wire / Fine Tanka Wire,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Consumable,Mechanical,0.4mm,350,350,1
+mgt12-pro-tool-programmer,MGT12-PRO,Mastergo T12 Pro (MGT12 Pro) Soldering Station,T12 Soldering Station / Mastergo T12 Pro,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Tool / Programmer,Mechanical,"200–240V AC, 120W, T12 Handle",7500,7500,1
 mk8-extruder,MK8-EXTRUDER,MK8 Aluminum Extruder Feed Kit,MK8 Extruder Assembly,printing_toolhead,3D Printing & Toolhead,hotend_extruder,Mechanical,Mechanical,1.75mm Filament,680,680,1
 mmc33160mt-ic-discrete,MMC33160MT,MEMSIC MMC33160MT 3-Axis Hall Magnetic Sensor,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Unknown,LGA-10,1250,1250,1
 mmc34160pj-ic-discrete,MMC34160PJ,MEMSIC MMC34160PJ 3-Axis Magnetic Sensor I2C,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,BGA-12,1650,1650,1
