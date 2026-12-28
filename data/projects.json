@@ -390,9 +390,9 @@
               "bom_spec": "1 × 100K 1% NTC glass-sealed thermistor w/ 1 m cable",
               "qty": 1,
               "unit": "pc",
-              "part_slug": "",
-              "match_type": "missing",
-              "note": "Not added to JiddatDex yet."
+              "part_slug": "thermistor-100k-ntc-1m",
+              "match_type": "exact",
+              "note": "Matched to Electrobes SKU CNC-116 (1m 100K NTC thermistor w/ XH2.54 plug, Order #110894, 2026-04-16)."
             },
             {
               "name": "14 AWG Silicone DC Power Wire (1 m red + 1 m black)",

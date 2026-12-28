@@ -67,6 +67,7 @@ ams1117-module-dev-board,AMS1117,AMS1117-3.3 3-Pin Regulator Module (also 5V/1.8
 aotf12n50-ic-discrete,AOTF12N50,AOTF12N50 500V 12A N-Channel MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,TO-220F,60,60,1
 ap5056-ic-discrete,AP5056,Battery Charge Management IC AP5056,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOP-8,220,220,1
 apc2010-ic-discrete,APC2010,APC2010 IGBT/MOSFET Gate Driver IC,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,Unknown,Unspecified,450,450,1
+arduino-mega-2560-module-dev-board,Arduino-Mega-2560,"Arduino MEGA 2560 R3 (ATmega16U2, With Logo)",Arduino Mega / Mega Board,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Dev Board,3499,3699,2
 arduino-nano-uno-mega-module-dev-board,Arduino-Nano-Uno-Mega,Arduino Nano V3 / Arduino Uno R3 DIP / Arduino Mega 2560,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Through-Hole,DIP,650,650,1
 arduino-nano-v3-module-dev-board,Arduino-Nano-V3,Arduino Nano V3.0 ATmega328,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,650,660,3
 arduino-uno-r3-module-dev-board,Arduino-Uno-R3,"Arduino UNO R3 SMD (Rs 950) / DIP (Rs 1,390)",,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,950,950,1
@@ -89,6 +90,7 @@ attiny13a-ic-discrete,ATTINY13A,ATTINY13A-SSU / 8-PDIP 20MHz,,electronics,Electr
 attiny85-ic-discrete,ATTINY85,ATtiny45 / ATtiny2313 / ATtiny85 AVR DIP/SOIC,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP,275,650,5
 aw87329-ic-discrete,AW87329,AW87329 (Rs 220) / AW87319 (Rs 220) / AW87339 (Rs 280) Audio Amp IC,,electronics,Electronics & ICs,audio_rf_mobile_ic,IC / Discrete,SMD,BGA/CSP,220,220,1
 bcm43596xkubg-ic-discrete,BCM43596XKUBG,Broadcom WiFi ICs: BCM43596XKUBG (Rs 600) / BCM43455XKUBG (Rs 850),,electronics,Electronics & ICs,audio_rf_mobile_ic,IC / Discrete,SMD,BGA,600,600,1
+bed-level-kit-m4,BED-LEVEL-KIT-M4,"M4 Hot Bed Leveling Nut, Thumb Screw & Spring Kit (4 pcs)",Bed Leveling Kit / Yellow Springs & Knobs,printing_toolhead,3D Printing & Toolhead,filament_bed,Mechanical,Mechanical,4× M4 Screws + Springs + Knobs,1000,1000,1
 bq24157a-ic-discrete,BQ24157A,BQ24157A Charging IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,BGA/CSP,180,180,1
 bq24196-ic-discrete,BQ24196,BQ24196 (Rs 180) / BQ24192 (Rs 280) / BQ24190 (Rs 500),,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,QFN,180,180,1
 bq24259-ic-discrete,BQ24259,BQ24259 / BQ24261 Charger IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,QFN,350,350,1
@@ -145,6 +147,7 @@ dw01a-ic-discrete,DW01A,Lithium Battery Protection IC DW01A,,electronics,Electro
 e-l6258ex-ic-discrete,E-L6258EX,STMicroElectronics Bipolar Motor Driver DMOS E-L6258EX,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Unknown,PowerSO-36,3350,3350,1
 el7242csz-ic-discrete,EL7242CSZ,Intersil Dual MOSFET Driver IC EL7242CSZ,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,SMD,SOIC-8,680,680,1
 em78p153spj-ic-discrete,EM78P153SPJ,ELAN EM78P153SPJ 8-Bit MCU,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Through-Hole,DIP-14,180,180,1
+endstop-mech-ramps,ENDSTOP-MECH-RAMPS,Mechanical Endstop Limit Switch with Cable (RAMPS 1.4),Endstop Switch / 3D Printer Limit Switch,printing_toolhead,3D Printing & Toolhead,electronics_3d_printer,Electromechanical,Module / Board,PCB + 3-Pin Cable,220,220,1
 epm7064lc84-15-ic-discrete,EPM7064LC84-15,Altera CPLD EPM7064LC84-15,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,SMD,PLCC-84,4250,4250,1
 epm7064slc84-10-ic-discrete,EPM7064SLC84-10,Altera CPLD EPM7064SLC84-10,,electronics,Electronics & ICs,logic_fpga_ic,IC / Discrete,SMD,PLCC-84,2750,2750,1
 esp-wroom-32-module-dev-board,ESP-WROOM-32,ESP32 ESP-wroom-32 / ESP32-wroom-32U,,electronics,Electronics & ICs,microcontroller_ic,Module / Dev Board,SMD,Bare RF Module (SMD),892,900,2
@@ -155,7 +158,7 @@ esp32-c5-module-dev-board,ESP32-C5,ESP32-C5-DevKitC-1 Dual-Band Wi-Fi 6 Board,,e
 esp32-cam-module-dev-board,ESP32-CAM,ESP32-CAM OV2640 Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,1530,1530,1
 esp32-p4-module-dev-board,ESP32-P4,"ESP32-P4-WIFI6-DEV-KIT (with ESP32-C6, 32MB PSRAM)",,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,7450,7450,1
 esp32-s2-mini-module-dev-board,ESP32-S2-Mini,Esp32 S2 Mini V1.0.0 / WEMOS LOLIN32 Lite / Wroom 32D Dev Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Dev Board,843,843,1
-esp32-s3-module-dev-board,ESP32-S3,Pre Soldered ESP32-S3-DevKitC-1-N8R2 / N16R8,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Dev Board,1323,2600,5
+esp32-s3-module-dev-board,ESP32-S3,Pre Soldered ESP32-S3-DevKitC-1-N8R2 / N16R8,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Dev Board,1323,2600,6
 esp32-s3-n16r8-module-dev-board,ESP32-S3-N16R8,ESP32 S3 N16R8 WiFi + Bluetooth Development Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,1500,1500,1
 esp32-wroom-32u-module-dev-board,ESP32-WROOM-32U,ESP32-WROOM-32U External Antenna Module (4/8/16MB),,electronics,Electronics & ICs,microcontroller_ic,Module / Dev Board,Module / Board,Module,950,950,1
 esp32-wroom-32ue-module-dev-board,ESP32-WROOM-32UE,ESP32 WROOM 32UE WiFi Module / MCU,,electronics,Electronics & ICs,microcontroller_ic,Module / Dev Board,Module / Board,Module,1100,1100,1
@@ -165,10 +168,13 @@ eta6953-ic-discrete,ETA6953,ETA6953 Charging IC,,electronics,Electronics & ICs,r
 ext-2020-2m,EXT-2020-2M,2020 T-Slot Aluminium Extrusion (2 Meter),2020 T-Slot 2 Meter,extrusions_frame,Extrusions & Frame,extrusion_frame,Mechanical,Mechanical,20x20mm (2m),2200,2200,1
 ext-2020-tslot,EXT-2020-TSLOT,"2020 T-Slot Aluminium Extrusion (T6, per Foot)",2020 Aluminium Extrusion / T-Slot,extrusions_frame,Extrusions & Frame,extrusion_frame,Mechanical,Mechanical,20x20mm (per ft),280,280,1
 ext-2020-vslot,EXT-2020-VSLOT,2020 V-Slot / T-Slot Anodized Aluminium Extrusion (1 ft),2020 V-Slot Extrusion,extrusions_frame,Extrusions & Frame,extrusion_frame,Mechanical,Mechanical,20x20mm (per ft),290,290,1
+exyz-matt-pla-1kg,EXYZ-MATT-PLA-1KG,"EXYZ Matt PLA 1.75mm Filament (1kg, Black)",EXYZ Matt PLA Filament (Black),printing_toolhead,3D Printing & Toolhead,filament_bed,Consumable,Mechanical,"1.75mm, 1kg Spool",4800,4800,1
+exyz-pla-1kg,EXYZ-PLA-1KG,"EXYZ PLA 1.75mm Filament (1kg, Olive Green)",EXYZ PLA Filament (Olive Green),printing_toolhead,3D Printing & Toolhead,filament_bed,Consumable,Mechanical,"1.75mm, 1kg Spool",4600,4600,1
 f15n05l-ic-discrete,F15N05L,F15N05L 15A 50V Logic Level N-Channel Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,78,78,1
 f28379d-module-dev-board,F28379D,TI C2000 Delfino LAUNCHXL-F28379D,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,24600,24600,1
 f623zz,F623ZZ,F623ZZ Flanged Miniature Bearing,F623ZZ Flange Bearing,bearings_hardware,Bearings & Hardware,bearing_linear,Mechanical,Mechanical,3x10x4mm Flanged,200,200,1
 f695-2rs,F695-2RS,F695 Flanged Ball Bearing,F695 Flange Bearing,bearings_hardware,Bearings & Hardware,bearing_linear,Mechanical,Mechanical,5x13x4mm Flanged,120,120,1
+fan-4020-24v,FAN-4020-24V,"40mm 24V DC Brushless 4020 Turbo Blower Fan (2-Pin, 39"" Cable)",4020 Blower Fan (24V),printing_toolhead,3D Printing & Toolhead,cooling_fan,Electromechanical,Mechanical,"40x40x20mm, 24V",350,350,1
 fan-5015-12v,FAN-5015-12V,5015 12V Radial Blower Fan,Blower Fan 50mm / Turbine Fan (12V),printing_toolhead,3D Printing & Toolhead,cooling_fan,Electromechanical,Mechanical,"50x50x15mm, 12V",,,1
 fcm8201qyc-ic-discrete,FCM8201QYC,3-Phase DC Motor Controller Driver IC FCM8201QYC,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,SMD,QFN,835,835,1
 fe1-1-ic-discrete,FE1.1,FE1.1 4-Port USB 2.0 Hub Controller,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,QFP-48 / SSOP,120,120,1
@@ -181,6 +187,9 @@ gt2-pulley-20t,GT2-PULLEY-20T,"GT2 20T Aluminum Timing Pulley (5mm Bore, 6mm Bel
 hcpl-3120-ic-discrete,HCPL-3120,A3120 / HCPL3120 / HCPL-3120 Gate Driver Optocoupler,,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,Through-Hole,DIP-8,150,550,2
 hcpl-7840-ic-discrete,HCPL-7840,Hcpl 7840 Hcpl-7840 Isolated Amplifier For Current Sensing,,electronics,Electronics & ICs,current_sense,IC / Discrete,Through-Hole,DIP-8/SO-8,333,333,2
 heated-bed-mk2b-module-dev-board,HEATED-BED-MK2B,"MK2B 3D Printer PCB Heated Bed (214x214mm, 12V/24V)",Heated Bed / Garam Bed (12V),printing_toolhead,3D Printing & Toolhead,filament_bed,Module / Dev Board,Module / Board,214x214mm PCB,1800,3000,3
+heater-block-mk8,HEATER-BLOCK-MK8,MK7 / MK8 Aluminum Heating Block (3D Printer),MK8 Heater Block,printing_toolhead,3D Printing & Toolhead,hotend_extruder,Mechanical,Mechanical,Aluminum Block,120,120,1
+heater-cartridge-12v-40w,HEATER-CARTRIDGE-12V-40W,12V 40W Ceramic Cartridge Heater (3D Printer),Cartridge Heater 12V 40W,printing_toolhead,3D Printing & Toolhead,hotend_extruder,Electromechanical,Mechanical,"12V, 40W",250,250,1
+heater-cartridge-12v-70w,HEATER-CARTRIDGE-12V-70W,12V 70W Ceramic Cartridge Heater (3D Printer),Cartridge Heater 12V 70W,printing_toolhead,3D Printing & Toolhead,hotend_extruder,Electromechanical,Mechanical,"12V, 70W",600,600,1
 heatshrink-2mm,HEATSHRINK-2MM,Heat Shrink Tubing 2mm (per Meter),Heat Shrink 2mm / Garm Hone wali Nali (2mm),wiring_power,Wiring & Power,wiring_connector,Consumable,Mechanical,2mm Dia (1m),30,30,1
 heatshrink-3mm,HEATSHRINK-3MM,Heat Shrink Tubing 3mm (per Meter),Heat Shrink 3mm / Garm Hone wali Nali (3mm),wiring_power,Wiring & Power,wiring_connector,Consumable,Mechanical,3mm Dia (1m),40,40,1
 hlw8012-ic-discrete,HLW8012,HLW8012 High-Precision Energy Metering IC,,electronics,Electronics & ICs,current_sense,IC / Discrete,SMD,SOIC,98,98,1
@@ -239,8 +248,11 @@ irlz34n-ic-discrete,IRLZ34N,"IRLZ34N N-channel MOSFET – 55V, 30A, Logic Level"
 iso124u-ic-discrete,ISO124U,TI Isolation Amplifier ISO124U,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,SMD,SOIC-8,8700,8700,1
 jakemy-jm-8196-tool-programmer,JAKEMY-JM-8196,Jakemy JM-8196 Cordless Electric Precision Screwdriver Kit,Electric Screwdriver Set / Jakemy JM-8196,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Tool / Programmer,Mechanical,4-Gear Electric Kit,7900,7900,1
 jrc4558d-ic-discrete,JRC4558D,JRC4558D Dual Op Amp 4558D,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-8,157,157,2
+jumper-mf-40pin,JUMPER-MF-40PIN,Arduino Jumper Wire M/F (40 pcs),Male-Female Jumper Wire (40pcs),wiring_power,Wiring & Power,wiring_connector,Consumable,Through-Hole,40-pin Ribbon,179,179,1
+jumper-mm-40pin,JUMPER-MM-40PIN,Arduino Jumper Wire M/M (40 pcs),Male-Male Jumper Wire (40pcs),wiring_power,Wiring & Power,wiring_connector,Consumable,Through-Hole,40-pin Ribbon,185,185,1
 ka3100d-ic-discrete,KA3100D,KA3100D Stepping Motor Driver,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,DIP/SIP,78,78,1
 ka7552-ic-discrete,KA7552,KA7552 Dual Operational Amplifier IC,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-8,118,118,1
+kapton-tape-10mm,KAPTON-TAPE-10MM,High-Temp Kapton Polyimide Adhesive Tape (10mm × 33m),Kapton Tape (10mm),pcb_tools,"PCB, Soldering & Tools",workshop_tool,Consumable,Mechanical,10mm × 33m Roll,350,350,1
 l293d-ic-discrete,L293D,L293d Ic Dual H-bridge Motor Driver In Pakistan,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,DIP-16,58,190,7
 l298-module-dev-board,L298,L298 Dual H-Bridge Motor Driver Module,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,370,370,1
 l298-mini-module-dev-board,L298-Mini,DC Motor Driver Mini L298 / 1.5A Dual Channel Module,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,240,240,1
@@ -331,6 +343,7 @@ mdt10f684-ic-discrete,MDT10F684,MDT10F684 8-bit Microcontroller DIP-14,,electron
 mg-solder-04,MG-SOLDER-04,Mastergo 0.4mm Solder Wire,0.4mm Solder Wire / Fine Tanka Wire,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Consumable,Mechanical,0.4mm,350,350,1
 mgt12-pro-tool-programmer,MGT12-PRO,Mastergo T12 Pro (MGT12 Pro) Soldering Station,T12 Soldering Station / Mastergo T12 Pro,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Tool / Programmer,Mechanical,"200–240V AC, 120W, T12 Handle",7500,7500,1
 mk8-extruder,MK8-EXTRUDER,MK8 Aluminum Extruder Feed Kit,MK8 Extruder Assembly,printing_toolhead,3D Printing & Toolhead,hotend_extruder,Mechanical,Mechanical,1.75mm Filament,680,680,1
+mks-robin-nano-v12-module-dev-board,MKS-ROBIN-NANO-V12,MKS Robin Nano v1.2 32-Bit 3D Printer Control Board,MKS Robin Nano v1.2,electronics,Electronics & ICs,electronics_3d_printer,Module / Dev Board,Module / Board,32-Bit Control Board,9500,9500,1
 mmc33160mt-ic-discrete,MMC33160MT,MEMSIC MMC33160MT 3-Axis Hall Magnetic Sensor,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Unknown,LGA-10,1250,1250,1
 mmc34160pj-ic-discrete,MMC34160PJ,MEMSIC MMC34160PJ 3-Axis Magnetic Sensor I2C,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,BGA-12,1650,1650,1
 moc3021-ic-discrete,MOC3021,MOC3021 Optotriac Driver,,electronics,Electronics & ICs,optocoupler_isolator,IC / Discrete,Through-Hole,DIP-6,40,40,1
@@ -346,10 +359,14 @@ nanoesp32-c6-module-dev-board,NANOESP32-C6,NANOESP32-C6 Development Board (RISC-
 ncep15t14-ic-discrete,NCEP15T14,Original NCEP15T14 / Used NCEP15T14 / New Original NCE15T14,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,147,160,4
 ne5532p-ic-discrete,NE5532P,NE5532P Dual Low-Noise 10MHz Op-Amp (Saddar Street Benchmark),,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,Through-Hole,DIP-8,45,45,1
 ne555-ic-discrete,NE555,NE555 / LM555 Timer IC,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,Through-Hole,DIP-8,14,17,2
-nema17,NEMA17,NEMA 17 Stepper Motor (1.8° 1.5–1.7A),NEMA 17 / Stepper Motor,motors,Motors & Motion,stepper_motor,Electromechanical,Mechanical,42x42mm (5mm shaft),1000,1000,2
+nema17,NEMA17,NEMA 17 Stepper Motor (1.8° 1.5–1.7A),NEMA 17 / Stepper Motor,motors,Motors & Motion,stepper_motor,Electromechanical,Mechanical,42x42mm (5mm shaft),399,1000,4
 nema23-module-dev-board,NEMA23,2DM860H 2-Phase NEMA23/34 Stepper Driver,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,12500,12500,1
 njm2606-ic-discrete,NJM2606,NJM2606 Low Voltage Dc Motor Controller,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,DIP,78,250,3
 njm4558d-ic-discrete,NJM4558D,NJM4558D / JRC4558D Dual Op-Amp,,electronics,Electronics & ICs,op_amp_inamp_ic,IC / Discrete,SMD,SOIC,25,25,1
+nozzle-mk3-02,NOZZLE-MK3-02,0.2mm MK3 Brass Nozzle (3D Printer),0.2mm Brass Nozzle,printing_toolhead,3D Printing & Toolhead,hotend_extruder,Mechanical,Mechanical,"0.2mm, Brass",150,150,1
+nozzle-mk3-03,NOZZLE-MK3-03,0.3mm MK3 Brass Nozzle (3D Printer),0.3mm Brass Nozzle,printing_toolhead,3D Printing & Toolhead,hotend_extruder,Mechanical,Mechanical,"0.3mm, Brass",150,150,1
+nozzle-mk3-04,NOZZLE-MK3-04,0.4mm MK3 Brass Nozzle (3D Printer),0.4mm Brass Nozzle,printing_toolhead,3D Printing & Toolhead,hotend_extruder,Mechanical,Mechanical,"0.4mm, Brass",150,150,1
+nozzle-volcano-v6,NOZZLE-VOLCANO-V6,Volcano / E3D V6 M6 Brass Nozzle (1.75mm),Volcano Nozzle (M6),printing_toolhead,3D Printing & Toolhead,hotend_extruder,Mechanical,Mechanical,"M6 Thread, 1.75mm",200,200,1
 nsi6801-ic-discrete,NSI6801,"NSi6801 Isolated Gate Driver IC (5A peak, up to 32V, UVLO)",,electronics,Electronics & ICs,gate_driver_ic,IC / Discrete,Through-Hole,DIP-8 / Wide-Body Opto-pinout,118,120,2
 nucleo-64-module-dev-board,NUCLEO-64,STM32 Nucleo-64 Development Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,5250,5250,1
 nucleo-f103rb-module-dev-board,NUCLEO-F103RB,STM32 Nucleo-64 F103RB Development Board,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,5500,6050,2
@@ -369,8 +386,10 @@ p05n08g-ic-discrete,P05N08G,P05N08G 80V 120A N-Channel Enhanced Power MOSFET,,el
 pc4-m6,PC4-M6,PC4-M6 Pneumatic Push-Fit Fitting (4mm PTFE),PTFE Connector M6 / Push-fit Fitting,bearings_hardware,Bearings & Hardware,pneumatic_fitting,Mechanical,Mechanical,"M6 thread, 4mm OD",100,100,1
 pc817-ic-discrete,PC817,PC817 DIP-4 Optocoupler,,electronics,Electronics & ICs,optocoupler_isolator,IC / Discrete,Through-Hole,DIP,10,20,3
 pc817-module-dev-board,PC817,2-Ch Optocoupler Isolation Module PC817,,electronics,Electronics & ICs,optocoupler_isolator,Module / Dev Board,Module / Board,Module,350,750,4
+pcb-copper-clad-12x12,PCB-COPPER-CLAD-12X12,"Copper Clad Single-Sided PCB Sheet (12"" × 12"")",Copper Clad / PCB Sheet (12x12 inch),pcb_tools,"PCB, Soldering & Tools",workshop_tool,Consumable,Through-Hole,"12"" × 12"" Sheet",500,500,1
 pcb-copper-clad-4x12,PCB-COPPER-CLAD-4X12,"Copper Clad PCB Board (4"" × 12"")",Copper Clad / PCB Sheet (4x12 inch),pcb_tools,"PCB, Soldering & Tools",workshop_tool,Consumable,Through-Hole,"4"" × 12"" Sheet",500,500,1
 pcb-ferric-chloride,PCB-FERRIC-CHLORIDE,Ferric Chloride PCB Etchant Bottle,Ferric Chloride / PCB Etching Solution,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Consumable,Chemical,Bottle,300,300,1
+pcb-transfer-paper-a4,PCB-TRANSFER-PAPER-A4,A4 PCB Thermal Transfer Paper (Toner Transfer),"PCB Transfer Paper (Yellow, A4)",pcb_tools,"PCB, Soldering & Tools",workshop_tool,Consumable,Chemical,A4 Sheet,30,30,1
 pd85015-e-ic-discrete,PD85015-E,N-Channel RF Mosfet Power Transistor PD85015-E,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,SMD,SMD,2495,2495,1
 pic16c711-ic-discrete,PIC16C711,PIC16C711 8-Bit CMOS Microcontroller,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,Unknown,Unspecified,250,250,1
 pic16f1459-i-ic-discrete,PIC16F1459-I,Microchip PIC16F1459-I/SO 8-bit 48MHz,,electronics,Electronics & ICs,microcontroller_ic,IC / Discrete,SMD,SOIC-20,950,950,1
@@ -448,6 +467,7 @@ sn74lvc2g132dctr-ic-discrete,SN74LVC2G132DCTR,TI SN74LVC2G132DCTR Dual Schmitt N
 sn754410-ic-discrete,SN754410,"SN754410 Quadruple Half-H Drivers IN PAKISTAN (1A/ch, 4.5–36V)",,motors,Motors & Motion,motor_driver_ic,IC / Discrete,Through-Hole,DIP-16,147,147,1
 solder-6040,SOLDER-6040,60/40 Rosin-Core Solder Wire (0.8mm) & Flux,Solder / Tanka (0.8mm) & Flux Paste,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Consumable,Mechanical,0.8mm 60/40,,,1
 solder-irons-stations-tool-programmer,SOLDER-IRONS-STATIONS,"Soldering Irons, Temperature-Controlled Stations & Multimeters",Kaawiya / Soldering Iron / Soldering Station / Multimeter,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Tool / Programmer,Mechanical,Various Models,,,1
+solid-core-jumper,SOLID-CORE-JUMPER,Solid Core Breadboard Jumper Wire,Jumper Taar / Solid Core Wire,wiring_power,Wiring & Power,wiring_connector,Consumable,Through-Hole,Solid Core,49,49,1
 sp232een-ic-discrete,SP232EEN,SP232EEN RS232 Line Driver/Receiver,,electronics,Electronics & ICs,interface_ic,IC / Discrete,Unknown,NSOIC-16,75,75,1
 spa20n60c3-ic-discrete,SPA20N60C3,N-Channel MOSFET SPA20N60C3 (600V/20.7A),,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,TO-220FP,150,150,1
 spp24n60c3-ic-discrete,SPP24N60C3,SPP24N60C3 (24N60C3) Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,160,160,1
@@ -492,8 +512,8 @@ stm8s207k6t6-ic-discrete,STM8S207K6T6,STM8S207K6T6 8-Bit Microcontroller LQFP-32
 stp75nf75-ic-discrete,STP75NF75,STP75NF75 75NF75 Power MOSFET / 75N75 Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,137,140,2
 stp75nf75-module-dev-board,STP75NF75,STP75NF75 Power MOSFET / 15A 400W Dual MOSFET Trigger Switch Module,,electronics,Electronics & ICs,mosfet_module,Module / Dev Board,Module / Board,Module,140,140,1
 sup40010el-ic-discrete,SUP40010EL,Vishay MosFET N-Channel 40V 120A SUP40010EL-GE3,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,TO-220AB,550,550,1
-svc-cnc-machining-service,SVC-CNC-MACHINING,CNC Machining & Fabrication Service,CNC Shop / CNC Cutting (Korangi),fabrication,Fabrication Services,fabrication_service,Service,Service,Custom Job,,,1
-svc-laser-engraving-cnc-service,SVC-LASER-ENGRAVING-CNC,Laser Engraving & Laser Cutting Service,Laser Engraving / Laser Cutting (Korangi),fabrication,Fabrication Services,fabrication_service,Service,Service,Custom Job,,,1
+svc-cnc-machining,SVC-CNC-MACHINING,CNC Machining & Fabrication Service,CNC Shop / CNC Cutting (Korangi),fabrication,Fabrication Services,fabrication_service,Service,Service,Custom Job,,,1
+svc-laser-engraving-cnc,SVC-LASER-ENGRAVING-CNC,Laser Engraving & Laser Cutting Service,Laser Engraving / Laser Cutting (Korangi),fabrication,Fabrication Services,fabrication_service,Service,Service,Custom Job,,,1
 svg104r5nt-ic-discrete,SVG104R5NT,SVG104R5NT 100V 120A N-Channel Low Voltage Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220-3L,108,108,1
 sy8008c-ic-discrete,SY8008C,SY8008C 1.5MHz 1.2A Sync Step-Down Buck IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOT-23-5,55,55,1
 t8-leadscrew-300,T8-LEADSCREW-300,T8 Lead Screw 300mm with Square Brass Nut,T8 Lead Screw / Z-axis Screw (8mm) / Thread Rod / T8 Lead Screw,motors,Motors & Motion,motion_belt_pulley,Mechanical,Mechanical,"8mm dia, 300mm",580,700,2
@@ -510,6 +530,7 @@ tdr-3-1223sm-module-dev-board,TDR-3-1223SM,Traco Power Isolated DC-DC TDR 3-1223
 teensy-4-0-module-dev-board,Teensy-4.0,Teensy 4.0 ARM Cortex-M7 600MHz,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,12600,12600,1
 teensy-4-1-module-dev-board,Teensy-4.1,Teensy 4.1 ARM Cortex-M7 600MHz,,electronics,Electronics & ICs,mcu_dev_board,Module / Dev Board,Module / Board,Module,14900,14900,1
 tfa9890a-ic-discrete,TFA9890A,TFA9890A / TFA9891 NXP Class-D Audio Amp IC,,electronics,Electronics & ICs,audio_rf_mobile_ic,IC / Discrete,SMD,BGA/CSP,350,350,1
+thermistor-100k-ntc-1m,THERMISTOR-100K-NTC-1M,"100K NTC Thermistor (1m Cable, XH2.54 Connector)",100K Thermistor (1m),electronics,Electronics & ICs,electronics_3d_printer,Electromechanical,Mechanical,"1m Cable, XH2.54",170,170,1
 tk15a50d-ic-discrete,TK15A50D,TK15A50D (K15A50D) 500V 15A N-Ch MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Through-Hole,TO-220,700,700,1
 tk40a10n1-ic-discrete,TK40A10N1,TK40A10N1 N-Channel Power MOSFET,,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,TO-220SIS,127,127,1
 tk65a10n1-ic-discrete,TK65A10N1,Toshiba TK65A10N1 100V 65A N-Channel Power MOSFET (USED),,electronics,Electronics & ICs,mosfet_n_channel,IC / Discrete,Unknown,TO-220SIS,88,88,1
@@ -529,7 +550,7 @@ tm4c123gxl-module-dev-board,TM4C123GXL,TM4C123GXL TM4C123G LaunchPad Evaluation 
 tmc2208-module-dev-board,TMC2208,Dual Stepper Motor Driver TMC2208 V1.2 for 3D Printer,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,950,950,1
 tmr2103p-ic-discrete,TMR2103P,MultiDimension TMR2103P TMR Magnetic Field Sensor,,electronics,Electronics & ICs,mixed_signal_ic,IC / Discrete,SMD,SOP-8,1350,1350,1
 tnut-m3-2020,TNUT-M3-2020,M3 T-Slot Nut for 2020 Extrusion,M3 T-Nut / 2020 Slot Nut,extrusions_frame,Extrusions & Frame,extrusion_frame,Mechanical,Mechanical,M3 (2020),20,20,1
-tnut-m5-2020,TNUT-M5-2020,M5 T-Slot Nut for 2020 Extrusion,M5 T-Nut / 2020 Tee Nut,extrusions_frame,Extrusions & Frame,extrusion_frame,Mechanical,Mechanical,M5 (2020),20,20,1
+tnut-m5-2020,TNUT-M5-2020,M5 T-Slot Nut for 2020 Extrusion,M5 T-Nut / 2020 Tee Nut,extrusions_frame,Extrusions & Frame,extrusion_frame,Mechanical,Mechanical,M5 (2020),15,20,2
 tool-hacksaw-tool-programmer,TOOL-HACKSAW,Metal Frame Hacksaw,Aari / Hacksaw,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Tool / Programmer,Mechanical,Hand Tool,500,500,1
 tp4056-ic-discrete,TP4056,TP4056 4.2V 1A Li-Ion Charger IC,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOIC,20,20,1
 tps3820-33dbvr-ic-discrete,TPS3820-33DBVR,Supply Monitoring IC TPS3820-33DBVR,,electronics,Electronics & ICs,regulator_smps_pmic,IC / Discrete,SMD,SOT-23-5,365,365,1
@@ -540,6 +561,7 @@ uln2803-ic-discrete,ULN2803,ULN2803 Darlington Array IC,,motors,Motors & Motion,
 uln2803a-ic-discrete,ULN2803A,ULN2803A SMD High-Voltage Darlington Array,,motors,Motors & Motion,motor_driver_ic,IC / Discrete,SMD,SOIC,45,45,1
 um-cable-tie-6in,UM-CABLE-TIE-6IN,"UM Cable Tie 6"" (3.6mm) Pack",Cable Tie / Zip Tie 6 inch,bearings_hardware,Bearings & Hardware,fastener_hardware,Consumable,Mechanical,6 inch x 3.6mm,90,90,1
 um-cable-tie-8in,UM-CABLE-TIE-8IN,"UM Cable Tie 8"" (3.6mm) Pack",Cable Tie / Zip Tie 8 inch,bearings_hardware,Bearings & Hardware,fastener_hardware,Consumable,Mechanical,8 inch x 3.6mm,130,130,1
+vero-board-dots,VERO-BOARD-DOTS,Vero Board / Perfboard (Normal Dots),Vero Board / Zero PCB,pcb_tools,"PCB, Soldering & Tools",workshop_tool,Consumable,Through-Hole,Dot Matrix PCB,99,99,1
 vnh3asp30-module-dev-board,VNH3ASP30,VNH3ASP30 Dual Monster DC Motor Driver Shield,,motors,Motors & Motion,motor_driver_module,Module / Dev Board,Module / Board,Module,1450,1450,1
 wcd9385-ic-discrete,WCD9385,Qualcomm Audio Codecs: WCD9385 (Rs 350) / WCD9380 (Rs 450) / WCD9341 (Rs 300) / WCD9330 (Rs 300),,electronics,Electronics & ICs,audio_rf_mobile_ic,IC / Discrete,SMD,BGA,300,300,1
 wire-14awg-silicone,WIRE-14AWG-SILICONE,14 AWG Silicone Copper Power Wire (Red/Black),14 Number Silicon Taar (Laal / Kaala),wiring_power,Wiring & Power,wiring_connector,Consumable,Mechanical,14 AWG (15A+),,,1
