@@ -112,6 +112,16 @@ func NewServer(store *Store, adminToken, baseURL string) (*Server, error) {
 			}
 			return fmt.Sprintf("Rs %s", formatInt(*p))
 		},
+		"formatRS": func(n int) string {
+			return fmt.Sprintf("Rs %s", formatInt(n))
+		},
+		"formatRSVal": func(p *int) string {
+			if p == nil {
+				return "—"
+			}
+			return fmt.Sprintf("Rs %s", formatInt(*p))
+		},
+		"formatQty": formatQty,
 		"priceRange": func(minP, maxP *int) string {
 			return formatPartPrice(minP, maxP, false, true)
 		},
@@ -127,7 +137,7 @@ func NewServer(store *Store, adminToken, baseURL string) (*Server, error) {
 		"spriteStyle":       spriteStyle,
 	}
 
-	pages := []string{"home.html", "part_detail.html", "vendors.html", "vendor_detail.html", "submit.html", "admin.html"}
+	pages := []string{"home.html", "part_detail.html", "vendors.html", "vendor_detail.html", "projects.html", "submit.html", "admin.html"}
 	tmpls := make(map[string]*template.Template, len(pages))
 	for _, p := range pages {
 		t, err := template.New("layout.html").Funcs(funcMap).ParseFS(webFS,
@@ -216,6 +226,8 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("GET /vendors", s.handleVendors)
 	mux.HandleFunc("GET /vendors/{id}", s.handleVendorDetail)
 	mux.HandleFunc("GET /vendors/{id}/logo", s.handleVendorLogo)
+	mux.HandleFunc("GET /projects", s.handleProjects)
+	mux.HandleFunc("GET /projects/{slug}", s.handleProjectDetail)
 	mux.HandleFunc("GET /submit", s.handleSubmitGet)
 	mux.HandleFunc("POST /submit", s.handleSubmitPost)
 	mux.HandleFunc("GET /admin", s.handleAdminGet)
@@ -234,6 +246,8 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("GET /api/vendors", s.handleAPIVendors)
 	mux.HandleFunc("GET /api/vendors/{id}", s.handleAPIVendorDetail)
 	mux.HandleFunc("GET /api/categories", s.handleAPICategories)
+	mux.HandleFunc("GET /api/projects", s.handleAPIProjects)
+	mux.HandleFunc("GET /api/projects/{slug}", s.handleAPIProjectDetail)
 
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
@@ -737,9 +751,15 @@ func (s *Server) handleSitemap(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintf(&b, "  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n", base, path, today)
 	}
 	addURL("/")
+	addURL("/projects")
 	addURL("/vendors")
 	addURL("/submit")
 	addURL("/llms.txt")
+	if projs, err := ListProjectSummaries(); err == nil {
+		for _, pr := range projs {
+			addURL("/projects/" + url.PathEscape(pr.Slug))
+		}
+	}
 	for _, c := range categoryOrder {
 		addURL("/?category=" + c.Slug)
 	}
@@ -766,10 +786,12 @@ func (s *Server) handleLLMsTxt(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(&b, "**Price Disclaimer:** Prices in Karachi physical markets and Pakistani online stores fluctuate frequently. All listed PKR prices are for reference only—check each listing's `surveyed_date` and confirm current pricing with the vendor.\n\n")
 	fmt.Fprintf(&b, "## Key Endpoints\n")
 	fmt.Fprintf(&b, "- [Catalog & Search](%s/): Browse and search parts by part number, Karachi local market name (Urdu/street terms), category, or vendor.\n", base)
+	fmt.Fprintf(&b, "- [Projects & Auto-BOM](%s/projects): Project bills of materials auto-priced from live JiddatDex listings with 10%%/yr inflation and 2.5%% safety margin.\n", base)
 	fmt.Fprintf(&b, "- [Karachi Markets & Vendors](%s/vendors): Directory of physical Karachi shops (Saddar, Regal, Hashoo, Gul Plaza, Shershah, Jail Road, Denso Hall) and Pakistani online stores.\n", base)
 	fmt.Fprintf(&b, "- [Full Markdown Catalog for LLMs](%s/llms-full.txt): Complete list of vendors, local market aliases, PKR prices, WhatsApp numbers, and Google Maps links.\n", base)
 	fmt.Fprintf(&b, "- [JSON API — Parts](%s/api/parts): Searchable JSON (`?q=`, `?category=`, `?market=physical|online`, `?area=saddar|regal|gul-plaza|shershah|korangi|other`, `?limit=`, `?offset=`).\n", base)
 	fmt.Fprintf(&b, "- [JSON API — Vendors](%s/api/vendors): Full vendor directory in JSON.\n", base)
+	fmt.Fprintf(&b, "- [JSON API — Projects](%s/api/projects): Project list and live computed BOMs (`/api/projects/{slug}?seller=all|physical|online`).\n", base)
 	fmt.Fprintf(&b, "- [Submit a Shop or Part](%s/submit): Community contribution form.\n\n", base)
 	fmt.Fprintf(&b, "## Categories\n")
 	for _, c := range cats {
@@ -924,6 +946,92 @@ func (s *Server) handleAPICategories(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"categories": cats})
+}
+
+type ProjectsPageData struct {
+	Projects []ProjectSummary
+	Active   *ComputedProjectBOM
+}
+
+func (s *Server) renderProjectPage(w http.ResponseWriter, r *http.Request, slug string) {
+	summaries, err := ListProjectSummaries()
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	if slug == "" && len(summaries) > 0 {
+		slug = summaries[0].Slug
+	}
+	seller := strings.TrimSpace(r.URL.Query().Get("seller"))
+
+	var active *ComputedProjectBOM
+	if slug != "" {
+		bom, err := s.store.BuildProjectBOM(slug, seller, time.Now())
+		if err != nil {
+			http.NotFound(w, r)
+			return
+		}
+		active = bom
+	}
+
+	title := "Projects & Auto-BOM — JiddatDex"
+	desc := "Auto-generated bills of materials priced from live Karachi & Pakistani vendor data with 10%/yr compound inflation and a 2.5% safety margin."
+	canon := s.canonicalFor(r, "/projects")
+	var ld template.JS
+	if active != nil {
+		title = fmt.Sprintf("%s BOM — JiddatDex", active.Name)
+		desc = active.Description
+		canon = s.canonicalFor(r, "/projects/"+url.PathEscape(active.Slug))
+		rawLD, _ := json.Marshal(map[string]any{
+			"@context":    "https://schema.org",
+			"@type":       "TechArticle",
+			"name":        active.DisplayTitle,
+			"description": active.Description,
+			"url":         canon,
+		})
+		ld = template.JS(rawLD)
+	}
+
+	s.render(w, "projects.html", PageData{
+		Title:       title,
+		Description: desc,
+		Canonical:   canon,
+		ActiveNav:   "projects",
+		JSONLD:      ld,
+		Content: ProjectsPageData{
+			Projects: summaries,
+			Active:   active,
+		},
+	})
+}
+
+func (s *Server) handleProjects(w http.ResponseWriter, r *http.Request) {
+	s.renderProjectPage(w, r, strings.TrimSpace(r.URL.Query().Get("p")))
+}
+
+func (s *Server) handleProjectDetail(w http.ResponseWriter, r *http.Request) {
+	s.renderProjectPage(w, r, r.PathValue("slug"))
+}
+
+func (s *Server) handleAPIProjects(w http.ResponseWriter, r *http.Request) {
+	summaries, err := ListProjectSummaries()
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": err.Error()})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"count":    len(summaries),
+		"projects": summaries,
+	})
+}
+
+func (s *Server) handleAPIProjectDetail(w http.ResponseWriter, r *http.Request) {
+	bom, err := s.store.BuildProjectBOM(r.PathValue("slug"), strings.TrimSpace(r.URL.Query().Get("seller")), time.Now())
+	if err != nil {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": err.Error()})
+		return
+	}
+	writeJSON(w, http.StatusOK, bom)
 }
 
 func categoryIconSVG(slug string) template.HTML {

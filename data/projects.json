@@ -1,0 +1,462 @@
+{
+  "projects": [
+    {
+      "slug": "hypercube-3d-printer",
+      "name": "HyperCube 3D Printer",
+      "author": "Tech2C",
+      "presented_by": "Jiddat3D",
+      "display_title": "HyperCube 3D Printer by Tech2C - Presented by Jiddat3D",
+      "build_volume": "200 × 200 × 155 mm",
+      "source_url": "https://www.thingiverse.com/thing:1752766",
+      "makes_url": "https://www.thingiverse.com/makes?thing_id=1752766",
+      "photos": [
+        {
+          "url": "https://resize.thingiverse.com/?url=https://cdn.thingiverse.com/assets/a5/b9/25/15/2c/vlcsnap-2016-08-26-20h36m51s134.jpg&w=1024&h=1024&fit=inside&n=-1",
+          "caption": "Original HyperCube",
+          "credit": "Tech2C",
+          "link_url": "https://www.thingiverse.com/thing:1752766"
+        },
+        {
+          "url": "https://resize.thingiverse.com/?url=https://cdn.thingiverse.com/assets/09/7f/ff/bd/dd/1738758972724.jpg&w=1024&h=1024&fit=inside&n=-1",
+          "caption": "Silver frame, PETG parts",
+          "credit": "@NGAIkevin",
+          "link_url": "https://www.thingiverse.com/make:1214560"
+        },
+        {
+          "url": "https://resize.thingiverse.com/?url=https://cdn.thingiverse.com/assets/f4/b2/86/4f/b0/hypercube.jpg&w=1024&h=1024&fit=inside&n=-1",
+          "caption": "Black frame, yellow PETG",
+          "credit": "@Johnreplicator2",
+          "link_url": "https://www.thingiverse.com/make:1045595"
+        },
+        {
+          "url": "https://resize.thingiverse.com/?url=https://cdn.thingiverse.com/assets/71/14/58/3c/b8/IMG20211031184943.jpg&w=1024&h=1024&fit=inside&n=-1",
+          "caption": "Silver frame, ivory ABS",
+          "credit": "@zbyszp",
+          "link_url": "https://www.thingiverse.com/make:979328"
+        },
+        {
+          "url": "https://resize.thingiverse.com/?url=https://cdn.thingiverse.com/assets/8b/ae/60/0d/66/2021-10-23_19.39.20.jpg&w=1024&h=1024&fit=inside&n=-1",
+          "caption": "Silver frame, red heated bed",
+          "credit": "@vad1mka",
+          "link_url": "https://www.thingiverse.com/make:977454"
+        },
+        {
+          "url": "https://resize.thingiverse.com/?url=https://cdn.thingiverse.com/assets/12/2c/49/ca/88/PXL_20210521_003023603.jpg&w=1024&h=1024&fit=inside&n=-1",
+          "caption": "Black 400mm build",
+          "credit": "@bobdobbs42",
+          "link_url": "https://www.thingiverse.com/make:937711"
+        }
+      ],
+      "description": "CoreXY 3D printer built on a 2020 T-slot aluminium extrusion frame. Live BOM prices are pulled directly from JiddatDex Karachi & Pakistani vendor listings with 10%/yr compound inflation and a 2.5% safety margin.",
+      "print_settings": {
+        "perimeters": "3",
+        "top_bottom_layers": "3",
+        "layer_height": "0.2 mm (or better)",
+        "infill": "50%",
+        "supports": "No support required",
+        "filament_kg": 2,
+        "multi_print_parts": [
+          "2 × Z_Carriage_v1.1",
+          "4 × Z_Carriage_Clamp_v1.1",
+          "4 × Z_Shaft_Clamp_v1.2",
+          "2 × XY_Clamp_v1.1",
+          "2 × XY_Joiner_v1.1",
+          "2 × XY_Idler",
+          "3 × Y_Shaft_Clamp",
+          "4 × Bed_Support_v1.1",
+          "2 × Dual_Bushing_Holder"
+        ],
+        "note": "Print 1 of every other STL. Filament estimate assumes 2 kg total (2 × 1 kg spools)."
+      },
+      "sections": [
+        {
+          "name": "Frame — 2020 T-Slot Aluminium Extrusions",
+          "note": "Type/Slot 6 profile for X200 × Y200 × Z155 print area. Cut list: 4 × 340mm (X), 4 × 303mm (Y), 4 × 350mm (Z), 2 × 285mm (Bed), 1 × 135mm (Bed) = 4,677mm (15.34 ft). If increasing print area, add the difference to both extrusions and smooth rods for each axis.",
+          "items": [
+            {
+              "name": "T-Slot 2020 Aluminium Extrusion (Slot/Type 6)",
+              "bom_spec": "4×340mm (X), 4×303mm (Y), 4×350mm (Z), 2×285mm + 1×135mm (Bed) = 4.68 m",
+              "qty": 16,
+              "unit": "ft",
+              "part_slug": "ext-2020-tslot",
+              "match_type": "exact",
+              "note": "Rounded up from 15.34 ft to 16 ft for saw kerf/cut waste. Alternative 2 m bars (EXT-2020-2M) also in catalog."
+            }
+          ]
+        },
+        {
+          "name": "Frame Fixings",
+          "note": "Fasteners, T-nuts, and corner brackets for assembling the 2020 cube frame.",
+          "items": [
+            {
+              "name": "M5 × 8mm button head screws",
+              "bom_spec": "60 pcs, M5 × 8mm button head",
+              "qty": 60,
+              "unit": "pcs",
+              "part_slug": "m5-shcs-8mm",
+              "match_type": "substitute",
+              "note": "Matched to M5 × 8mm socket/button head Allen bolts in catalog (verify head clearance on brackets)."
+            },
+            {
+              "name": "M5 × 10mm button head screws",
+              "bom_spec": "60 pcs, M5 × 10mm button head",
+              "qty": 60,
+              "unit": "pcs",
+              "part_slug": "m5-shcs-10mm",
+              "match_type": "substitute",
+              "note": "Matched to M5 × 10mm socket/button head Allen bolts in catalog."
+            },
+            {
+              "name": "T-Slot M5 hammer nuts (2 × 100pcs)",
+              "bom_spec": "200 pcs, M5 T-slot hammer nut",
+              "qty": 200,
+              "unit": "pcs",
+              "part_slug": "tnut-m5-2020",
+              "match_type": "exact",
+              "note": "Catalog prices per piece."
+            },
+            {
+              "name": "2020 Aluminium corner brackets (3 × 10pcs)",
+              "bom_spec": "30 pcs, 20×20mm L-corner bracket",
+              "qty": 30,
+              "unit": "pcs",
+              "part_slug": "bracket-2020-l",
+              "match_type": "exact",
+              "note": "Catalog prices per piece."
+            }
+          ]
+        },
+        {
+          "name": "CoreXY, Z-Axis & Bowden",
+          "note": "Linear motion shafts, tubes, bearings, lead screw, belt, pulleys, and Bowden feed hardware.",
+          "items": [
+            {
+              "name": "8mm × 300mm Hardened Steel smooth rod (Y axis)",
+              "bom_spec": "2 × 8mm × 300mm hardened steel (600mm total)",
+              "qty": 1,
+              "unit": "3m bar",
+              "part_slug": "rod-8mm-ss",
+              "match_type": "substitute",
+              "note": "Catalog lists full 3,000mm stainless steel rod (not hardened chrome-plated steel). 1 bar covers both 300mm Y rods with leftover."
+            },
+            {
+              "name": "12mm × 400mm Hardened Steel smooth rod (Z axis)",
+              "bom_spec": "2 × 12mm × 400mm hardened steel (800mm total)",
+              "qty": 1,
+              "unit": "3m bar",
+              "part_slug": "rod-12mm-ss",
+              "match_type": "substitute",
+              "note": "Catalog lists full 3,000mm stainless steel rod (not hardened chrome-plated steel). 1 bar covers both 400mm Z rods with leftover."
+            },
+            {
+              "name": "10mm × 360mm Linear Rod (X axis)",
+              "bom_spec": "2 × 10mm × 360mm smooth linear rod (720mm total)",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Replaces the original 10mm anodised aluminium / carbon fibre tubes for easier local sourcing. 10mm linear rod is not added to JiddatDex yet (only 8mm and 12mm SS rods are currently listed)."
+            },
+            {
+              "name": "LM10UU linear bearing (X axis)",
+              "bom_spec": "LM10UU 10mm linear ball bearing (replaces 10×12×20mm bushings)",
+              "qty": 4,
+              "unit": "pcs",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Replaces the original self-lubricating bushings / Igus JSM-1012-10 for 10mm linear rods (2 per X-axis rail). LM10UU is not added to JiddatDex yet (only LM8UU and LM12UU are currently listed)."
+            },
+            {
+              "name": "LM12LUU linear bearing (Z axis)",
+              "bom_spec": "2 × LM12LUU long-type 12mm linear bearing",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "lm12uu",
+              "match_type": "substitute",
+              "note": "Exact long LM12LUU (57mm) is missing; matched to standard LM12UU (30mm). Consider buying 4 × LM12UU if doubling up."
+            },
+            {
+              "name": "LM8LUU linear bearing (Y axis)",
+              "bom_spec": "2 × LM8LUU long-type 8mm linear bearing",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "lm8uu",
+              "match_type": "substitute",
+              "note": "Exact long LM8LUU (45mm) is missing; matched to standard LM8UU (24mm). Consider buying 4 × LM8UU if doubling up."
+            },
+            {
+              "name": "T8 300mm Lead Screw (Z axis)",
+              "bom_spec": "1 × T8 300mm lead screw + nut",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "t8-leadscrew-300",
+              "match_type": "exact",
+              "note": "Includes square brass nut."
+            },
+            {
+              "name": "5 × 8mm Aluminium Flexible Shaft Coupler (Z axis)",
+              "bom_spec": "1 × 5mm to 8mm flexible coupler (19×25mm)",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "coupler-5x8",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "F623ZZ Flange Bearing (2 × 10pcs)",
+              "bom_spec": "20 pcs, 3×10×4mm flanged ball bearing",
+              "qty": 20,
+              "unit": "pcs",
+              "part_slug": "f623zz",
+              "match_type": "exact",
+              "note": "Catalog prices per piece."
+            },
+            {
+              "name": "GT2 6mm Timing Belt (5 m)",
+              "bom_spec": "5 m (16.4 ft), 2GT 6mm open belt",
+              "qty": 17,
+              "unit": "ft",
+              "part_slug": "gt2-belt-6mm",
+              "match_type": "exact",
+              "note": "Rounded up from 16.40 ft to 17 ft (5.18 m). Catalog prices per foot."
+            },
+            {
+              "name": "2GT 20-Teeth Timing Pulley (2 pcs)",
+              "bom_spec": "2 pcs, 20T 5mm bore for 6mm GT2 belt",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "gt2-pulley-20t",
+              "match_type": "exact",
+              "note": "Catalog prices per piece."
+            },
+            {
+              "name": "Knurled Drive Gear (Bowden extruder)",
+              "bom_spec": "1 × stainless steel knurled extruder drive gear",
+              "qty": 1,
+              "unit": "kit",
+              "part_slug": "mk8-extruder",
+              "match_type": "substitute",
+              "note": "Standalone knurled drive gear is missing; matched to complete MK8 aluminium extruder feed kit (includes drive gear)."
+            },
+            {
+              "name": "PTFE Push-Fit Connector PC4-01 (Bowden)",
+              "bom_spec": "1 × PC4-01 pneumatic quick coupler (1.75mm / 4mm OD)",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "pc4-m6",
+              "match_type": "substitute",
+              "note": "PC4-01 (1/8\" BSP / M10 thread) is missing; matched to PC4-M6 (M6 thread). Verify thread matches your extruder/hotend. PTFE tubing is also not listed separately."
+            }
+          ]
+        },
+        {
+          "name": "CoreXY & Z Fixings (M3)",
+          "note": "M3 screws and nuts for carriages, idlers, clamps, motors, and bed mounts.",
+          "items": [
+            {
+              "name": "M3 × 10mm pan head screws",
+              "bom_spec": "50 pcs, M3 × 10mm pan head",
+              "qty": 50,
+              "unit": "pcs",
+              "part_slug": "m3-shcs-10mm",
+              "match_type": "substitute",
+              "note": "Matched to M3 × 10mm socket head Allen bolts (SHCS) in catalog."
+            },
+            {
+              "name": "M3 × 20mm pan head screws",
+              "bom_spec": "50 pcs, M3 × 20mm pan head",
+              "qty": 50,
+              "unit": "pcs",
+              "part_slug": "m3-shcs-20mm",
+              "match_type": "substitute",
+              "note": "Matched to M3 × 20mm socket head Allen bolts (SHCS) in catalog."
+            },
+            {
+              "name": "M3 × 6mm pan head screws",
+              "bom_spec": "2 pcs, M3 × 6mm pan head",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Not added to JiddatDex yet. Shortest M3 bolt currently listed is M3 × 8mm (m3-shcs-8mm)."
+            },
+            {
+              "name": "M3 × 35mm pan head screws",
+              "bom_spec": "2 pcs, M3 × 35mm pan head",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Not added to JiddatDex yet. Longest M3 bolt currently listed is M3 × 20mm."
+            },
+            {
+              "name": "M3 Nyloc nuts",
+              "bom_spec": "35 pcs, M3 nyloc locknut",
+              "qty": 35,
+              "unit": "pcs",
+              "part_slug": "m3-nyloc-nut",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "M3 Hex nuts",
+              "bom_spec": "35 pcs, M3 hex nut",
+              "qty": 35,
+              "unit": "pcs",
+              "part_slug": "m3-hex-nut",
+              "match_type": "exact",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "name": "Motors, Electronics & Accessories",
+          "note": "Motion electronics, controller board, power supply, heated bed, hotend, wiring, and sensors.",
+          "items": [
+            {
+              "name": "NEMA17 Stepper Motor",
+              "bom_spec": "4 × NEMA17 1.8° stepper motor",
+              "qty": 4,
+              "unit": "pcs",
+              "part_slug": "nema17",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "Endstop Switch (3 pcs with cable)",
+              "bom_spec": "3 × RAMPS 1.4 mechanical endstop limit switch with cable",
+              "qty": 3,
+              "unit": "pcs",
+              "part_slug": "endstop-mech-ramps",
+              "match_type": "exact",
+              "note": "Estimated Rs 220/pc from Electrobes (confirm live price)."
+            },
+            {
+              "name": "SKR v1.3 32-bit Control Board",
+              "bom_spec": "1 × BIGTREETECH SKR v1.3 32-bit mainboard",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Not added to JiddatDex yet. Closest listed board is 8-bit RAMPS 1.6 shield (ramps-1-6-module-dev-board), which also needs an Arduino Mega 2560 (not listed)."
+            },
+            {
+              "name": "LCD Display with SD Card Reader",
+              "bom_spec": "1 × LCD2004 controller with SD card slot",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "lcd-2004-sd-module-dev-board",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "A4988 Stepper Driver with Heatsink",
+              "bom_spec": "4 × A4988 StepStick driver modules",
+              "qty": 4,
+              "unit": "pcs",
+              "part_slug": "a4988-module-dev-board",
+              "match_type": "exact",
+              "note": "DRV8825 and TMC2208 are also available in JiddatDex if upgrading."
+            },
+            {
+              "name": "12V DC 50mm Radial Blower Fan (5015)",
+              "bom_spec": "1 × 12V 5015 brushless radial blower fan",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "fan-5015-12v",
+              "match_type": "exact",
+              "note": "Listed at Regal Electronics Market as Ask Price (POR) — excluded from total until priced."
+            },
+            {
+              "name": "Heatbed Aluminium MK3 12V/24V",
+              "bom_spec": "1 × MK3 aluminium PCB heated bed (214×214mm)",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "heated-bed-mk2b-module-dev-board",
+              "match_type": "substitute",
+              "note": "Matched to MK2B PCB heated bed (214×214mm, 12V/24V). Aluminium MK3 is not listed separately."
+            },
+            {
+              "name": "12V 30A 360W Switching Power Supply (SMPS)",
+              "bom_spec": "1 × 12V 30A 360W LED/3DP SMPS",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "smps-12v-30a-module-dev-board",
+              "match_type": "exact",
+              "note": "Used units available cheaper in Saddar — inspect output voltage before buying."
+            },
+            {
+              "name": "Thermistor 100K NTC with 1 m cable (heat bed)",
+              "bom_spec": "1 × 100K 1% NTC glass-sealed thermistor w/ 1 m cable",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Not added to JiddatDex yet."
+            },
+            {
+              "name": "14 AWG Silicone DC Power Wire (1 m red + 1 m black)",
+              "bom_spec": "2 m total (1 m red, 1 m black) 14 AWG silicone wire",
+              "qty": 2,
+              "unit": "m",
+              "part_slug": "wire-14awg-silicone",
+              "match_type": "exact",
+              "note": "Listed at Regal Electronics Market as Ask Price (POR) — excluded from total until priced."
+            },
+            {
+              "name": "22 AWG 2-Pin Tinned Copper Wire Red/Black (10 m)",
+              "bom_spec": "10 m 22 AWG 2-pin red/black PVC/silicone wire",
+              "qty": 10,
+              "unit": "m",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Not added to JiddatDex yet."
+            },
+            {
+              "name": "Bed Levelling Screw / Spring / Knob Kit (4 pcs)",
+              "bom_spec": "1 kit of 4 × M4 bed levelling screws, yellow springs & thumb knobs",
+              "qty": 1,
+              "unit": "set (4 pcs)",
+              "part_slug": "bed-level-kit-m4",
+              "match_type": "exact",
+              "note": "Estimated Rs 1,000/set from Electrobes. Note: kit uses M4 screws — check bed plate/support hole clearance if originally drilled for M3."
+            },
+            {
+              "name": "E3D V6 Hotend (1.75mm, long/Bowden)",
+              "bom_spec": "1 × E3D V6 / J-Head hotend (1.75mm, 0.4mm nozzle)",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "hotend-e3d-v6",
+              "match_type": "exact",
+              "note": "Confirm 12V heater cartridge. Optional E3D V6 Block & Sock Upgrade is not listed separately."
+            },
+            {
+              "name": "Inductive Proximity Sensor — PNP (LJ12A3-4-Z/BY)",
+              "bom_spec": "1 × LJ12A3-4-Z/BY PNP DC 6–36V inductive sensor",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Not added to JiddatDex yet."
+            }
+          ]
+        },
+        {
+          "name": "3D Printed Parts (Filament)",
+          "note": "Assumes 2 kg of filament for all printed HyperCube parts (3 perimeters, 3 top/bottom layers, 0.2mm layer height, 50% infill, no supports).",
+          "items": [
+            {
+              "name": "1.75mm 3D Printing Filament (2 kg assumed)",
+              "bom_spec": "2 kg total for all HyperCube STLs",
+              "qty": 2,
+              "unit": "kg spool",
+              "part_slug": "pla-plus-1kg",
+              "match_type": "exact",
+              "note": "Matched to XPLORER PLA+ 1 kg spools. Consider PETG/ABS for hotend/chamber-adjacent mounts if available."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

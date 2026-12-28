@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"math"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -10,6 +11,7 @@ import (
 	"sort"
 	"strings"
 	"testing"
+	"time"
 )
 
 func newTestServer(t *testing.T) (*Server, *Store) {
@@ -508,5 +510,105 @@ func TestBrandAssetsAndManifest(t *testing.T) {
 	h.ServeHTTP(mRec, httptest.NewRequest("GET", "/static/site.webmanifest", nil))
 	if !strings.Contains(mRec.Body.String(), `"/static/icon-192.png"`) || !strings.Contains(mRec.Body.String(), `"/static/icon-512.png"`) {
 		t.Fatalf("manifest icon paths not updated: %s", mRec.Body.String())
+	}
+}
+
+func TestProjectsAndHyperCubeBOM(t *testing.T) {
+	srv, store := newTestServer(t)
+	h := srv.Routes()
+
+	// 1. Compound 10%/yr inflation + 2.5% safety margin math
+	base := 1000.0
+	t0 := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+	inf0, adj0, yrs0, _ := adjustPrice(base, "2026-01-01", t0)
+	if math.Abs(yrs0) > 1e-6 || math.Abs(inf0-1000) > 0.01 || math.Abs(adj0-1025) > 0.01 {
+		t.Fatalf("0yr adjustPrice got inf=%.2f adj=%.2f yrs=%.4f", inf0, adj0, yrs0)
+	}
+	t1 := t0.Add(time.Duration(365.25 * 24 * float64(time.Hour)))
+	inf1, adj1, _, pct1 := adjustPrice(base, "2026-01-01", t1)
+	if math.Abs(inf1-1100) > 0.1 || math.Abs(adj1-1127.5) > 0.1 || math.Abs(pct1-10.0) > 0.01 {
+		t.Fatalf("1yr adjustPrice got inf=%.2f adj=%.2f pct=%.2f", inf1, adj1, pct1)
+	}
+	t2 := t0.Add(time.Duration(2 * 365.25 * 24 * float64(time.Hour)))
+	inf2, adj2, _, pct2 := adjustPrice(base, "2026-01-01", t2)
+	if math.Abs(inf2-1210) > 0.1 || math.Abs(adj2-1240.25) > 0.1 || math.Abs(pct2-21.0) > 0.01 {
+		t.Fatalf("2yr adjustPrice got inf=%.2f adj=%.2f pct=%.2f", inf2, adj2, pct2)
+	}
+
+	// 2. Every non-missing part_slug in data/projects.json must resolve in SQLite
+	defs, err := loadProjects()
+	if err != nil || len(defs) == 0 {
+		t.Fatalf("loadProjects: len=%d err=%v", len(defs), err)
+	}
+	for _, p := range defs {
+		for _, sec := range p.Sections {
+			for _, it := range sec.Items {
+				if it.PartSlug != "" {
+					if _, err := store.GetPart(it.PartSlug); err != nil {
+						t.Fatalf("project %s item %q references missing part_slug %q: %v", p.Slug, it.Name, it.PartSlug, err)
+					}
+				}
+			}
+		}
+	}
+
+	// 3. Build HyperCube BOM across seller filters
+	bom, err := store.BuildProjectBOM("hypercube-3d-printer", "all", time.Date(2026, 12, 28, 0, 0, 0, 0, time.UTC))
+	if err != nil {
+		t.Fatalf("BuildProjectBOM: %v", err)
+	}
+	if bom.DisplayTitle != "HyperCube 3D Printer by Tech2C - Presented by Jiddat3D" {
+		t.Fatalf("unexpected display title: %q", bom.DisplayTitle)
+	}
+	if bom.PricedLines == 0 || bom.MissingLines == 0 || bom.AskPriceLines == 0 {
+		t.Fatalf("expected priced, missing, and ask-price items: priced=%d missing=%d ask=%d", bom.PricedLines, bom.MissingLines, bom.AskPriceLines)
+	}
+	if bom.GrandTotalPKR <= bom.BaseTotalPKR {
+		t.Fatalf("expected adjusted total (%d) > base total (%d)", bom.GrandTotalPKR, bom.BaseTotalPKR)
+	}
+	if len(bom.VendorStops) == 0 {
+		t.Fatalf("expected grouped vendor stops")
+	}
+	t.Logf("HyperCube BOM (as of %s): %d total | %d priced | %d substitutes | %d ask-price | %d missing | Base=Rs %d | Infl=+Rs %d | Margin=+Rs %d | Total=Rs %d | Shops=%d",
+		bom.AsOfDate, bom.TotalLines, bom.PricedLines, bom.SubstituteLines, bom.AskPriceLines, bom.MissingLines,
+		bom.BaseTotalPKR, bom.InflationDeltaPKR, bom.MarginDeltaPKR, bom.GrandTotalPKR, len(bom.VendorStops))
+
+	// 4. Seller filter returns valid BOM
+	for _, f := range []string{"physical", "online"} {
+		fb, err := store.BuildProjectBOM("hypercube-3d-printer", f, time.Date(2026, 12, 28, 0, 0, 0, 0, time.UTC))
+		if err != nil || fb.SellerFilter != f || fb.GrandTotalPKR == 0 {
+			t.Fatalf("filter %q failed: total=%d err=%v", f, fb.GrandTotalPKR, err)
+		}
+	}
+
+	// 5. SSR + JSON API + discovery routes
+	for _, tc := range []struct {
+		path string
+		want string
+	}{
+		{"/projects", "HyperCube 3D Printer by Tech2C - Presented by Jiddat3D"},
+		{"/projects/hypercube-3d-printer", "https://www.thingiverse.com/thing:1752766"},
+		{"/projects/hypercube-3d-printer", "Build photos"},
+		{"/projects/hypercube-3d-printer", "Where to buy everything"},
+		{"/parts/endstop-mech-ramps", "/static/parts/photos/endstop-mech-ramps.jpg"},
+		{"/parts/bed-level-kit-m4", "/static/parts/photos/bed-level-kit-m4.jpg"},
+		{"/projects/hypercube-3d-printer?seller=physical", "Physical Karachi"},
+		{"/api/projects", "hypercube-3d-printer"},
+		{"/api/projects/hypercube-3d-printer", `"grand_total_pkr"`},
+		{"/sitemap.xml", "/projects/hypercube-3d-printer"},
+		{"/llms.txt", "/projects"},
+	} {
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, httptest.NewRequest("GET", tc.path, nil))
+		if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), tc.want) {
+			t.Fatalf("%s status=%d missing %q", tc.path, rec.Code, tc.want)
+		}
+	}
+
+	// Unknown project returns 404
+	rec404 := httptest.NewRecorder()
+	h.ServeHTTP(rec404, httptest.NewRequest("GET", "/projects/does-not-exist", nil))
+	if rec404.Code != http.StatusNotFound {
+		t.Fatalf("unknown project status=%d, want 404", rec404.Code)
 	}
 }

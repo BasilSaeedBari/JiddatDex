@@ -1,0 +1,301 @@
+{{define "content"}}
+{{$d := .Content}}
+<div class="std-page projects-page">
+  <div class="std-page-head">
+    <div>
+      <h1>Projects &amp; auto-generated BOM</h1>
+      <p class="subtitle">Pick a build to generate a live bill of materials, cheapest shops to buy from, and inflation-adjusted cost estimates from the latest JiddatDex data.</p>
+    </div>
+  </div>
+
+  <nav class="project-picker" aria-label="Select a project">
+    {{range $d.Projects}}
+    <a href="/projects/{{.Slug}}{{if and $d.Active (ne $d.Active.SellerFilter "all")}}?seller={{$d.Active.SellerFilter}}{{end}}"
+       class="project-pill {{if and $d.Active (eq $d.Active.Slug .Slug)}}is-active{{end}}">
+      <span class="project-pill-title">{{.Name}}</span>
+      <span class="project-pill-meta tnum">{{.MatchedLines}}/{{.TotalLines}} matched{{if .MissingLines}} &middot; {{.MissingLines}} missing{{end}}</span>
+    </a>
+    {{end}}
+  </nav>
+
+  {{with $d.Active}}
+  <section class="project-hero" aria-label="Selected project overview">
+    <div class="project-hero-top">
+      <div>
+        <h2 class="project-title">{{.DisplayTitle}}</h2>
+        <p class="project-desc">{{.Description}}</p>
+        <div class="vendor-meta-row">
+          {{if .BuildVolume}}<span class="meta-tag">Build volume: {{.BuildVolume}}</span>{{end}}
+          <span class="meta-tag">Inflation: <span class="tnum">{{printf "%.0f" .InflationRatePct}}%/yr</span> compound</span>
+          <span class="meta-tag">Safety margin: <span class="tnum">+{{printf "%.1f" .SafetyMarginPct}}%</span></span>
+          <span class="meta-tag">As of <time class="tnum" datetime="{{.AsOfDate}}">{{.AsOfDate}}</time></span>
+        </div>
+        {{if or .SourceURL .MakesURL}}
+        <div class="project-source-links">
+          {{if .SourceURL}}<a href="{{.SourceURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline">Original design (Thingiverse)</a>{{end}}
+          {{if .MakesURL}}<a href="{{.MakesURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline">Community makes &amp; photos</a>{{end}}
+        </div>
+        {{end}}
+      </div>
+
+      <div class="std-switch" role="group" aria-label="Filter where to buy">
+        <a href="/projects/{{.Slug}}" class="{{if eq .SellerFilter "all"}}is-active{{end}}">All sellers</a>
+        <a href="/projects/{{.Slug}}?seller=physical" class="{{if eq .SellerFilter "physical"}}is-active{{end}}">Physical Karachi</a>
+        <a href="/projects/{{.Slug}}?seller=online" class="{{if eq .SellerFilter "online"}}is-active{{end}}">Online PK</a>
+      </div>
+    </div>
+
+    <div class="bom-stats-grid" role="region" aria-label="Cost breakdown summary">
+      <div class="bom-stat">
+        <span class="bom-stat-label">Base subtotal (latest prices)</span>
+        <span class="bom-stat-value tnum">{{formatRS .BaseTotalPKR}}</span>
+        <span class="bom-stat-sub tnum">{{.PricedLines}} priced lines</span>
+      </div>
+      <div class="bom-stat">
+        <span class="bom-stat-label">Inflation (+{{printf "%.0f" .InflationRatePct}}%/yr)</span>
+        <span class="bom-stat-value tnum">+{{formatRS .InflationDeltaPKR}}</span>
+        <span class="bom-stat-sub">From each listing&rsquo;s check date</span>
+      </div>
+      <div class="bom-stat">
+        <span class="bom-stat-label">Safety margin (+{{printf "%.1f" .SafetyMarginPct}}%)</span>
+        <span class="bom-stat-value tnum">+{{formatRS .MarginDeltaPKR}}</span>
+        <span class="bom-stat-sub">Buffer for market drift</span>
+      </div>
+      <div class="bom-stat is-total">
+        <span class="bom-stat-label">Estimated total</span>
+        <span class="bom-stat-value tnum">{{formatRS .GrandTotalPKR}}</span>
+        <span class="bom-stat-sub tnum">Excludes {{.AskPriceLines}} ask-price &amp; {{.MissingLines}} missing</span>
+      </div>
+    </div>
+
+    <p class="price-disclaimer" role="note">
+      <strong>Estimate only:</strong> Each line uses the cheapest in-stock offer{{if eq .SellerFilter "physical"}} from physical Karachi shops (falling back to online when unavailable){{else if eq .SellerFilter "online"}} from online PK stores (falling back to Karachi walk-in when unavailable){{end}}, compounded at <strong>10% per year</strong> from its last-checked date plus a <strong>2.5% safety margin</strong>. Confirm live rates before buying.
+    </p>
+  </section>
+
+  {{if .Photos}}
+  <section class="bom-section" aria-label="Build photos">
+    <div class="pd-section-head">
+      <h2>Build photos</h2>
+      {{if .MakesURL}}<a href="{{.MakesURL}}" target="_blank" rel="noopener noreferrer" class="inline-link">See all community makes on Thingiverse</a>{{end}}
+    </div>
+    <div class="project-gallery">
+      {{range .Photos}}
+      <figure class="project-photo-card">
+        {{if .LinkURL}}<a href="{{.LinkURL}}" target="_blank" rel="noopener noreferrer">{{end}}
+        <img src="{{.URL}}" alt="{{if .Caption}}{{.Caption}}{{else}}HyperCube 3D Printer build photo{{end}}" loading="lazy" decoding="async">
+        {{if .LinkURL}}</a>{{end}}
+        {{if or .Caption .Credit}}
+        <figcaption class="project-photo-cap">
+          {{if .Caption}}<span>{{.Caption}}</span>{{end}}
+          {{if .Credit}}<span class="muted">{{if .Caption}} &middot; {{end}}{{.Credit}}</span>{{end}}
+        </figcaption>
+        {{end}}
+      </figure>
+      {{end}}
+    </div>
+  </section>
+  {{end}}
+
+  {{if or .MissingItems .AskPriceItems}}
+  <section class="bom-callout" aria-label="Parts missing or unpriced">
+    <div class="bom-callout-head">
+      <h2>Not included in the estimate (<span class="tnum">{{len .MissingItems}}</span> missing, <span class="tnum">{{len .AskPriceItems}}</span> ask price)</h2>
+      <a href="/submit" class="btn-outline">Submit missing parts</a>
+    </div>
+    {{if .MissingItems}}
+    <p class="bom-callout-sub">The following BOM parts have not been added to JiddatDex yet and are excluded from the PKR total:</p>
+    <ul class="bom-missing-list">
+      {{range .MissingItems}}
+      <li>
+        <strong>{{.Name}}</strong> <span class="tnum">(&times;{{formatQty .Qty}} {{.Unit}})</span>
+        {{if .Note}} &mdash; <span class="muted">{{.Note}}</span>{{end}}
+      </li>
+      {{end}}
+    </ul>
+    {{end}}
+    {{if .AskPriceItems}}
+    <p class="bom-callout-sub" style="margin-top:10px">These parts exist in JiddatDex without a current price (ask price / out of stock):</p>
+    <ul class="bom-missing-list">
+      {{range .AskPriceItems}}
+      <li>
+        <a href="/parts/{{.PartSlug}}"><strong>{{.Name}}</strong></a>
+        <span class="tnum">(&times;{{formatQty .Qty}} {{.Unit}})</span>
+        &mdash; <span class="muted">{{.VendorName}}{{if eq .Status "out_of_stock"}} (Out of stock){{else}} (Ask price){{end}}</span>
+      </li>
+      {{end}}
+    </ul>
+    {{end}}
+  </section>
+  {{end}}
+
+  <section class="bom-section" aria-label="Shopping list grouped by shop">
+    <div class="pd-section-head">
+      <h2>Where to buy everything (<span class="tnum">{{len .VendorStops}}</span> {{if eq (len .VendorStops) 1}}shop{{else}}shops{{end}})</h2>
+      <span class="muted">Grouped by cheapest selected offer per part</span>
+    </div>
+
+    <div class="vendor-stops-grid">
+      {{range .VendorStops}}
+      <article class="vendor-stop-card">
+        <div class="vendor-stop-head">
+          <div>
+            <div class="seller-name-row">
+              <a href="/vendors/{{.VendorID}}" class="seller-name">{{.VendorName}}</a>
+              {{if .Verified}}<span class="seller-verified">Verified</span>{{end}}
+            </div>
+            <div class="seller-market">{{if .IsPhysical}}{{.MarketArea}}{{else}}Online PK{{end}}</div>
+            {{if .Address}}<div class="seller-addr">{{.Address}}</div>{{end}}
+          </div>
+          <div class="vendor-stop-total">
+            <div class="tnum vendor-stop-amt">{{if .AdjTotalPKR}}{{formatRS .AdjTotalPKR}}{{else}}Ask price{{end}}</div>
+            <div class="muted tnum">{{.ItemCount}} {{if eq .ItemCount 1}}item{{else}}items{{end}}</div>
+          </div>
+        </div>
+
+        <ul class="vendor-stop-items">
+          {{range .Items}}
+          <li>
+            <a href="/parts/{{.PartSlug}}">{{.Name}}</a>
+            <span class="stop-item-right tnum">
+              &times;{{formatQty .Qty}} {{.Unit}} &middot;
+              {{if .LineAdjPKR}}{{formatRSVal .LineAdjPKR}}{{else if eq .Status "out_of_stock"}}OOS{{else}}Ask{{end}}
+            </span>
+          </li>
+          {{end}}
+        </ul>
+
+        {{if or .WhatsAppHref .MapsURL .WebsiteURL}}
+        <div class="seller-actions">
+          {{if .WhatsAppHref}}<a href="{{.WhatsAppHref}}" target="_blank" rel="noopener noreferrer" class="btn-wa">WhatsApp list</a>{{end}}
+          {{if .MapsURL}}<a href="{{.MapsURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline">Directions</a>{{end}}
+          {{if .WebsiteURL}}<a href="{{.WebsiteURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline">Website</a>{{end}}
+        </div>
+        {{end}}
+      </article>
+      {{end}}
+    </div>
+  </section>
+
+  <section class="bom-section" aria-label="Full bill of materials">
+    <div class="pd-section-head">
+      <h2>Full BOM breakdown (<span class="tnum">{{.TotalLines}}</span> lines)</h2>
+      <span class="muted"><span class="tnum">{{.SubstituteLines}}</span> close substitutes flagged</span>
+    </div>
+
+    {{range .Sections}}
+    <div class="bom-group">
+      <div class="bom-group-head">
+        <div>
+          <h3>{{.Name}}</h3>
+          {{if .Note}}<p class="bom-group-note">{{.Note}}</p>{{end}}
+        </div>
+        <div class="bom-group-subtotal tnum">
+          {{if .AdjTotalPKR}}
+          <span class="muted">Base {{formatRS .BaseTotalPKR}} &middot;</span>
+          <strong>Est. {{formatRS .AdjTotalPKR}}</strong>
+          {{else}}
+          <span class="muted">No priced items</span>
+          {{end}}
+        </div>
+      </div>
+
+      <div class="dir-table-wrap">
+        <table class="dir-table bom-table">
+          <thead>
+            <tr>
+              <th scope="col">BOM part</th>
+              <th scope="col" class="num">Qty</th>
+              <th scope="col">Match</th>
+              <th scope="col">Best shop</th>
+              <th scope="col" class="num">Base unit</th>
+              <th scope="col" class="num">Est. line total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{range .Items}}
+            <tr class="{{if eq .Status "missing"}}bom-row-missing{{end}}">
+              <td>
+                {{if .PartSlug}}
+                <a href="/parts/{{.PartSlug}}" class="bom-part-link">{{.Name}}</a>
+                {{else}}
+                <strong>{{.Name}}</strong>
+                {{end}}
+                <div class="seller-market">{{.BOMSpec}}</div>
+                {{if .Note}}<div class="seller-note">{{.Note}}</div>{{end}}
+              </td>
+              <td class="num tnum">{{formatQty .Qty}} <span class="muted">{{.Unit}}</span></td>
+              <td>
+                {{if eq .Status "missing"}}
+                  <span class="bom-badge is-missing">Missing</span>
+                {{else if eq .MatchType "substitute"}}
+                  <span class="bom-badge is-sub">Substitute</span>
+                {{else}}
+                  <span class="bom-badge is-exact">Exact</span>
+                {{end}}
+                {{if eq .Status "ask_price"}}<span class="state-tag">Ask price</span>{{end}}
+                {{if eq .Status "out_of_stock"}}<span class="state-tag">Out of stock</span>{{end}}
+                {{if .FallbackSeller}}<div class="seller-market">Fallback channel</div>{{end}}
+              </td>
+              <td>
+                {{if .VendorID}}
+                <a href="/vendors/{{.VendorID}}" class="seller-name">{{.VendorName}}</a>
+                <div class="seller-market">{{.MarketArea}}{{if .SurveyedDate}} &middot; <time class="tnum" datetime="{{.SurveyedDate}}">{{.SurveyedDate}}</time>{{end}}</div>
+                {{else}}
+                <span class="muted">Not in catalog</span>
+                {{end}}
+              </td>
+              <td class="num tnum">
+                {{if .UnitBasePKR}}
+                {{formatRSVal .UnitBasePKR}}
+                <div class="seller-market">+{{printf "%.1f" .InflationPct}}% infl.</div>
+                {{else}}
+                <span class="muted">&mdash;</span>
+                {{end}}
+              </td>
+              <td class="num tnum">
+                {{if .LineAdjPKR}}
+                <strong>{{formatRSVal .LineAdjPKR}}</strong>
+                <div class="seller-market">Base {{formatRSVal .LineBasePKR}}</div>
+                {{else if eq .Status "ask_price"}}
+                <span class="muted">Ask price</span>
+                {{else if eq .Status "out_of_stock"}}
+                <span class="muted">OOS</span>
+                {{else}}
+                <span class="muted">&mdash;</span>
+                {{end}}
+              </td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {{end}}
+  </section>
+
+  {{with .PrintSettings}}
+  <section class="bom-section" aria-label="3D print settings">
+    <div class="print-box">
+      <h2>3D print settings &amp; quantities</h2>
+      <div class="vendor-meta-row" style="margin-top:8px">
+        <span class="meta-tag">Perimeters: {{.Perimeters}}</span>
+        <span class="meta-tag">Top/bottom layers: {{.TopBottomLayers}}</span>
+        <span class="meta-tag">Layer height: {{.LayerHeight}}</span>
+        <span class="meta-tag">Infill: {{.Infill}}</span>
+        <span class="meta-tag">Supports: {{.Supports}}</span>
+        <span class="meta-tag">Filament assumed: <span class="tnum">{{formatQty .FilamentKG}} kg</span></span>
+      </div>
+      {{if .Note}}<p class="bom-group-note" style="margin-top:10px">{{.Note}}</p>{{end}}
+      {{if .MultiPrintParts}}
+      <h3 style="margin:12px 0 6px;font-size:14px">Print 1 of everything except:</h3>
+      <ul class="print-parts-grid tnum">
+        {{range .MultiPrintParts}}<li>{{.}}</li>{{end}}
+      </ul>
+      {{end}}
+    </div>
+  </section>
+  {{end}}
+  {{end}}
+</div>
+{{end}}
