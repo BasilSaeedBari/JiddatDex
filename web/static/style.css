@@ -2320,3 +2320,41 @@ a {
 .bom-table time {
   white-space: nowrap;
 }
+
+.project-pill-diff {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 1px;
+}
+.diff-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.diff-wrenches {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  line-height: 1;
+}
+.wrench-svg.wrench-empty {
+  color: #C3C8C4;
+}
+.project-pill.is-active .wrench-svg.wrench-empty {
+  color: rgba(21, 24, 27, 0.24);
+}
+.diff-lvl-1 .wrench-filled,
+.diff-lvl-2 .wrench-filled {
+  color: #0E5A45;
+}
+.diff-lvl-3 .wrench-filled {
+  color: #B45309;
+}
+.diff-lvl-4 .wrench-filled,
+.diff-lvl-5 .wrench-filled {
+  color: #B42318;
+}

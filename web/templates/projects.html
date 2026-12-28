@@ -13,6 +13,7 @@
     <a href="/projects/{{.Slug}}{{if and $d.Active (ne $d.Active.SellerFilter "all")}}?seller={{$d.Active.SellerFilter}}{{end}}"
        class="project-pill {{if and $d.Active (eq $d.Active.Slug .Slug)}}is-active{{end}}">
       <span class="project-pill-title">{{.Name}}</span>
+      <span class="project-pill-diff">{{difficultyWrenches .Difficulty}} <span>{{.DifficultyLabel}}</span></span>
       <span class="project-pill-meta tnum">{{.MatchedLines}}/{{.TotalLines}} matched{{if .MissingLines}} &middot; {{.MissingLines}} missing{{end}}</span>
     </a>
     {{end}}
@@ -25,6 +26,7 @@
         <h2 class="project-title">{{.DisplayTitle}}</h2>
         <p class="project-desc">{{.Description}}</p>
         <div class="vendor-meta-row">
+          <span class="meta-tag diff-tag">{{difficultyWrenches .Difficulty}} <strong>{{.DifficultyLabel}}</strong> <span class="tnum">({{.Difficulty}}/5)</span></span>
           {{if .BuildVolume}}<span class="meta-tag">Build volume: {{.BuildVolume}}</span>{{end}}
           <span class="meta-tag">Inflation: <span class="tnum">{{printf "%.0f" .InflationRatePct}}%/yr</span> compound</span>
           <span class="meta-tag">Safety margin: <span class="tnum">+{{printf "%.1f" .SafetyMarginPct}}%</span></span>
@@ -32,7 +34,7 @@
         </div>
         {{if or .SourceURL .MakesURL}}
         <div class="project-source-links">
-          {{if .SourceURL}}<a href="{{.SourceURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline">Original design (Thingiverse)</a>{{end}}
+          {{if .SourceURL}}<a href="{{.SourceURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline">{{if .SourceLabel}}{{.SourceLabel}}{{else}}Original design{{end}}</a>{{end}}
           {{if .MakesURL}}<a href="{{.MakesURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline">Community makes &amp; photos</a>{{end}}
         </div>
         {{end}}

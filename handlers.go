@@ -121,7 +121,8 @@ func NewServer(store *Store, adminToken, baseURL string) (*Server, error) {
 			}
 			return fmt.Sprintf("Rs %s", formatInt(*p))
 		},
-		"formatQty": formatQty,
+		"formatQty":          formatQty,
+		"difficultyWrenches": difficultyWrenchesSVG,
 		"priceRange": func(minP, maxP *int) string {
 			return formatPartPrice(minP, maxP, false, true)
 		},
@@ -1055,4 +1056,20 @@ func categoryIconSVG(slug string) template.HTML {
 		paths = `<rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4M18 9h4m-4 6h4"/>`
 	}
 	return template.HTML(`<svg class="cat-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` + paths + `</svg>`)
+}
+
+func difficultyWrenchesSVG(level int) template.HTML {
+	level = clampDifficulty(level)
+	label := difficultyLabel(level)
+	var b strings.Builder
+	fmt.Fprintf(&b, `<span class="diff-wrenches diff-lvl-%d" role="img" aria-label="Difficulty %d of 5: %s">`, level, level, label)
+	for i := 1; i <= 5; i++ {
+		cls := "wrench-empty"
+		if i <= level {
+			cls = "wrench-filled"
+		}
+		fmt.Fprintf(&b, `<svg class="wrench-svg %s" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="none" aria-hidden="true"><path d="M21.7 6.3a1 1 0 0 0-1.4 0l-2.6 2.6-2.6-2.6 2.6-2.6a1 1 0 0 0 0-1.4 6 6 0 0 0-7.6 7.5L3.3 16.6a2.1 2.1 0 1 0 3 3l6.8-6.8a6 6 0 0 0 7.5-7.6z"/></svg>`, cls)
+	}
+	b.WriteString(`</span>`)
+	return template.HTML(b.String())
 }

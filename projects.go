@@ -59,8 +59,10 @@ type ProjectDef struct {
 	Author        string              `json:"author"`
 	PresentedBy   string              `json:"presented_by"`
 	DisplayTitle  string              `json:"display_title"`
+	Difficulty    int                 `json:"difficulty"` // 1=Beginner .. 5=Expert
 	BuildVolume   string              `json:"build_volume"`
 	SourceURL     string              `json:"source_url,omitempty"`
+	SourceLabel   string              `json:"source_label,omitempty"`
 	MakesURL      string              `json:"makes_url,omitempty"`
 	Photos        []ProjectPhoto      `json:"photos,omitempty"`
 	Description   string              `json:"description"`
@@ -71,8 +73,10 @@ type ProjectDef struct {
 type ProjectSummary struct {
 	Slug         string `json:"slug"`
 	Name         string `json:"name"`
-	DisplayTitle string `json:"display_title"`
-	BuildVolume  string `json:"build_volume"`
+	DisplayTitle    string `json:"display_title"`
+	Difficulty      int    `json:"difficulty"`
+	DifficultyLabel string `json:"difficulty_label"`
+	BuildVolume     string `json:"build_volume"`
 	Description  string `json:"description"`
 	TotalLines   int    `json:"total_lines"`
 	MatchedLines int    `json:"matched_lines"`
@@ -150,8 +154,11 @@ type ComputedProjectBOM struct {
 	Author            string               `json:"author"`
 	PresentedBy       string               `json:"presented_by"`
 	DisplayTitle      string               `json:"display_title"`
+	Difficulty        int                  `json:"difficulty"`
+	DifficultyLabel   string               `json:"difficulty_label"`
 	BuildVolume       string               `json:"build_volume"`
 	SourceURL         string               `json:"source_url,omitempty"`
+	SourceLabel       string               `json:"source_label,omitempty"`
 	MakesURL          string               `json:"makes_url,omitempty"`
 	Photos            []ProjectPhoto       `json:"photos,omitempty"`
 	Description       string               `json:"description"`
@@ -209,17 +216,44 @@ func ListProjectSummaries() ([]ProjectSummary, error) {
 			}
 		}
 		out = append(out, ProjectSummary{
-			Slug:         p.Slug,
-			Name:         p.Name,
-			DisplayTitle: p.DisplayTitle,
-			BuildVolume:  p.BuildVolume,
-			Description:  p.Description,
-			TotalLines:   total,
-			MatchedLines: matched,
-			MissingLines: missing,
+			Slug:            p.Slug,
+			Name:            p.Name,
+			DisplayTitle:    p.DisplayTitle,
+			Difficulty:      clampDifficulty(p.Difficulty),
+			DifficultyLabel: difficultyLabel(p.Difficulty),
+			BuildVolume:     p.BuildVolume,
+			Description:     p.Description,
+			TotalLines:      total,
+			MatchedLines:    matched,
+			MissingLines:    missing,
 		})
 	}
 	return out, nil
+}
+
+func clampDifficulty(level int) int {
+	if level < 1 {
+		return 1
+	}
+	if level > 5 {
+		return 5
+	}
+	return level
+}
+
+func difficultyLabel(level int) string {
+	switch clampDifficulty(level) {
+	case 1:
+		return "Beginner"
+	case 2:
+		return "Easy"
+	case 3:
+		return "Intermediate"
+	case 4:
+		return "Hard"
+	default:
+		return "Expert"
+	}
 }
 
 // adjustPrice applies compound annual inflation from surveyedDate to asOf, then the safety margin.
@@ -345,8 +379,11 @@ func (s *Store) BuildProjectBOM(slug, sellerFilter string, asOf time.Time) (*Com
 		Author:           def.Author,
 		PresentedBy:      def.PresentedBy,
 		DisplayTitle:     def.DisplayTitle,
+		Difficulty:       clampDifficulty(def.Difficulty),
+		DifficultyLabel:  difficultyLabel(def.Difficulty),
 		BuildVolume:      def.BuildVolume,
 		SourceURL:        def.SourceURL,
+		SourceLabel:      def.SourceLabel,
 		MakesURL:         def.MakesURL,
 		Photos:           def.Photos,
 		Description:      def.Description,

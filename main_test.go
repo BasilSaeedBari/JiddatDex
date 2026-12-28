@@ -581,7 +581,34 @@ func TestProjectsAndHyperCubeBOM(t *testing.T) {
 		}
 	}
 
-	// 5. SSR + JSON API + discovery routes
+	// 5. All projects compute cleanly and return HTTP 200 on SSR + API
+	asOf := time.Date(2026, 12, 28, 0, 0, 0, 0, time.UTC)
+	if len(defs) != 21 {
+		t.Fatalf("expected 21 projects, got %d", len(defs))
+	}
+	for _, p := range defs {
+		if p.Difficulty < 1 || p.Difficulty > 5 {
+			t.Fatalf("project %s has invalid difficulty %d (want 1..5)", p.Slug, p.Difficulty)
+		}
+		pb, err := store.BuildProjectBOM(p.Slug, "all", asOf)
+		if err != nil {
+			t.Fatalf("BuildProjectBOM(%s): %v", p.Slug, err)
+		}
+		t.Logf("Project [%d/5 %-12s] %-32s | %2d/%2d priced | %2d missing | Base=Rs %6d | Total=Rs %6d",
+			pb.Difficulty, pb.DifficultyLabel, pb.Slug, pb.PricedLines, pb.TotalLines, pb.MissingLines, pb.BaseTotalPKR, pb.GrandTotalPKR)
+		for _, path := range []string{"/projects/" + p.Slug, "/api/projects/" + p.Slug} {
+			rec := httptest.NewRecorder()
+			h.ServeHTTP(rec, httptest.NewRequest("GET", path, nil))
+			if rec.Code != http.StatusOK {
+				t.Fatalf("%s status=%d", path, rec.Code)
+			}
+			if strings.HasPrefix(path, "/projects/") && !strings.Contains(rec.Body.String(), "diff-wrenches") {
+				t.Fatalf("%s missing difficulty wrench indicator", path)
+			}
+		}
+	}
+
+	// 6. SSR + JSON API + discovery routes
 	for _, tc := range []struct {
 		path string
 		want string
@@ -590,12 +617,23 @@ func TestProjectsAndHyperCubeBOM(t *testing.T) {
 		{"/projects/hypercube-3d-printer", "https://www.thingiverse.com/thing:1752766"},
 		{"/projects/hypercube-3d-printer", "Build photos"},
 		{"/projects/hypercube-3d-printer", "Where to buy everything"},
+		{"/projects/4-axis-cnc-hot-wire-foam-cutter", "https://www.instructables.com/4-Axis-CNC-Hot-wire-Foam-Cutter-ArduinoRamps14/"},
+		{"/projects/bottle-to-filament-machine", "https://www.instructables.com/Marlin-Based-Bottle-to-Filament-Machine/"},
+		{"/projects/multicolor-drawbot", "https://www.instructables.com/Multicolor-DrawBot/"},
+		{"/projects/kinetic-sand-table", "https://www.instructables.com/Sand-Table/"},
+		{"/projects/digital-electronic-load-30w", "https://www.instructables.com/I-Made-a-30W-Digitally-Controlled-Electronic-Load/"},
+		{"/projects/esp32s3-cam-rc-car", "https://www.instructables.com/ESP32S3-CAM-RC-Car/"},
+		{"/projects/nema17-peristaltic-pump", "https://www.instructables.com/NEMA-17-Peristaltic-Pump/"},
+		{"/projects/split-flap-display", "https://www.instructables.com/Split-Flap-Assembly-and-Design/"},
+		{"/projects/zvs-induction-heater", "https://www.instructables.com/How-to-Make-Small-Induction-Heater/"},
+		{"/projects/inverter-150w-sg3525", "https://www.instructables.com/How-to-Build-a-150W-Inverter-Using-SG3525-and-IRF3205/"},
 		{"/parts/endstop-mech-ramps", "/static/parts/photos/endstop-mech-ramps.jpg"},
 		{"/parts/bed-level-kit-m4", "/static/parts/photos/bed-level-kit-m4.jpg"},
 		{"/projects/hypercube-3d-printer?seller=physical", "Physical Karachi"},
 		{"/api/projects", "hypercube-3d-printer"},
 		{"/api/projects/hypercube-3d-printer", `"grand_total_pkr"`},
 		{"/sitemap.xml", "/projects/hypercube-3d-printer"},
+		{"/sitemap.xml", "/projects/bottle-to-filament-machine"},
 		{"/llms.txt", "/projects"},
 	} {
 		rec := httptest.NewRecorder()

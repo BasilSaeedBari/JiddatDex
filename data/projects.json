@@ -6,8 +6,10 @@
       "author": "Tech2C",
       "presented_by": "Jiddat3D",
       "display_title": "HyperCube 3D Printer by Tech2C - Presented by Jiddat3D",
+      "difficulty": 4,
       "build_volume": "200 × 200 × 155 mm",
       "source_url": "https://www.thingiverse.com/thing:1752766",
+      "source_label": "Original design (Thingiverse)",
       "makes_url": "https://www.thingiverse.com/makes?thing_id=1752766",
       "photos": [
         {
@@ -457,6 +459,1753 @@
           ]
         }
       ]
-    }
-  ]
+    },
+    {
+      "slug": "4-axis-cnc-hot-wire-foam-cutter",
+      "name": "4-Axis CNC Hot-Wire Foam Cutter",
+      "author": "rahulsrajan",
+      "presented_by": "Jiddat3D",
+      "display_title": "4-Axis CNC Hot-Wire Foam Cutter (Arduino + RAMPS)",
+      "difficulty": 3,
+      "build_volume": "2-tower independent XY/UV",
+      "source_url": "https://www.instructables.com/4-Axis-CNC-Hot-wire-Foam-Cutter-ArduinoRamps14/",
+      "source_label": "Build guide (Instructables)",
+      "description": "Independent 4-axis hot-wire CNC cutter for RC wings, architectural models, and custom foam packaging. Core controller, steppers, drivers, smooth rods, leadscrews, and PSU are all sourced from JiddatDex; just add plywood/MDF and nichrome wire locally.",
+      "sections": [
+        {
+          "name": "Electronics & Control",
+          "note": "RAMPS 1.6 is a drop-in upgrade for the original RAMPS 1.4 shield specified in the guide.",
+          "items": [
+            {
+              "name": "Arduino Mega 2560 R3",
+              "bom_spec": "1 × Arduino Mega 2560",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "arduino-mega-2560-module-dev-board",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "RAMPS 1.6 Shield",
+              "bom_spec": "1 × RAMPS 1.4/1.6 CNC/3DP shield",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "ramps-1-6-module-dev-board",
+              "match_type": "substitute",
+              "note": "RAMPS 1.6 is pin-compatible with RAMPS 1.4 used in the Instructables guide."
+            },
+            {
+              "name": "A4988 Stepper Motor Drivers",
+              "bom_spec": "4 × A4988 (or DRV8825) drivers",
+              "qty": 4,
+              "unit": "pcs",
+              "part_slug": "a4988-module-dev-board",
+              "match_type": "exact",
+              "note": "DRV8825 also available in catalog if you want finer microstepping."
+            },
+            {
+              "name": "NEMA 17 Stepper Motors",
+              "bom_spec": "4 × NEMA 17 (X, Y, U, V axes)",
+              "qty": 4,
+              "unit": "pcs",
+              "part_slug": "nema17",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "12V 30A 360W Switching Power Supply (SMPS)",
+              "bom_spec": "1 × 12V DC power supply",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "smps-12v-30a-module-dev-board",
+              "match_type": "exact",
+              "note": "Plenty of headroom for 4 steppers plus hot-wire heating."
+            }
+          ]
+        },
+        {
+          "name": "Linear Motion & Hardware",
+          "note": "Two independent towers driven by smooth rods, LM8UU bearings, and leadscrews.",
+          "items": [
+            {
+              "name": "8mm Smooth Rods (cut from 3m bar)",
+              "bom_spec": "2 × 500mm + 2 × 250mm Ø8mm smooth rods (1,500mm total)",
+              "qty": 1,
+              "unit": "3m bar",
+              "part_slug": "rod-8mm-ss",
+              "match_type": "substitute",
+              "note": "Full 3,000mm stainless steel rod covers all 4 axis shafts with extra left over."
+            },
+            {
+              "name": "LM8UU 8mm Linear Bearings",
+              "bom_spec": "12 × LM8UU linear bearings",
+              "qty": 12,
+              "unit": "pcs",
+              "part_slug": "lm8uu",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "T8 300mm Lead Screws with Brass Nuts",
+              "bom_spec": "2 × leadscrews (for tower vertical/horizontal travel)",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "t8-leadscrew-300",
+              "match_type": "substitute",
+              "note": "Replaces M8 threaded rod from the original guide for smoother, low-backlash motion. Use longer rods if you want >300mm travel."
+            },
+            {
+              "name": "5 × 8mm Flexible Shaft Couplers",
+              "bom_spec": "2 × 5mm-to-8mm shaft couplers",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "coupler-5x8",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "M3 × 12mm Socket Head Bolts",
+              "bom_spec": "30 × M3 fasteners for steppers & mounts",
+              "qty": 30,
+              "unit": "pcs",
+              "part_slug": "m3-shcs-12mm",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "M5 × 10mm Socket Head Bolts",
+              "bom_spec": "20 × M5 fasteners for frame assembly",
+              "qty": 20,
+              "unit": "pcs",
+              "part_slug": "m5-shcs-10mm",
+              "match_type": "exact",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "name": "Local Frame & Hot-Wire Tooling (Not in Catalog)",
+          "note": "Easy walk-in items from Karachi timber and appliance-repair markets.",
+          "items": [
+            {
+              "name": "12mm Plywood / MDF Sheet (for 2 towers & base)",
+              "bom_spec": "12mm sheet cut to tower plans",
+              "qty": 1,
+              "unit": "sheet",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Buy locally at timber/hardware markets; laser or jigsaw cut."
+            },
+            {
+              "name": "28–32 AWG Nichrome Heating Wire",
+              "bom_spec": "1 spool nichrome resistance wire",
+              "qty": 1,
+              "unit": "spool",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Available at heater/appliance repair shops in Saddar/Bolton Market."
+            },
+            {
+              "name": "Hot-Wire Current / PWM Dimmer Control",
+              "bom_spec": "1 × 12V PWM dimmer or constant-current supply",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Controls wire temperature safely for different foam densities."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bottle-to-filament-machine",
+      "name": "Bottle-to-Filament Machine",
+      "author": "tuenhidiy",
+      "presented_by": "Jiddat3D",
+      "display_title": "Marlin-Based Bottle-to-Filament Machine",
+      "difficulty": 3,
+      "build_volume": "1.75mm PET ribbon pultruder",
+      "source_url": "https://www.instructables.com/Marlin-Based-Bottle-to-Filament-Machine/",
+      "source_label": "Build guide (Instructables)",
+      "description": "Recycles free PET soda bottles into printable 1.75mm filament using Marlin temperature control. Almost the entire electronics, hotend, and 2020 V-slot frame is already in JiddatDex.",
+      "sections": [
+        {
+          "name": "Electronics & Heating",
+          "note": "Uses Arduino Mega + RAMPS 1.6 + LCD2004 running Marlin for PID hotend control.",
+          "items": [
+            {
+              "name": "Arduino Mega 2560 R3",
+              "bom_spec": "1 × Arduino Mega 2560",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "arduino-mega-2560-module-dev-board",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "RAMPS 1.6 Control Shield",
+              "bom_spec": "1 × RAMPS 1.6 board",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "ramps-1-6-module-dev-board",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "LCD 2004 Display with SD Slot",
+              "bom_spec": "1 × LCD2004 controller + cables",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "lcd-2004-sd-module-dev-board",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "NEMA 17 Stepper Motors",
+              "bom_spec": "2 × NEMA 17 puller/spooler motors",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "nema17",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "A4988 Stepper Motor Drivers",
+              "bom_spec": "2 × A4988 drivers",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "a4988-module-dev-board",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "MK8 Aluminum Heater Block",
+              "bom_spec": "1 × MK7/MK8 heater block",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "heater-block-mk8",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "12V 40W Ceramic Heater Cartridge",
+              "bom_spec": "1 × 12V 40W cartridge heater",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "heater-cartridge-12v-40w",
+              "match_type": "exact",
+              "note": "70W cartridge (heater-cartridge-12v-70w) also available for faster heat-up."
+            },
+            {
+              "name": "100K NTC Thermistor (1 m cable)",
+              "bom_spec": "1 × 100K NTC glass thermistor",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "thermistor-100k-ntc-1m",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "0.4mm MK3 Brass Nozzle (to drill out)",
+              "bom_spec": "1 × brass nozzle drilled to ~1.7–1.75mm",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "nozzle-mk3-04",
+              "match_type": "substitute",
+              "note": "Drill out the orifice cleanly to 1.7–1.75mm for pultruding PET ribbon."
+            },
+            {
+              "name": "12V 30A 360W Switching Power Supply (SMPS)",
+              "bom_spec": "1 × 12V DC PSU",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "smps-12v-30a-module-dev-board",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "14 AWG Silicone Power Wire",
+              "bom_spec": "2 m red/black power cable",
+              "qty": 2,
+              "unit": "m",
+              "part_slug": "wire-14awg-silicone",
+              "match_type": "exact",
+              "note": "Ask price (POR) at Regal Electronics Market."
+            }
+          ]
+        },
+        {
+          "name": "2020 V-Slot Frame & Belt Drive",
+          "note": "Frame cut list: 2×400mm + 3×200mm + 1×250mm + 2×100mm = 1,850mm (6.07 ft).",
+          "items": [
+            {
+              "name": "2020 V-Slot / T-Slot Aluminium Extrusion",
+              "bom_spec": "1,850mm total cut list (6.07 ft)",
+              "qty": 7,
+              "unit": "ft",
+              "part_slug": "ext-2020-vslot",
+              "match_type": "exact",
+              "note": "Rounded up to 7 ft for saw kerf allowance."
+            },
+            {
+              "name": "M5 T-Slot Nuts (2020)",
+              "bom_spec": "30 × M5 T-nuts",
+              "qty": 30,
+              "unit": "pcs",
+              "part_slug": "tnut-m5-2020",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "2020 L-Corner Brackets",
+              "bom_spec": "10 × 2020 corner brackets",
+              "qty": 10,
+              "unit": "pcs",
+              "part_slug": "bracket-2020-l",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "GT2 6mm Timing Belt",
+              "bom_spec": "2 × 400mm closed loops (800mm total)",
+              "qty": 3,
+              "unit": "ft",
+              "part_slug": "gt2-belt-6mm",
+              "match_type": "substitute",
+              "note": "Open belt listed; splice or adjust idler tension to replace 2×400mm closed loops."
+            },
+            {
+              "name": "GT2 20T Timing Pulleys",
+              "bom_spec": "2 × 16T GT2 drive pulleys",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "gt2-pulley-20t",
+              "match_type": "substitute",
+              "note": "20T instead of 16T; adjust puller speed/steps in Marlin."
+            }
+          ]
+        },
+        {
+          "name": "Local Bazaar & Spool Parts (Not in Catalog)",
+          "note": "Inexpensive items available at local bearing, sanitary, and hardware markets.",
+          "items": [
+            {
+              "name": "GT2 60T / 80T Large Driven Pulleys",
+              "bom_spec": "2 × large GT2 reduction pulleys",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Can be 3D printed directly in PLA+/PETG."
+            },
+            {
+              "name": "608ZZ Bearings & Short 5mm/8mm Shafts",
+              "bom_spec": "5 × 8×22×7mm (608ZZ) bearings + 100/150/200mm shafts",
+              "qty": 1,
+              "unit": "set",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "608ZZ skate bearings are ubiquitous in Karachi bearing markets."
+            },
+            {
+              "name": "PTFE Tube (2mm ID × 4mm OD, 1 m)",
+              "bom_spec": "1 m Bowden PTFE guide tube",
+              "qty": 1,
+              "unit": "m",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Not listed separately in JiddatDex yet."
+            },
+            {
+              "name": "PVC Pipes, End Caps & Utility Blade (Bottle Cutter)",
+              "bom_spec": "Ø49mm pipe, Ø21/42/114mm end caps, wood/acrylic base, razor blade",
+              "qty": 1,
+              "unit": "set",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Cheap walk-in items from any local sanitary/hardware store."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "multicolor-drawbot",
+      "name": "Multicolor DrawBot (Pen Plotter)",
+      "author": "Instructables Community",
+      "presented_by": "Jiddat3D",
+      "display_title": "Multicolor DrawBot — CoreXY Pen Plotter with Homing",
+      "difficulty": 2,
+      "build_volume": "CoreXY A3/A4 drawing area",
+      "source_url": "https://www.instructables.com/Multicolor-DrawBot/",
+      "source_label": "Build guide (Instructables)",
+      "description": "Beginner-friendly CoreXY pen plotter with homing switches and servo pen lift. Nearly all motion, bearings, endstops, controller, and filament are already in JiddatDex.",
+      "sections": [
+        {
+          "name": "Electronics & Control",
+          "note": "Arduino Uno R3 + CNC Shield V3 runs GRBL with servo pen-lift. Tip: swap Uno + CNC Shield for Mega 2560 + RAMPS 1.6 if you prefer all in-catalog electronics.",
+          "items": [
+            {
+              "name": "Arduino Uno R3",
+              "bom_spec": "1 × Arduino Uno R3",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "arduino-uno-r3-module-dev-board",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "A4988 Stepper Motor Drivers",
+              "bom_spec": "2 × A4988 drivers",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "a4988-module-dev-board",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "NEMA 17 Stepper Motors",
+              "bom_spec": "2 × NEMA 17 steppers (CoreXY)",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "nema17",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "Mechanical Endstop Limit Switches",
+              "bom_spec": "2 × homing limit switches",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "endstop-mech-ramps",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "Arduino CNC Shield V3 (GRBL)",
+              "bom_spec": "1 × CNC Shield V3 for Uno",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Not in catalog yet. Alternatively swap Uno + shield for Arduino Mega 2560 + RAMPS 1.6."
+            },
+            {
+              "name": "SG90 Micro Servo (pen lift)",
+              "bom_spec": "1 × SG90 9g servo motor",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Easy local hobby-shop purchase (~Rs 300–450)."
+            }
+          ]
+        },
+        {
+          "name": "CoreXY Motion, Hardware & Printed Parts",
+          "note": "One 3m 8mm rod easily covers all 4 gantry shafts (2×500mm + 2×400mm = 1,800mm).",
+          "items": [
+            {
+              "name": "GT2 6mm Timing Belt",
+              "bom_spec": "2 m GT2 6mm belt (6.56 ft)",
+              "qty": 7,
+              "unit": "ft",
+              "part_slug": "gt2-belt-6mm",
+              "match_type": "exact",
+              "note": "Rounded up to 7 ft."
+            },
+            {
+              "name": "GT2 20T Timing Pulleys",
+              "bom_spec": "2 × GT2 16T pulleys",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "gt2-pulley-20t",
+              "match_type": "substitute",
+              "note": "20T instead of 16T; adjust steps/mm in GRBL."
+            },
+            {
+              "name": "8mm Smooth Rods (cut from 3m bar)",
+              "bom_spec": "2 × 500mm + 2 × 400mm Ø8mm smooth rods",
+              "qty": 1,
+              "unit": "3m bar",
+              "part_slug": "rod-8mm-ss",
+              "match_type": "exact",
+              "note": "1 full 3,000mm rod covers all 1,800mm with extra left over."
+            },
+            {
+              "name": "LM8UU 8mm Linear Bearings",
+              "bom_spec": "8 × LM8UU linear bearings",
+              "qty": 8,
+              "unit": "pcs",
+              "part_slug": "lm8uu",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "623ZZ Idler Ball Bearings",
+              "bom_spec": "5 × 624ZZ idler bearings",
+              "qty": 5,
+              "unit": "pcs",
+              "part_slug": "623zz",
+              "match_type": "substitute",
+              "note": "Uses 623ZZ (3mm ID, M3 bolt) instead of 624ZZ (4mm ID)."
+            },
+            {
+              "name": "M3 × 10mm Socket Head Bolts",
+              "bom_spec": "30 × M3 fasteners",
+              "qty": 30,
+              "unit": "pcs",
+              "part_slug": "m3-shcs-10mm",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "M3 Hex Nuts",
+              "bom_spec": "20 × M3 hex nuts",
+              "qty": 20,
+              "unit": "pcs",
+              "part_slug": "m3-hex-nut",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "6\" Cable Ties (pack)",
+              "bom_spec": "1 pack small zip ties",
+              "qty": 1,
+              "unit": "pack",
+              "part_slug": "um-cable-tie-6in",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "1.75mm PLA+ Filament (1 kg)",
+              "bom_spec": "1 spool for DrawBot printed parts",
+              "qty": 1,
+              "unit": "kg spool",
+              "part_slug": "pla-plus-1kg",
+              "match_type": "exact",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "name": "Local Bazaar Add-Ons (Not in Catalog)",
+          "note": "Cheap hardware items available anywhere in Karachi.",
+          "items": [
+            {
+              "name": "M8 Threaded Rod (530mm) + 4× M8 Nuts",
+              "bom_spec": "1 × M8 threaded rod + 4 nuts",
+              "qty": 1,
+              "unit": "set",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Standard local hardware shop item."
+            },
+            {
+              "name": "12V 2A–5A Power Adapter + Multicolor Pen",
+              "bom_spec": "12V DC plug adapter, ribbon cable, salvaged CD-ROM 3mm rods, pen",
+              "qty": 1,
+              "unit": "set",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Can reuse old laptop/CCTV 12V brick and dead CD/DVD drive rods."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kinetic-sand-table",
+      "name": "Kinetic Sand Table",
+      "author": "Instructables Community",
+      "presented_by": "Jiddat3D",
+      "display_title": "Kinetic Sand Table (Silent CoreXY)",
+      "difficulty": 3,
+      "build_volume": "Coffee-table / desktop sand bed",
+      "source_url": "https://www.instructables.com/Sand-Table/",
+      "source_label": "Build guide (Instructables)",
+      "description": "Mesmerizing Sisyphus-style sand table that draws continuous geometric patterns using a hidden magnet on a silent TMC2208 CoreXY gantry. Swaps expensive MGN12H rails for locally stocked 8mm smooth rods and LM8UU bearings.",
+      "sections": [
+        {
+          "name": "Silent CoreXY Motion & Electronics",
+          "note": "Uses TMC2208 drivers for whisper-quiet operation in a room or exhibition booth.",
+          "items": [
+            {
+              "name": "Arduino Uno R3",
+              "bom_spec": "1 × Arduino Uno (or ESP32 for Wi-Fi)",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "arduino-uno-r3-module-dev-board",
+              "match_type": "exact",
+              "note": "Can swap for ESP32 (esp32-module-dev-board) for web/pattern control."
+            },
+            {
+              "name": "TMC2208 Silent Stepper Drivers",
+              "bom_spec": "2 × TMC2208 silent drivers",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "tmc2208-module-dev-board",
+              "match_type": "exact",
+              "note": "Drop down to A4988 if building on a tighter budget."
+            },
+            {
+              "name": "NEMA 17 Stepper Motors",
+              "bom_spec": "2 × NEMA 17 steppers",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "nema17",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "Mechanical Endstop Limit Switches",
+              "bom_spec": "2 × X/Y homing switches",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "endstop-mech-ramps",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "GT2 6mm Timing Belt",
+              "bom_spec": "~4 m GT2 belt for CoreXY loop (13.1 ft)",
+              "qty": 14,
+              "unit": "ft",
+              "part_slug": "gt2-belt-6mm",
+              "match_type": "exact",
+              "note": "Rounded up to 14 ft."
+            },
+            {
+              "name": "GT2 20T Timing Pulleys",
+              "bom_spec": "2 × GT2 20T drive pulleys (5mm bore)",
+              "qty": 2,
+              "unit": "pcs",
+              "part_slug": "gt2-pulley-20t",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "F623ZZ Flanged Idler Bearings",
+              "bom_spec": "4 × flanged belt idlers",
+              "qty": 4,
+              "unit": "pcs",
+              "part_slug": "f623zz",
+              "match_type": "substitute",
+              "note": "Replaces 5mm-bore smooth idler pulleys using M3 bolts."
+            },
+            {
+              "name": "8mm Smooth Rods (cut from 3m bar)",
+              "bom_spec": "Replaces 2 × MGN12H linear rails (500–600mm)",
+              "qty": 1,
+              "unit": "3m bar",
+              "part_slug": "rod-8mm-ss",
+              "match_type": "substitute",
+              "note": "Budget-friendly local substitute for MGN12H linear rail guides."
+            },
+            {
+              "name": "LM8UU 8mm Linear Bearings",
+              "bom_spec": "4 × LM8UU bearings for 8mm rods",
+              "qty": 4,
+              "unit": "pcs",
+              "part_slug": "lm8uu",
+              "match_type": "substitute",
+              "note": "Paired with the 8mm smooth rods above."
+            },
+            {
+              "name": "12V 30A 360W Switching Power Supply (SMPS)",
+              "bom_spec": "1 × 12V DC power supply",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "smps-12v-30a-module-dev-board",
+              "match_type": "exact",
+              "note": "Oversized; a smaller 12V 3–5A brick also works cleanly."
+            },
+            {
+              "name": "M3 × 10mm Socket Head Bolts",
+              "bom_spec": "25 × M3 bolts",
+              "qty": 25,
+              "unit": "pcs",
+              "part_slug": "m3-shcs-10mm",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "M3 Hex Nuts",
+              "bom_spec": "20 × M3 nuts",
+              "qty": 20,
+              "unit": "pcs",
+              "part_slug": "m3-hex-nut",
+              "match_type": "exact",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "name": "Table Box, Sand & Magnet (Not in Catalog)",
+          "note": "Locally fabricated enclosure and simple kinetic draw mechanism.",
+          "items": [
+            {
+              "name": "Arduino CNC Shield V3 (or perfboard carrier)",
+              "bom_spec": "1 × CNC Shield V3",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Not in catalog yet; or etch a 2-driver carrier board or use RAMPS 1.6."
+            },
+            {
+              "name": "Plywood/MDF Frame, Float Glass Top & Fine White Sand",
+              "bom_spec": "Wooden box + cut glass top + white craft sand / baking soda",
+              "qty": 1,
+              "unit": "set",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Easy pickup from Karachi wood & glass shops."
+            },
+            {
+              "name": "N52 Neodymium Magnet + 10–15mm Steel Ball",
+              "bom_spec": "1 × 15×3mm N52 magnet + 1 × steel ball bearing",
+              "qty": 1,
+              "unit": "set",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Check bearing market for a loose 10–15mm steel ball."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "digital-electronic-load-30w",
+      "name": "30W Digital Electronic Load",
+      "author": "Instructables Community",
+      "presented_by": "Jiddat3D",
+      "display_title": "30W Digitally Controlled Electronic Load (ESP8266)",
+      "difficulty": 3,
+      "build_volume": "Wi-Fi controlled bench tester",
+      "source_url": "https://www.instructables.com/I-Made-a-30W-Digitally-Controlled-Electronic-Load/",
+      "source_label": "Build guide (Instructables)",
+      "description": "Programmable constant-current dummy load for testing power supplies, buck converters, and battery packs with an ESP8266 web interface. Highlights JiddatDex's electronics, MOSFET, op-amp, and DIY PCB-etching catalog.",
+      "sections": [
+        {
+          "name": "Core Electronics & DIY PCB",
+          "note": "Includes copper-clad board, transfer paper, and etchant so you can fabricate the PCB at home.",
+          "items": [
+            {
+              "name": "ESP8266 NodeMCU / Wi-Fi MCU",
+              "bom_spec": "1 × ESP8266 12E Wi-Fi board",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "esp8266-module-dev-board",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "IRFP250N Power MOSFET (TO-247)",
+              "bom_spec": "1 × IRFP260N N-channel MOSFET",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "irfp250n-ic-discrete",
+              "match_type": "substitute",
+              "note": "IRFP250N (200V/30A) listing also includes IRFP260N variant at vendor."
+            },
+            {
+              "name": "LM358 Dual Op-Amp",
+              "bom_spec": "1 × LM358 operational amplifier",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "lm358-ic-discrete",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "ACS712 Hall Current Sensor Module",
+              "bom_spec": "1 × ACS712 5A current sensor",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "acs712-module-dev-board",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "100K NTC Thermistor (heatsink temp)",
+              "bom_spec": "1 × NTC temperature sensor",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "thermistor-100k-ntc-1m",
+              "match_type": "exact",
+              "note": "Clamp to heatsink for thermal cut-off protection."
+            },
+            {
+              "name": "2N7000 N-Channel MOSFET (fan switch)",
+              "bom_spec": "1 × small-signal fan control MOSFET",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "2n7000-ic-discrete",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "LM2596 Buck Converter (12V to 5V)",
+              "bom_spec": "1 × 5V regulator for ESP8266",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "lm2596-module-dev-board",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "12V 5015 Radial Blower Fan",
+              "bom_spec": "1 × 12V heatsink cooling fan",
+              "qty": 1,
+              "unit": "pc",
+              "part_slug": "fan-5015-12v",
+              "match_type": "exact",
+              "note": "Ask price (POR) at Regal Electronics Market."
+            },
+            {
+              "name": "Copper Clad PCB Board (4\" × 12\")",
+              "bom_spec": "1 × single-sided copper clad sheet",
+              "qty": 1,
+              "unit": "sheet",
+              "part_slug": "pcb-copper-clad-4x12",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "Ferric Chloride Etchant Bottle",
+              "bom_spec": "1 × PCB etchant",
+              "qty": 1,
+              "unit": "bottle",
+              "part_slug": "pcb-ferric-chloride",
+              "match_type": "exact",
+              "note": ""
+            },
+            {
+              "name": "A4 Thermal Transfer Paper",
+              "bom_spec": "1 × toner transfer sheet",
+              "qty": 1,
+              "unit": "sheet",
+              "part_slug": "pcb-transfer-paper-a4",
+              "match_type": "exact",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "name": "Passives & Cooling Hardware (Not in Catalog)",
+          "note": "Low-cost bench passives and salvaged PC heatsink from Saddar / computer scrap markets.",
+          "items": [
+            {
+              "name": "0.33Ω 5W Ceramic Shunt Resistor + Passives Kit",
+              "bom_spec": "0.33Ω 5W resistor, 10kΩ pot, 1k/4.7k/10k resistors, 100nF & 1µF caps",
+              "qty": 1,
+              "unit": "set",
+              "part_slug": "",
+              "match_type": "missing",
+              "note": "Cheap bulk passives at Cooperative Market, Saddar."
+            },
+          {
+            "name": "Salvaged CPU Heatsink + 12V DC Adapter",
+            "bom_spec": "Intel/AMD aluminum heatsink + 12V 1–2A brick",
+            "qty": 1,
+            "unit": "set",
+            "part_slug": "",
+            "match_type": "missing",
+            "note": "Scrap PC shops sell old CPU heatsinks for Rs 100–200."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "esp32s3-cam-rc-car",
+    "name": "ESP32S3-CAM FPV RC Car",
+    "author": "Instructables Community",
+    "presented_by": "Jiddat3D",
+    "display_title": "ESP32S3-CAM RC Car (FPV Wi-Fi Rover)",
+    "difficulty": 2,
+    "build_volume": "2WD / 4WD wireless rover",
+    "source_url": "https://www.instructables.com/ESP32S3-CAM-RC-Car/",
+    "source_label": "Build guide (Instructables)",
+    "description": "Low-latency Wi-Fi FPV rover controlled from keyboard, mouse, or gamepad with dual-beam headlights. Uses ESP32-CAM/ESP32-S3, L298N or TB6612FNG, LM2596 buck converter, and IRLZ34N headlight driver directly from JiddatDex.",
+    "sections": [
+      {
+        "name": "Core Electronics & Drive",
+        "note": "ESP32-CAM includes the OV2640 camera onboard; or pair ESP32-S3-N16R8 with a wide-angle OV2640 camera module.",
+        "items": [
+          {
+            "name": "ESP32-CAM OV2640 Board",
+            "bom_spec": "1 × ESP32-S3-CAM (or ESP32-CAM + OV2640)",
+            "qty": 1,
+            "unit": "pc",
+            "part_slug": "esp32-cam-module-dev-board",
+            "match_type": "substitute",
+            "note": "Ready-to-run OV2640 camera board in catalog. ESP32-S3-N16R8 (esp32-s3-n16r8-module-dev-board) is also stocked if using an external S3-CAM carrier."
+          },
+          {
+            "name": "L298N Dual H-Bridge Motor Driver",
+            "bom_spec": "1 × L298N (or DRV8833/TB6612FNG) dual driver",
+            "qty": 1,
+            "unit": "pc",
+            "part_slug": "l298n-module-dev-board",
+            "match_type": "exact",
+            "note": "TB6612FNG (tb6612fng-module-dev-board) is also stocked for higher MOSFET efficiency and less voltage drop."
+          },
+          {
+            "name": "LM2596 DC-DC Buck Converter",
+            "bom_spec": "1 × LM2596 step-down regulator (to 5V)",
+            "qty": 1,
+            "unit": "pc",
+            "part_slug": "lm2596-module-dev-board",
+            "match_type": "exact",
+            "note": "Powers the ESP32 cleanly from a 2S 18650 pack."
+          },
+          {
+            "name": "IRLZ34N Logic-Level MOSFET (headlight switch)",
+            "bom_spec": "1 × logic-level MOSFET (replaces LR7843/AOD4184)",
+            "qty": 1,
+            "unit": "pc",
+            "part_slug": "irlz34n-ic-discrete",
+            "match_type": "substitute",
+            "note": "TO-220 logic-level N-channel MOSFET switches high-brightness LEDs directly from 3.3V GPIO."
+          },
+          {
+            "name": "M/F Jumper Wire Set (40 pcs)",
+            "bom_spec": "Wiring between MCU, driver, and power rail",
+            "qty": 1,
+            "unit": "pack",
+            "part_slug": "jumper-mf-40pin",
+            "match_type": "exact",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "Chassis, Battery & LEDs (Not in Catalog)",
+        "note": "Standard robotics kit items sold everywhere in Saddar / online hobby shops.",
+        "items": [
+          {
+            "name": "2WD / 4WD Robot Car Chassis Kit + BO Gear Motors",
+            "bom_spec": "1 × acrylic or 3D-printed chassis + 2–4 × yellow BO DC motors",
+            "qty": 1,
+            "unit": "kit",
+            "part_slug": "",
+            "match_type": "missing",
+            "note": "Cheap starter chassis kit at Regal / Saddar hobby shops."
+          },
+          {
+            "name": "2 × 18650 Li-ion Cells + Battery Holder",
+            "bom_spec": "2 × 3.7V 18650 cells in series (7.4V–8.4V) + holder",
+            "qty": 1,
+            "unit": "set",
+            "part_slug": "",
+            "match_type": "missing",
+            "note": "Salvaged laptop cells or new cells from Saddar battery market."
+          },
+          {
+            "name": "2 × 1W High-Brightness White Star LEDs",
+            "bom_spec": "2 × 5V 1W white LEDs for front headlights",
+            "qty": 2,
+            "unit": "pcs",
+            "part_slug": "",
+            "match_type": "missing",
+            "note": "Optional high/low beam headlights."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "nema17-peristaltic-pump",
+    "name": "NEMA 17 Peristaltic Pump",
+    "author": "CopabX",
+    "presented_by": "Jiddat3D",
+    "display_title": "NEMA 17 Peristaltic Pump (Precision Liquid Doser)",
+    "difficulty": 1,
+    "build_volume": "Compact fluid / resin doser",
+    "source_url": "https://www.instructables.com/NEMA-17-Peristaltic-Pump/",
+    "source_label": "Build guide (Instructables)",
+    "description": "Precision stepper-driven peristaltic pump ideal for automated chemistry dosing, hydroponics, resin, or solder-flux dispensing. Uses exact 623ZZ bearings, NEMA 17, A4988, Arduino Nano, M3 hardware, and 3D-printed housing.",
+    "sections": [
+      {
+        "name": "Motor, Electronics & Fasteners",
+        "note": "Drive with an Arduino Nano + A4988 (or swap for a simple NE555 pulse generator for fixed-speed dosing).",
+        "items": [
+          {
+            "name": "NEMA 17 Stepper Motor",
+            "bom_spec": "1 × NEMA 17 bipolar stepper motor",
+            "qty": 1,
+            "unit": "pc",
+            "part_slug": "nema17",
+            "match_type": "exact",
+            "note": ""
+          },
+          {
+            "name": "A4988 Stepper Motor Driver",
+            "bom_spec": "1 × A4988 (or DRV8825) driver module",
+            "qty": 1,
+            "unit": "pc",
+            "part_slug": "a4988-module-dev-board",
+            "match_type": "exact",
+            "note": ""
+          },
+          {
+            "name": "Arduino Nano V3",
+            "bom_spec": "1 × Arduino Nano ATmega328P",
+            "qty": 1,
+            "unit": "pc",
+            "part_slug": "arduino-nano-v3-module-dev-board",
+            "match_type": "exact",
+            "note": "Controls exact flow rate, mL dosing, and reverse purge."
+          },
+          {
+            "name": "623ZZ Miniature Ball Bearings (rollers)",
+            "bom_spec": "4 × 3×10×4mm roller bearings",
+            "qty": 4,
+            "unit": "pcs",
+            "part_slug": "623zz",
+            "match_type": "exact",
+            "note": "F623ZZ flanged (f623zz) is also available if your printed hub uses flanged rollers."
+          },
+          {
+            "name": "M3 × 8mm Socket Head Bolts",
+            "bom_spec": "4 × M3 faceplate/motor bolts",
+            "qty": 4,
+            "unit": "pcs",
+            "part_slug": "m3-shcs-8mm",
+            "match_type": "exact",
+            "note": ""
+          },
+          {
+            "name": "M3 × 20mm Socket Head Bolts",
+            "bom_spec": "4 × M3 roller axle bolts",
+            "qty": 4,
+            "unit": "pcs",
+            "part_slug": "m3-shcs-20mm",
+            "match_type": "exact",
+            "note": ""
+          },
+          {
+            "name": "M3 Hex Nuts",
+            "bom_spec": "8 × M3 nuts",
+            "qty": 8,
+            "unit": "pcs",
+            "part_slug": "m3-hex-nut",
+            "match_type": "exact",
+            "note": ""
+          },
+          {
+            "name": "1.75mm PLA+ Filament (1 kg spool)",
+            "bom_spec": "Prints the 2-part pump housing & rotor (uses ~80g)",
+            "qty": 1,
+            "unit": "kg spool",
+            "part_slug": "pla-plus-1kg",
+            "match_type": "exact",
+            "note": "Full 1 kg spool covers ~12 pump heads; reuse leftover filament for other builds."
+          }
+        ]
+      },
+      {
+        "name": "Tubing & Power Supply (Not in Catalog)",
+        "note": "Medical/aquarium silicone tubing is cheap and available locally.",
+        "items": [
+          {
+            "name": "Soft Silicone Tubing (10mm OD × 6mm ID)",
+            "bom_spec": "0.5–1 m flexible silicone peristaltic tubing",
+            "qty": 1,
+            "unit": "m",
+            "part_slug": "",
+            "match_type": "missing",
+            "note": "Available at medical supply / aquarium shops (match OD/ID to printed clearance)."
+          },
+          {
+            "name": "12V 2A DC Power Adapter",
+            "bom_spec": "1 × 12V DC wall brick",
+            "qty": 1,
+            "unit": "pc",
+            "part_slug": "",
+            "match_type": "missing",
+            "note": "Any 12V ≥1.5A adapter works cleanly for a single NEMA 17."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "split-flap-display",
+    "name": "Split-Flap Mechanical Display",
+    "author": "Instructables Community",
+    "presented_by": "Jiddat3D",
+    "display_title": "Split-Flap Mechanical Display (Single Module)",
+    "difficulty": 3,
+    "build_volume": "Retro airport-style character drum",
+    "source_url": "https://www.instructables.com/Split-Flap-Assembly-and-Design/",
+    "source_label": "Build guide (Instructables)",
+    "description": "Classic retro airport departure-board split-flap module driven by a NEMA 17 stepper and Arduino Nano. Daisy-chain multiple modules over I2C for clocks, counters, or shop tickers.",
+    "sections": [
+      {
+        "name": "Electrical Assembly (Per Module)",
+        "note": "Guide uses a Hall effect sensor for homing; ENDSTOP-MECH-RAMPS works as an optical-free mechanical homing substitute.",
+        "items": [
+          {
+            "name": "Arduino Nano V3",
+            "bom_spec": "1 × Arduino Nano (per split-flap unit)",
+            "qty": 1,
+            "unit": "pc",
+            "part_slug": "arduino-nano-v3-module-dev-board",
+            "match_type": "exact",
+            "note": ""
+          },
+          {
+            "name": "NEMA 17 Stepper Motor (1.8°)",
+            "bom_spec": "1 × NEMA 17 stepper motor",
+            "qty": 1,
+            "unit": "pc",
+            "part_slug": "nema17",
+            "match_type": "exact",
+            "note": ""
+          },
+          {
+            "name": "A4988 Stepper Driver with Heatsink",
+            "bom_spec": "1 × A4988 driver module",
+            "qty": 1,
+            "unit": "pc",
+            "part_slug": "a4988-module-dev-board",
+            "match_type": "exact",
+            "note": ""
+          },
+          {
+            "name": "Mechanical Endstop Homing Switch",
+            "bom_spec": "1 × home-position sensor (replaces Hall effect sensor)",
+            "qty": 1,
+            "unit": "pc",
+            "part_slug": "endstop-mech-ramps",
+            "match_type": "substitute",
+            "note": "Mechanical microswitch alternative to A3144 Hall sensor + magnet."
+          },
+          {
+            "name": "Vero Board / Perfboard (5×7cm)",
+            "bom_spec": "1 × perfboard (24×18 holes)",
+            "qty": 1,
+            "unit": "pc",
+            "part_slug": "vero-board-dots",
+            "match_type": "exact",
+            "note": ""
+          },
+          {
+            "name": "Dupont 2.54mm Connector Kit",
+            "bom_spec": "Header pins & crimp housings",
+            "qty": 1,
+            "unit": "kit",
+            "part_slug": "conn-dupont-254",
+            "match_type": "exact",
+            "note": "Ask price (POR) at local Karachi electronics shops."
+          },
+          {
+            "name": "M3 × 8mm Socket Head Bolts",
+            "bom_spec": "12 × M3 bolts for motor & enclosure",
+            "qty": 12,
+            "unit": "pcs",
+            "part_slug": "m3-shcs-8mm",
+            "match_type": "exact",
+            "note": ""
+          },
+          {
+            "name": "Laser Cutting Service (Korangi)",
+            "bom_spec": "Cut 3mm MDF/acrylic enclosure & spool wheel",
+            "qty": 1,
+            "unit": "job",
+            "part_slug": "svc-laser-engraving-cnc",
+            "match_type": "exact",
+            "note": "Quote-based local service (Ask price / POR)."
+          }
+        ]
+      },
+      {
+        "name": "Flap Cards & Sheet Material (Not in Catalog)",
+        "note": "Available locally at acrylic/stationery suppliers.",
+        "items": [
+          {
+            "name": "3mm MDF or Acrylic Sheet",
+            "bom_spec": "1 small sheet for laser-cut housing & flap wheel",
+            "qty": 1,
+            "unit": "sheet",
+            "part_slug": "",
+            "match_type": "missing",
+            "note": "Laser Engravers Pvt Ltd or Saddar acrylic shops can cut directly."
+          },
+          {
+            "name": "Blank PVC Cards / Plastic Flaps + Letter Vinyl",
+            "bom_spec": "~45–52 thin PVC flap cards per unit + printed characters",
+            "qty": 1,
+            "unit": "set",
+            "part_slug": "",
+            "match_type": "missing",
+            "note": "Use blank ID cards or thin plastic sheet + sticker vinyl."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "zvs-induction-heater",
+    "name": "Small ZVS Induction Heater",
+    "author": "Instructables Community",
+    "presented_by": "Jiddat3D",
+    "display_title": "Small ZVS Induction Heater (Contactless Metal Heating)",
+    "difficulty": 4,
+    "build_volume": "12V–24V Mazzilli resonant driver",
+    "source_url": "https://www.instructables.com/How-to-Make-Small-Induction-Heater/",
+    "source_label": "Build guide (Instructables)",
+    "description": "High-frequency Mazzilli zero-voltage-switching (ZVS) driver that heats bolts, nails, and small metal parts red-hot with no contact. Powered directly from JiddatDex's 12V 30A SMPS, IRFZ44N MOSFETs, and DIY PCB supplies.",
+    "sections": [
+      {
+        "name": "Power Stage, PSU & PCB Fabrication",
+        "note": "Pair MOSFETs on a generous aluminum heatsink with thermal paste before powering up.",
+        "items": [
+          {
+            "name": "IRFZ44N N-Channel Power MOSFETs",
+            "bom_spec": "2 × IRFZ44N (matched pair)",
+            "qty": 2,
+            "unit": "pcs",
+            "part_slug": "irfz44n-ic-discrete",
+            "match_type": "exact",
+            "note": "Can upgrade to IRFP250N (irfp250n-ic-discrete) for higher voltage/power."
+          },
+          {
+            "name": "12V 30A 360W Switching Power Supply (SMPS)",
+            "bom_spec": "1 × 12V 10–30A DC power supply",
+            "qty": 1,
+            "unit": "pc",
+            "part_slug": "smps-12v-30a-module-dev-board",
+            "match_type": "exact",
+            "note": ""
+          },
+          {
+            "name": "14 AWG Silicone Power Wire",
+            "bom_spec": "1 m red + 1 m black heavy DC leads",
+            "qty": 2,
+            "unit": "m",
+            "part_slug": "wire-14awg-silicone",
+            "match_type": "exact",
+            "note": "Ask price (POR) at Regal Electronics Market."
+          },
+          {
+            "name": "Copper Clad PCB Board (4\" × 12\")",
+            "bom_spec": "1 × copper clad sheet",
+            "qty": 1,
+            "unit": "sheet",
+            "part_slug": "pcb-copper-clad-4x12",
+            "match_type": "exact",
+            "note": ""
+          },
+          {
+            "name": "Ferric Chloride Etchant Bottle",
+            "bom_spec": "1 × PCB etchant",
+            "qty": 1,
+            "unit": "bottle",
+            "part_slug": "pcb-ferric-chloride",
+            "match_type": "exact",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "Magnetics, Tank Capacitor & Protection (Not in Catalog)",
+        "note": "Critical high-frequency parts available at Saddar electronics/scrap markets.",
+        "items": [
+          {
+            "name": "1 µF 400V MKP Polypropylene Film Capacitor",
+            "bom_spec": "0.33–1 µF non-polarized high-current film cap (resonant tank)",
+            "qty": 1,
+            "unit": "pc",
+            "part_slug": "",
+            "match_type": "missing",
+            "note": "Do NOT use electrolytic or ordinary ceramic caps — use MKP/WIMA film."
+          },
+          {
+            "name": "2 × UF4007 Fast Diodes + 2 × 12V 1W Zener + Resistors",
+            "bom_spec": "2× UF4007/FR107, 2× 12V Zener, 2× 470Ω 2W, 2× 10kΩ",
+            "qty": 1,
+            "unit": "set",
+            "part_slug": "",
+            "match_type": "missing",
+            "note": "Standard 1N4007 is too slow; ask specifically for UF4007 or FR107."
+          },
+          {
+            "name": "2 × Toroid Chokes + 19 SWG Copper Work Coil + Heatsinks",
+            "bom_spec": "2× ~47–100µH iron-powder toroids + heavy copper wire/tube + heatsinks",
+            "qty": 1,
+            "unit": "set",
+            "part_slug": "",
+            "match_type": "missing",
+            "note": "Salvage toroid cores from dead PC SMPS; wind work coil with thick copper wire."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "inverter-150w-sg3525",
+    "name": "150W Inverter (SG3525)",
+    "author": "Instructables Community",
+    "presented_by": "Jiddat3D",
+    "display_title": "150W 12V-to-220V Inverter (SG3525 + IRF3205)",
+    "difficulty": 5,
+    "build_volume": "Modified-sine backup inverter",
+    "source_url": "https://www.instructables.com/How-to-Build-a-150W-Inverter-Using-SG3525-and-IRF3205/",
+    "source_label": "Build guide (Instructables)",
+    "description": "Practical 150W push-pull UPS inverter converting 12V battery power to 220V AC using the classic SG3525 PWM IC and IRF3205 MOSFETs. Built with JiddatDex power semis, heavy silicone wire, and PCB etching kit.",
+    "sections": [
+      {
+        "name": "PWM Stage, Power MOSFETs & PCB",
+        "note": "Double-check transformer center-tap phasing and add a 15A inline DC fuse on the battery positive lead.",
+        "items": [
+          {
+            "name": "SG3525 PWM Controller IC",
+            "bom_spec": "1 × SG3525 DIP-16 PWM controller",
+            "qty": 1,
+            "unit": "pc",
+            "part_slug": "sg3525-ic-discrete",
+            "match_type": "exact",
+            "note": "Use a 16-pin IC socket to avoid heat damage while soldering."
+          },
+          {
+            "name": "IRF3205PBF Power MOSFETs (55V, 110A)",
+            "bom_spec": "2 × IRF3205 N-channel power MOSFETs",
+            "qty": 2,
+            "unit": "pcs",
+            "part_slug": "irf3205pbf-ic-discrete",
+            "match_type": "exact",
+            "note": "Mount both on an aluminum heatsink (insulate tabs if sharing one heatsink!)."
+          },
+          {
+            "name": "14 AWG Silicone DC Power Wire",
+            "bom_spec": "2 m red/black battery & transformer primary leads",
+            "qty": 2,
+            "unit": "m",
+            "part_slug": "wire-14awg-silicone",
+            "match_type": "exact",
+            "note": "Ask price (POR) at Regal Electronics Market."
+          },
+          {
+            "name": "Heat Shrink Tubing (3mm)",
+            "bom_spec": "1 m insulation tubing",
+            "qty": 1,
+            "unit": "m",
+            "part_slug": "heatshrink-3mm",
+            "match_type": "exact",
+            "note": ""
+          },
+          {
+            "name": "Copper Clad PCB Board (4\" × 12\")",
+            "bom_spec": "1 × single-sided PCB sheet",
+            "qty": 1,
+            "unit": "sheet",
+            "part_slug": "pcb-copper-clad-4x12",
+            "match_type": "exact",
+            "note": ""
+          },
+          {
+            "name": "Ferric Chloride Etchant Bottle",
+            "bom_spec": "1 × PCB etchant",
+            "qty": 1,
+            "unit": "bottle",
+            "part_slug": "pcb-ferric-chloride",
+            "match_type": "exact",
+            "note": ""
+          },
+          {
+            "name": "A4 Thermal Transfer Paper",
+            "bom_spec": "1 × toner transfer sheet",
+            "qty": 1,
+            "unit": "sheet",
+            "part_slug": "pcb-transfer-paper-a4",
+            "match_type": "exact",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "Transformer, Passives & Safety (Not in Catalog)",
+        "note": "Safety critical: 220V AC secondary is lethal — insulate inside a grounded/plastic enclosure with fuse protection.",
+        "items": [
+          {
+            "name": "12-0-12V to 220V AC Step-Up Transformer (150W)",
+            "bom_spec": "1 × center-tapped 150W iron-core UPS transformer",
+            "qty": 1,
+            "unit": "pc",
+            "part_slug": "",
+            "match_type": "missing",
+            "note": "Standard off-the-shelf item in Karachi UPS / transformer markets (Denso Hall / Saddar)."
+          },
+          {
+            "name": "Passives, Diodes, Fuse & 16-Pin IC Socket",
+            "bom_spec": "2200µF/16V, 100µF/50V, 0.1µF, 1N4007, FR107, 100Ω/220Ω/1kΩ/10kΩ, 50kΩ pot, 15A fuse",
+            "qty": 1,
+            "unit": "set",
+            "part_slug": "",
+            "match_type": "missing",
+            "note": "Bulk passives available at Cooperative Market, Saddar."
+          },
+          {
+            "name": "Heatsink, AC Output Socket & 12V Battery",
+            "bom_spec": "Aluminum heatsink + AC socket + enclosure + 12V 7–10Ah battery",
+            "qty": 1,
+            "unit": "set",
+            "part_slug": "",
+            "match_type": "missing",
+            "note": "Safety: enclose AC side completely and fuse the 12V battery rail."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "lm317-bench-power-supply",
+    "name": "LM317 Bench Power Supply",
+    "author": "Instructables Community",
+    "presented_by": "Jiddat3D",
+    "display_title": "LM317 Low-Cost Variable Bench Power Supply",
+    "difficulty": 1,
+    "build_volume": "1.25V–15V+ adjustable DC",
+    "source_url": "https://www.instructables.com/LM317-Low-Cost-Bench-Power-Supply/",
+    "source_label": "Build guide (Instructables)",
+    "description": "Classic first electronics build: a simple adjustable linear bench supply built on perfboard in under an hour using the LM317T regulator. Low voltage, beginner-safe, and handy on every desk.",
+    "sections": [
+      {
+        "name": "Core Electronics",
+        "note": "Add an LM2596 module if you also want a fixed 5V/3.3V digital rail alongside the LM317 output.",
+        "items": [
+          { "name": "LM317T Adjustable Voltage Regulator", "bom_spec": "1 × LM317T TO-220 regulator", "qty": 1, "unit": "pc", "part_slug": "lm317t-ic-discrete", "match_type": "exact", "note": "" },
+          { "name": "Vero Board / Perfboard (Normal Dots)", "bom_spec": "1 × small perfboard", "qty": 1, "unit": "pc", "part_slug": "vero-board-dots", "match_type": "exact", "note": "" },
+          { "name": "Heat Shrink Tubing (2mm)", "bom_spec": "1 m insulation sleeve", "qty": 1, "unit": "m", "part_slug": "heatshrink-2mm", "match_type": "exact", "note": "" },
+          { "name": "LM2596 Buck Converter (optional digital upgrade)", "bom_spec": "1 × optional efficient step-down rail", "qty": 1, "unit": "pc", "part_slug": "lm2596-module-dev-board", "match_type": "exact", "note": "Runs cooler than linear LM317 at higher currents." }
+        ]
+      },
+      {
+        "name": "Simple Local Add-Ons (Not in Catalog)",
+        "note": "Common Rs 20–200 items from any Saddar electronics stall.",
+        "items": [
+          { "name": "5kΩ/10kΩ Potentiometer, 240Ω Resistor & Filter Caps", "bom_spec": "1× pot, 1× 240Ω, 1000µF + 100nF caps, 1N4007, knob, binding posts", "qty": 1, "unit": "set", "part_slug": "", "match_type": "missing", "note": "" },
+          { "name": "12–19V DC Adapter + Small Heatsink", "bom_spec": "Reused laptop brick or 12V wall adapter + TO-220 heatsink", "qty": 1, "unit": "set", "part_slug": "", "match_type": "missing", "note": "Old laptop chargers work great." }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "pcb-etching-tank-agitator",
+    "name": "PCB Etching Agitator",
+    "author": "Instructables Community",
+    "presented_by": "Jiddat3D",
+    "display_title": "DIY PCB Etching Machine (NE555 Tank Agitator)",
+    "difficulty": 1,
+    "build_volume": "Benchtop rocking etchant bath",
+    "source_url": "https://www.instructables.com/DIY-PCB-Etching-Machine/",
+    "source_label": "Build guide (Instructables)",
+    "description": "Zero-code weekend workshop tool that rocks your ferric chloride tray continuously for crisp, fast home-etched PCBs using a classic NE555 timer and IRFZ44N MOSFET speed control.",
+    "sections": [
+      {
+        "name": "Driver Circuit & Etching Supplies",
+        "note": "IRFZ44N is a cooler, stronger drop-in upgrade over the TIP122 transistor in the guide.",
+        "items": [
+          { "name": "NE555 Timer IC", "bom_spec": "1 × NE555 DIP-8 PWM timer", "qty": 1, "unit": "pc", "part_slug": "ne555-ic-discrete", "match_type": "exact", "note": "" },
+          { "name": "IRFZ44N Power MOSFET", "bom_spec": "1 × N-channel MOSFET (replaces TIP122)", "qty": 1, "unit": "pc", "part_slug": "irfz44n-ic-discrete", "match_type": "substitute", "note": "Cooler switching with lower voltage drop." },
+          { "name": "Vero Board / Perfboard", "bom_spec": "1 × small perfboard", "qty": 1, "unit": "pc", "part_slug": "vero-board-dots", "match_type": "exact", "note": "" },
+          { "name": "Ferric Chloride Etchant Bottle", "bom_spec": "1 × PCB etchant", "qty": 1, "unit": "bottle", "part_slug": "pcb-ferric-chloride", "match_type": "exact", "note": "" },
+          { "name": "A4 Thermal Transfer Paper", "bom_spec": "1 × toner transfer sheet", "qty": 1, "unit": "sheet", "part_slug": "pcb-transfer-paper-a4", "match_type": "exact", "note": "" },
+          { "name": "Copper Clad PCB Board (4\" × 12\")", "bom_spec": "1 × board to etch", "qty": 1, "unit": "sheet", "part_slug": "pcb-copper-clad-4x12", "match_type": "exact", "note": "" }
+        ]
+      },
+      {
+        "name": "Local Tub & Motor (Not in Catalog)",
+        "note": "Simple plastic kitchen container + small 12V geared motor.",
+        "items": [
+          { "name": "12V Geared DC Motor + Plastic Tub + Passives", "bom_spec": "1× slow geared motor, plastic food tub, wood/PVC rocker, 10k pot, 2× 1N4148, 100nF", "qty": 1, "unit": "set", "part_slug": "", "match_type": "missing", "note": "Wear gloves and use plastic (never metal) inside the etchant bath." }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "automated-turntable",
+    "name": "Automated Turntable",
+    "author": "Instructables Community",
+    "presented_by": "Jiddat3D",
+    "display_title": "Automated Stepper Turntable (3D Scanning & Video)",
+    "difficulty": 1,
+    "build_volume": "Desktop rotating photography deck",
+    "source_url": "https://www.instructables.com/Automated-Turntable-With-Steppermotor/",
+    "source_label": "Build guide (Instructables)",
+    "description": "One-motor rotating platform for photogrammetry, 3D scanning, and product videos. Super straightforward wiring with just an Arduino Nano, one NEMA 17, and a silent TMC2208 or A4988 driver.",
+    "sections": [
+      {
+        "name": "Drive, Control & Fasteners",
+        "note": "Single-axis build — zero belt tensioning or homing math required.",
+        "items": [
+          { "name": "Arduino Nano V3", "bom_spec": "1 × Arduino Nano", "qty": 1, "unit": "pc", "part_slug": "arduino-nano-v3-module-dev-board", "match_type": "exact", "note": "Can swap for ESP32 if you want phone Wi-Fi control." },
+          { "name": "NEMA 17 Stepper Motor", "bom_spec": "1 × NEMA 17 stepper", "qty": 1, "unit": "pc", "part_slug": "nema17", "match_type": "exact", "note": "" },
+          { "name": "TMC2208 Silent Stepper Driver", "bom_spec": "1 × TMC2208 (or A4988) driver", "qty": 1, "unit": "pc", "part_slug": "tmc2208-module-dev-board", "match_type": "exact", "note": "Whisper-quiet for studio video; A4988 works if on a tighter budget." },
+          { "name": "M3 × 8mm Socket Head Bolts", "bom_spec": "8 × M3 bolts", "qty": 8, "unit": "pcs", "part_slug": "m3-shcs-8mm", "match_type": "exact", "note": "" },
+          { "name": "M3 Nyloc Locknuts", "bom_spec": "4 × M3 locknuts", "qty": 4, "unit": "pcs", "part_slug": "m3-nyloc-nut", "match_type": "exact", "note": "" },
+          { "name": "Dupont 2.54mm Connector Kit", "bom_spec": "Wiring headers", "qty": 1, "unit": "kit", "part_slug": "conn-dupont-254", "match_type": "exact", "note": "Ask price (POR) in Karachi markets." }
+        ]
+      },
+      {
+        "name": "Plate & Power (Not in Catalog)",
+        "note": "Simple circular disc cut from 3mm acrylic or MDF.",
+        "items": [
+          { "name": "3mm Acrylic/MDF Disc + Lazy Susan Bearing + 12V Adapter", "bom_spec": "20–30cm round plate, turntable bearing, 12V 2A adapter", "qty": 1, "unit": "set", "part_slug": "", "match_type": "missing", "note": "Any furniture hardware shop carries Lazy Susan bearings." }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "arduino-magnetic-stirrer",
+    "name": "Arduino Magnetic Stirrer",
+    "author": "Instructables Community",
+    "presented_by": "Jiddat3D",
+    "display_title": "Arduino-Controlled Magnetic Stirrer",
+    "difficulty": 1,
+    "build_volume": "Compact beaker/etchant mixer",
+    "source_url": "https://www.instructables.com/Arduino-Controlled-Magnetic-Stirrer/",
+    "source_label": "Build guide (Instructables)",
+    "description": "Hands-free magnetic mixer for PCB etchant, resin, coffee, or lab solutions. Built from an Arduino Nano, a MOSFET (or L298N), a salvaged 12V PC fan, and two small magnets.",
+    "sections": [
+      {
+        "name": "Control Electronics & Hardware",
+        "note": "Just PWM control of a 12V fan — takes less than an evening to wire and test.",
+        "items": [
+          { "name": "Arduino Nano V3", "bom_spec": "1 × Arduino Nano", "qty": 1, "unit": "pc", "part_slug": "arduino-nano-v3-module-dev-board", "match_type": "exact", "note": "" },
+          { "name": "IRFZ44N Power MOSFET", "bom_spec": "1 × PWM fan driver MOSFET", "qty": 1, "unit": "pc", "part_slug": "irfz44n-ic-discrete", "match_type": "exact", "note": "" },
+          { "name": "Vero Board / Perfboard", "bom_spec": "1 × small perfboard", "qty": 1, "unit": "pc", "part_slug": "vero-board-dots", "match_type": "exact", "note": "" },
+          { "name": "M/F Jumper Wire Set (40 pcs)", "bom_spec": "Quick wiring harness", "qty": 1, "unit": "pack", "part_slug": "jumper-mf-40pin", "match_type": "exact", "note": "" },
+          { "name": "M3 × 10mm Socket Head Bolts", "bom_spec": "8 × M3 enclosure bolts", "qty": 8, "unit": "pcs", "part_slug": "m3-shcs-10mm", "match_type": "exact", "note": "" }
+        ]
+      },
+      {
+        "name": "Fan, Magnets & Stir Bar (Not in Catalog)",
+        "note": "Easy scrap PC + stationery items.",
+        "items": [
+          { "name": "12V PC Case Fan + 2× Magnets + Stir Bar + 12V Brick", "bom_spec": "80/120mm PC fan, 2× neodymium magnets, PTFE stir bar (or sealed magnet), 10k pot", "qty": 1, "unit": "set", "part_slug": "", "match_type": "missing", "note": "Keep magnets centered on fan hub to prevent vibration." }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "motorized-camera-slider",
+    "name": "Motorized Camera Slider",
+    "author": "Instructables Community",
+    "presented_by": "Jiddat3D",
+    "display_title": "Motorized Linear Camera Slider (2020 Rail)",
+    "difficulty": 2,
+    "build_volume": "600–800mm smooth dolly travel",
+    "source_url": "https://www.instructables.com/Motorized-Camera-Slider-1/",
+    "source_label": "Build guide (Instructables)",
+    "description": "Single-axis time-lapse and B-roll slider for phones or lightweight cameras. Much simpler than a CoreXY gantry — just one straight 2020 beam, 8mm rods, GT2 belt, and a silent NEMA 17.",
+    "sections": [
+      {
+        "name": "Rail, Motion & Silent Drive",
+        "note": "ESP32 optional upgrade gives you phone Wi-Fi speed/keyframe control right from the browser.",
+        "items": [
+          { "name": "2020 T-Slot Aluminium Extrusion", "bom_spec": "1 × 750–900mm spine (3 ft)", "qty": 3, "unit": "ft", "part_slug": "ext-2020-tslot", "match_type": "exact", "note": "" },
+          { "name": "M5 T-Slot Nuts (2020)", "bom_spec": "12 × M5 T-nuts", "qty": 12, "unit": "pcs", "part_slug": "tnut-m5-2020", "match_type": "exact", "note": "" },
+          { "name": "8mm Smooth Rods (cut from 3m bar)", "bom_spec": "2 × 800mm guide rods (1.6m total)", "qty": 1, "unit": "3m bar", "part_slug": "rod-8mm-ss", "match_type": "exact", "note": "One 3m bar covers both guide rails with spare length." },
+          { "name": "LM8UU 8mm Linear Bearings", "bom_spec": "4 × LM8UU carriage bearings", "qty": 4, "unit": "pcs", "part_slug": "lm8uu", "match_type": "exact", "note": "" },
+          { "name": "GT2 6mm Timing Belt", "bom_spec": "2 m open belt (7 ft)", "qty": 7, "unit": "ft", "part_slug": "gt2-belt-6mm", "match_type": "exact", "note": "" },
+          { "name": "GT2 20T Timing Pulleys", "bom_spec": "2 × 20T pulleys (motor + idler)", "qty": 2, "unit": "pcs", "part_slug": "gt2-pulley-20t", "match_type": "exact", "note": "" },
+          { "name": "NEMA 17 Stepper Motor", "bom_spec": "1 × NEMA 17 drive motor", "qty": 1, "unit": "pc", "part_slug": "nema17", "match_type": "exact", "note": "" },
+          { "name": "TMC2208 Silent Stepper Driver", "bom_spec": "1 × silent driver", "qty": 1, "unit": "pc", "part_slug": "tmc2208-module-dev-board", "match_type": "exact", "note": "" },
+          { "name": "Arduino Nano V3", "bom_spec": "1 × controller (or swap for ESP32)", "qty": 1, "unit": "pc", "part_slug": "arduino-nano-v3-module-dev-board", "match_type": "exact", "note": "" },
+          { "name": "M3 × 10mm Socket Head Bolts", "bom_spec": "16 × M3 bolts", "qty": 16, "unit": "pcs", "part_slug": "m3-shcs-10mm", "match_type": "exact", "note": "" }
+        ]
+      },
+      {
+        "name": "Camera Mount & Battery (Not in Catalog)",
+        "note": "Standard tripod bolt available at any hardware shop.",
+        "items": [
+          { "name": "1/4\"-20 Camera Bolt + Ball Head + 12V Battery Pack", "bom_spec": "Standard tripod screw, mini ball head, 12V portable supply", "qty": 1, "unit": "set", "part_slug": "", "match_type": "missing", "note": "" }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "tims-little-rov",
+    "name": "Tim's Little R.O.V.",
+    "author": "Tim",
+    "presented_by": "Jiddat3D",
+    "display_title": "Tim's Little R.O.V. (Tracked FPV Micro-Bot)",
+    "difficulty": 2,
+    "build_volume": "Compact desktop tracked rover",
+    "source_url": "https://www.instructables.com/Tims-Little-ROV/",
+    "source_label": "Build guide (Instructables)",
+    "description": "Accessible 3D-printed tracked micro-rover with live ESP32-CAM streaming and exact 623ZZ idler bearings. Compact, forgiving tolerances, and a huge hit for weekend maker workshops.",
+    "sections": [
+      {
+        "name": "Electronics, Bearings & Fasteners",
+        "note": "Uses TB6612FNG for cool, compact dual-motor drive in a tiny hull.",
+        "items": [
+          { "name": "ESP32-CAM OV2640 Board", "bom_spec": "1 × ESP32-CAM Wi-Fi video module", "qty": 1, "unit": "pc", "part_slug": "esp32-cam-module-dev-board", "match_type": "exact", "note": "" },
+          { "name": "TB6612FNG Dual DC Motor Driver", "bom_spec": "1 × compact MOSFET motor driver", "qty": 1, "unit": "pc", "part_slug": "tb6612fng-module-dev-board", "match_type": "exact", "note": "" },
+          { "name": "623ZZ Miniature Ball Bearings", "bom_spec": "8 × 3×10×4mm track roller bearings", "qty": 8, "unit": "pcs", "part_slug": "623zz", "match_type": "exact", "note": "Exact match for the printed track wheels." },
+          { "name": "M3 × 10mm Socket Head Bolts", "bom_spec": "20 × M3 wheel/hull bolts", "qty": 20, "unit": "pcs", "part_slug": "m3-shcs-10mm", "match_type": "exact", "note": "" },
+          { "name": "Dupont 2.54mm Connector Kit", "bom_spec": "Compact internal wiring", "qty": 1, "unit": "kit", "part_slug": "conn-dupont-254", "match_type": "exact", "note": "Ask price (POR) in local markets." },
+          { "name": "1.75mm PLA+ Filament (1 kg spool)", "bom_spec": "Prints hull & tracks (~180g used)", "qty": 1, "unit": "kg spool", "part_slug": "pla-plus-1kg", "match_type": "exact", "note": "" }
+        ]
+      },
+      {
+        "name": "Micro Motors & Power (Not in Catalog)",
+        "note": "Inexpensive hobby-store items.",
+        "items": [
+          { "name": "2× Mini 5V Geared DC Motors + SG90 Servo + LiPo/18650", "bom_spec": "2× N20/mini geared motors, 1× optional tilt servo, 1× battery, foam grip tape", "qty": 1, "unit": "set", "part_slug": "", "match_type": "missing", "note": "" }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "syringe-pump-t8",
+    "name": "T8 Syringe Pump",
+    "author": "Wolverine Grow Cube",
+    "presented_by": "Jiddat3D",
+    "display_title": "NEMA 17 T8 Linear-Actuator Syringe Pump",
+    "difficulty": 2,
+    "build_volume": "60–100mL precision dosing pump",
+    "source_url": "https://www.instructables.com/Hack-the-Hollows-Wolverine-Grow-Cube-for-the-ISS/",
+    "source_label": "Build guide (Instructables)",
+    "description": "Straightforward single-axis linear actuator built from 2020 extrusion, a T8 leadscrew, and 8mm smooth rod that pushes a pharmacy syringe with micron-level precision for glue, flux, or lab dosing.",
+    "sections": [
+      {
+        "name": "Linear Actuator & Control",
+        "note": "Simple one-axis stack: motor → coupler → T8 leadscrew → LM8UU carriage pushing the plunger.",
+        "items": [
+          { "name": "NEMA 17 Stepper Motor", "bom_spec": "1 × NEMA 17 actuator motor", "qty": 1, "unit": "pc", "part_slug": "nema17", "match_type": "exact", "note": "" },
+          { "name": "T8 300mm Lead Screw with Nut", "bom_spec": "1 × T8 300mm leadscrew", "qty": 1, "unit": "pc", "part_slug": "t8-leadscrew-300", "match_type": "exact", "note": "" },
+          { "name": "5 × 8mm Flexible Shaft Coupler", "bom_spec": "1 × shaft coupler", "qty": 1, "unit": "pc", "part_slug": "coupler-5x8", "match_type": "exact", "note": "" },
+          { "name": "8mm Smooth Rod (cut from 3m bar)", "bom_spec": "2 × 300mm guide rods", "qty": 1, "unit": "3m bar", "part_slug": "rod-8mm-ss", "match_type": "exact", "note": "" },
+          { "name": "LM8UU 8mm Linear Bearings", "bom_spec": "2 × LM8UU carriage bearings", "qty": 2, "unit": "pcs", "part_slug": "lm8uu", "match_type": "exact", "note": "" },
+          { "name": "2020 T-Slot Extrusion (2 ft)", "bom_spec": "Base frame rail", "qty": 2, "unit": "ft", "part_slug": "ext-2020-tslot", "match_type": "exact", "note": "" },
+          { "name": "2020 L-Corner Brackets", "bom_spec": "4 × corner brackets", "qty": 4, "unit": "pcs", "part_slug": "bracket-2020-l", "match_type": "exact", "note": "" },
+          { "name": "M5 T-Slot Nuts (2020)", "bom_spec": "12 × M5 T-nuts", "qty": 12, "unit": "pcs", "part_slug": "tnut-m5-2020", "match_type": "exact", "note": "" },
+          { "name": "Arduino Mega 2560 R3", "bom_spec": "1 × controller (or swap for Nano)", "qty": 1, "unit": "pc", "part_slug": "arduino-mega-2560-module-dev-board", "match_type": "exact", "note": "Can drop to Arduino Nano for a much smaller, cheaper build." },
+          { "name": "A4988 Stepper Driver", "bom_spec": "1 × A4988 driver", "qty": 1, "unit": "pc", "part_slug": "a4988-module-dev-board", "match_type": "exact", "note": "" },
+          { "name": "LCD 2004 Display with SD", "bom_spec": "1 × menu/flow-rate display", "qty": 1, "unit": "pc", "part_slug": "lcd-2004-sd-module-dev-board", "match_type": "exact", "note": "" },
+          { "name": "12V 30A Switching Power Supply", "bom_spec": "1 × 12V PSU (oversized; 12V 2A brick works too)", "qty": 1, "unit": "pc", "part_slug": "smps-12v-30a-module-dev-board", "match_type": "exact", "note": "" }
+        ]
+      },
+      {
+        "name": "Pharmacy Items (Not in Catalog)",
+        "note": "Available at any local medical store for under Rs 200.",
+        "items": [
+          { "name": "60–100mL Plastic Syringe + IV Tubing", "bom_spec": "1 × large syringe + flexible drip tubing", "qty": 1, "unit": "set", "part_slug": "", "match_type": "missing", "note": "" }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "automatic-coil-winder",
+    "name": "Automatic Coil Winder",
+    "author": "Instructables Community",
+    "presented_by": "Jiddat3D",
+    "display_title": "Arduino / GRBL Desktop Automatic Coil Winder",
+    "difficulty": 2,
+    "build_volume": "2-axis desktop winding jig",
+    "source_url": "https://www.instructables.com/Make-an-Automatic-Coil-Winder/",
+    "source_label": "Build guide (Instructables)",
+    "description": "Compact, repeatable desktop coil winder for neatly layering enameled copper wire onto bobbins, inductors, solenoids, and custom transformer spools using just 2 steppers and GRBL.",
+    "sections": [
+      {
+        "name": "2-Axis Frame, Leadscrew & Control",
+        "note": "One motor spins the bobbin; the second drives the T8 leadscrew wire guide left and right.",
+        "items": [
+          { "name": "2020 T-Slot Extrusion (3 ft)", "bom_spec": "Compact base rail", "qty": 3, "unit": "ft", "part_slug": "ext-2020-tslot", "match_type": "exact", "note": "" },
+          { "name": "M5 T-Slot Nuts (2020)", "bom_spec": "16 × M5 T-nuts", "qty": 16, "unit": "pcs", "part_slug": "tnut-m5-2020", "match_type": "exact", "note": "" },
+          { "name": "NEMA 17 Stepper Motors", "bom_spec": "2 × NEMA 17 (bobbin + wire traverse)", "qty": 2, "unit": "pcs", "part_slug": "nema17", "match_type": "exact", "note": "" },
+          { "name": "DRV8825 Stepper Motor Drivers", "bom_spec": "2 × DRV8825 (or A4988) drivers", "qty": 2, "unit": "pcs", "part_slug": "drv8825-module-dev-board", "match_type": "exact", "note": "" },
+          { "name": "Arduino Uno R3", "bom_spec": "1 × GRBL controller", "qty": 1, "unit": "pc", "part_slug": "arduino-uno-r3-module-dev-board", "match_type": "exact", "note": "" },
+          { "name": "T8 300mm Lead Screw with Nut", "bom_spec": "1 × wire traverse leadscrew", "qty": 1, "unit": "pc", "part_slug": "t8-leadscrew-300", "match_type": "exact", "note": "" },
+          { "name": "5 × 8mm Flexible Shaft Coupler", "bom_spec": "1 × coupler", "qty": 1, "unit": "pc", "part_slug": "coupler-5x8", "match_type": "exact", "note": "" },
+          { "name": "M5 × 10mm Socket Head Bolts", "bom_spec": "16 × M5 frame bolts", "qty": 16, "unit": "pcs", "part_slug": "m5-shcs-10mm", "match_type": "exact", "note": "" },
+          { "name": "M3 × 10mm Socket Head Bolts", "bom_spec": "12 × M3 motor bolts", "qty": 12, "unit": "pcs", "part_slug": "m3-shcs-10mm", "match_type": "exact", "note": "" }
+        ]
+      },
+      {
+        "name": "Local Winding Add-Ons (Not in Catalog)",
+        "note": "Ubiquitous local hardware & motor-rewinding bazaar items.",
+        "items": [
+          { "name": "608ZZ Bearings + Tension Spring + Enameled Copper Wire", "bom_spec": "2× 608ZZ bearings, small wire-tension spring, enameled magnet wire, 12V adapter", "qty": 1, "unit": "set", "part_slug": "", "match_type": "missing", "note": "Motor rewinding shops sell magnet wire by weight." }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "sphere-o-bot-eggbot",
+    "name": "Sphere-o-bot (EggBot)",
+    "author": "Instructables Community",
+    "presented_by": "Jiddat3D",
+    "display_title": "Sphere-o-bot — Egg, Mug & Ping-Pong Ball Art Robot",
+    "difficulty": 2,
+    "build_volume": "Spherical / cylindrical objects",
+    "source_url": "https://www.instructables.com/Sphere-o-bot-a-Friendly-Art-Robot/",
+    "source_label": "Build guide (Instructables)",
+    "description": "Playful art bot that draws vector graphics directly onto eggs, ping-pong balls, lightbulbs, and mugs. Very accessible two-stepper build with instant crowd-pleasing results.",
+    "sections": [
+      {
+        "name": "Electronics, Hardware & Filament",
+        "note": "Uses exact 623ZZ bearing for smooth tailstock rotation against the spring cup.",
+        "items": [
+          { "name": "Arduino Uno R3", "bom_spec": "1 × Arduino Uno controller", "qty": 1, "unit": "pc", "part_slug": "arduino-uno-r3-module-dev-board", "match_type": "exact", "note": "" },
+          { "name": "NEMA 17 Stepper Motors", "bom_spec": "2 × NEMA 17 (egg rotation + pen arm)", "qty": 2, "unit": "pcs", "part_slug": "nema17", "match_type": "exact", "note": "" },
+          { "name": "A4988 Stepper Motor Drivers", "bom_spec": "2 × A4988 drivers", "qty": 2, "unit": "pcs", "part_slug": "a4988-module-dev-board", "match_type": "exact", "note": "" },
+          { "name": "623ZZ Miniature Ball Bearing", "bom_spec": "1 × tailstock bearing", "qty": 1, "unit": "pc", "part_slug": "623zz", "match_type": "exact", "note": "" },
+          { "name": "M3 × 12mm Socket Head Bolts", "bom_spec": "12 × M3 bolts", "qty": 12, "unit": "pcs", "part_slug": "m3-shcs-12mm", "match_type": "exact", "note": "" },
+          { "name": "M3 × 20mm Socket Head Bolts", "bom_spec": "8 × M3 bolts", "qty": 8, "unit": "pcs", "part_slug": "m3-shcs-20mm", "match_type": "exact", "note": "" },
+          { "name": "M3 Hex Nuts", "bom_spec": "12 × M3 nuts", "qty": 12, "unit": "pcs", "part_slug": "m3-hex-nut", "match_type": "exact", "note": "" },
+          { "name": "M/F Jumper Wire Set (40 pcs)", "bom_spec": "Control wiring", "qty": 1, "unit": "pack", "part_slug": "jumper-mf-40pin", "match_type": "exact", "note": "" },
+          { "name": "1.75mm PLA+ Filament (1 kg spool)", "bom_spec": "Prints frame & egg cups (~200g used)", "qty": 1, "unit": "kg spool", "part_slug": "pla-plus-1kg", "match_type": "exact", "note": "" }
+        ]
+      },
+      {
+        "name": "Pen Lift & Grip Cups (Not in Catalog)",
+        "note": "Simple hobby-shop and stationery parts.",
+        "items": [
+          { "name": "SG90 Micro Servo + Spring + 2× Rubber Suction Cups + Marker", "bom_spec": "1× SG90 servo, 1× pen-arm spring, 2× small suction cups, permanent marker, 12V adapter", "qty": 1, "unit": "set", "part_slug": "", "match_type": "missing", "note": "" }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "dragiturret",
+    "name": "Dragiturret (Ball Turret)",
+    "author": "Instructables Community",
+    "presented_by": "Jiddat3D",
+    "display_title": "Dragiturret — Automated Foam/Ball Launcher Turret",
+    "difficulty": 2,
+    "build_volume": "Pan/tilt tabletop launcher",
+    "source_url": "https://www.instructables.com/Dragiturret/",
+    "source_label": "Build guide (Instructables)",
+    "description": "Fun, approachable robotics project combining a NEMA 17 pan base, flywheel launcher, and wireless control. Swap the original Uno + HC-06 Bluetooth for an ESP32 right out of JiddatDex.",
+    "sections": [
+      {
+        "name": "Drive, Power & Control",
+        "note": "Swapping Uno + HC-06 Bluetooth for ESP32 saves money and gives instant phone web-UI control.",
+        "items": [
+          { "name": "ESP32 Wi-Fi + Bluetooth Dev Board", "bom_spec": "1 × ESP32 (replaces Uno + HC-06 module)", "qty": 1, "unit": "pc", "part_slug": "esp32-module-dev-board", "match_type": "substitute", "note": "Built-in Wi-Fi and Bluetooth — no extra HC-06 needed." },
+          { "name": "NEMA 17 Stepper Motor (pan rotation)", "bom_spec": "1 × NEMA 17 base motor", "qty": 1, "unit": "pc", "part_slug": "nema17", "match_type": "exact", "note": "" },
+          { "name": "A4988 Stepper Drivers", "bom_spec": "2 × A4988 drivers", "qty": 2, "unit": "pcs", "part_slug": "a4988-module-dev-board", "match_type": "exact", "note": "" },
+          { "name": "L298N Dual H-Bridge Driver", "bom_spec": "1 × flywheel DC motor driver", "qty": 1, "unit": "pc", "part_slug": "l298n-module-dev-board", "match_type": "exact", "note": "" },
+          { "name": "LM2596 DC-DC Buck Converter", "bom_spec": "1 × 5V regulator for logic/servo", "qty": 1, "unit": "pc", "part_slug": "lm2596-module-dev-board", "match_type": "exact", "note": "" },
+          { "name": "1.75mm PLA+ Filament (1 kg spool)", "bom_spec": "Prints turret body & flywheel (~250g used)", "qty": 1, "unit": "kg spool", "part_slug": "pla-plus-1kg", "match_type": "exact", "note": "" }
+        ]
+      },
+      {
+        "name": "Launcher Hardware (Not in Catalog)",
+        "note": "Basic hobby-store parts.",
+        "items": [
+          { "name": "1× High-Speed DC Motor + 1× SG90 Servo + 12V Battery", "bom_spec": "Small flywheel DC motor, feed servo, foam/ping-pong balls, 12V supply", "qty": 1, "unit": "set", "part_slug": "", "match_type": "missing", "note": "" }
+        ]
+      }
+    ]
+  }
+]
 }
